@@ -8,15 +8,17 @@ Böngészőben futó zenekészítő app elektronikus zenéhez. Egy gombnyomásra
 
 Nyisd meg az `index.html` fájlt egy friss böngészőben. Telepíteni nem kell semmit.
 
-Két dolog csak a Claude-on belüli változatban működik teljesen: a dalok mentése a saját tárolóba, és a fájlok letöltése. Az automatikus mentés (a legutóbbi dal) mindenhol megy.
+Neten is elérhető, ha a GitHub Pages be van kapcsolva: https://csabikam.github.io/purple-axiom-daw/
+
+A dalok annak a böngészőnek a tárolójában maradnak, ahol elmentetted őket. Ha törlöd a böngésző adatait, ezek is elvesznek, ezért a fontos dalokat töltsd le.
 
 ## Mit tud
 
 - **Generálás:** teljes dal intróval, kiállással, droppal; sávzárolás, három változat, korábbi dalok, négy dallamötlet, értékelésből tanuló ízlés
 - **Dallam:** hangrács, 25 skála, akkordszerkesztő, vízszintes és fentről lefelé nézet
-- **Dob és basszus:** lépésszekvenszer, több készlet, külön basszusgép
+- **Dob és basszus:** lépésszekvenszer halk ütésekkel, laza vagy hajtós időzítés, több készlet, külön basszusgép
 - **Hangok:** hullámtáblás szintetizátor, sok beépített hangszín, saját hangminták
-- **Keverés:** mixer, sávonkénti effektek, burkológörbék, mastering
+- **Keverés:** színpad (a hangszerek húzással helyezhetők el), hangszín szavakkal, mixer, sávonkénti effektek, burkológörbék, mastering
 - **Letöltés:** WAV, MP3, MIDI, sávonként is
 
 ## A kód felépítése

@@ -69,7 +69,7 @@ body.tb h1,body.tb h2,body.tb #fs1{background:var(--tbg);width:fit-content;max-w
 #secs{display:flex;gap:3px;margin-bottom:10px;overflow-x:auto}#secs button{flex:1 0 auto;min-width:58px;padding:0 6px;font-size:13px;min-height:52px;border-radius:4px;background:var(--tone);border-color:var(--line)}#secs button.now{background:var(--note);color:var(--onn)}#secs button.dr{border-color:var(--note)}
 .tk{border:1px solid var(--line);border-radius:8px;background:var(--pan);padding:10px;margin-bottom:8px}.tk.mu{opacity:.55}.tk .t1{display:grid;grid-template-columns:minmax(0,1fr) 84px 64px;gap:8px;align-items:center;margin-bottom:8px}.tk b{display:block;font-size:17px;line-height:1.2}.tk small{display:block;font-size:13px;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tk svg{width:84px;height:34px;display:block}.tk .t2{display:grid;grid-template-columns:repeat(auto-fit,minmax(76px,1fr));gap:6px}.tk button{min-height:44px;padding:0 4px;font-size:14px;line-height:1.1}
 .tk .pb{display:grid;place-items:center;background:#2bdc5c;border-color:#2bdc5c;color:#000}.tk .pb.go{background:#ff4a5a;border-color:#ff4a5a}.tk .pb svg{pointer-events:none;width:24px;height:24px}
-#vwm{display:grid;grid-template-columns:1fr 1fr;max-width:420px;margin:0 0 14px}#vwm button{border-radius:4px 0 0 4px}#vwm button+button{border-radius:0 4px 4px 0;border-left:0}#moods{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}#ghs button{min-height:52px;line-height:1.15;font-size:15px;text-align:left}#ghs small{display:block;font-size:13px;font-weight:400;pointer-events:none}.tk .lk.on{background:var(--c2);border-color:var(--c2);color:var(--bg)}
+#vwm{display:grid;grid-template-columns:1fr 1fr;max-width:420px;margin:0 0 14px}#vwm button{border-radius:4px 0 0 4px}#vwm button+button{border-radius:0 4px 4px 0;border-left:0}#moods [data-md=bare]{grid-column:1/-1}#moods{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}#ghs button{min-height:52px;line-height:1.15;font-size:15px;text-align:left}#ghs small{display:block;font-size:13px;font-weight:400;pointer-events:none}.tk .lk.on{background:var(--c2);border-color:var(--c2);color:var(--bg)}
 .simple #akk,.simple #manual,.simple .lenl:has(#qzs),.simple [data-k=env],.simple [data-tab=dallam],.simple [data-tab=dobok],.simple [data-tab=basszus],.simple [data-tab=szinti],.simple [data-k=edit]{display:none!important}.simple #tabs{grid-template-columns:repeat(3,minmax(0,1fr))}
 #manual{border-top:1px solid var(--line);margin-top:18px}#manual summary{min-height:52px;display:flex;align-items:center;cursor:pointer;font-weight:500;text-decoration:underline}
 .lead{margin:0 0 14px;font-size:17px}.kz{border-top:1px solid var(--line);padding:16px 0 18px}.kz h2{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-size:21px}.kz h2 b{flex:none;width:32px;height:32px;border-radius:50%;background:var(--note);color:var(--onn);display:grid;place-items:center;font-size:18px}.kz p{margin:0 0 10px;font-size:15px}.kz #sty{padding-bottom:0}#kprev{display:block;width:100%;height:84px;padding:6px;margin-bottom:10px;background:var(--pan);border-color:var(--line)}#kprev svg{display:block;width:100%;height:100%;pointer-events:none}.vh{padding-block:16px 10px}.vh h2{margin:0 0 4px}.vh p,.vs{margin:0;font-size:15px}.vs{margin-bottom:14px}
@@ -87,7 +87,7 @@ body.tb h1,body.tb h2,body.tb #fs1{background:var(--tbg);width:fit-content;max-w
 <p class="hlp">Koppints egy részre, és onnan szól tovább.</p><div class="row"><button data-go="dalok">Átrendezem</button><button data-go="dalok">Mentés és MP3</button></div></section>
 <style>#cbar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:12px}#cbar button{min-height:64px;padding:2px;font-size:18px;font-weight:700;line-height:1.15}#cbar small{display:block;font-size:13px;font-weight:400}#cdeg,#cext{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:12px}#cdeg button,#cext button{min-height:46px;padding:2px;font-size:16px;line-height:1.15}#cdeg button.rc{border-color:var(--note);border-width:2px}#akk h3{font-size:17px;margin:0 0 8px}</style>
 <section class="kz" id="akk"><h2>Akkordok</h2><p class="hlp">Koppints egy akkordra, és cseréld ki, vagy kérj új menetet. A basszus magától követi, a dallam oda nem illő hangjai a helyükre csúsznak.</p><label class="lenl" id="cgl">Melyik rész<select id="cgrp"></select></label><div id="cbar" role="group" aria-label="Akkordmenet"></div><div class="row" style="margin-bottom:14px"><button id="cgen" class="main">Új akkordmenet</button><button id="cplay">Meghallgatás</button></div><h3 id="cwh"></h3><div id="cdeg" role="group" aria-label="Hangnembe illő akkordok"></div><h3>Színe</h3><div id="cext" role="group" aria-label="Az akkord színe"></div><button id="call">Ez a szín mindegyik akkordra</button></section>
-<section class="kz"><h2>Hangulat</h2><p class="hlp">Az egész dalt egy kicsit eltolja a választott irányba. Többször is megnyomhatod, a Vissza gomb egy lépést visszavesz.</p><div id="moods"></div></section>
+<section class="kz"><h2>Hangulat</h2><p class="hlp">Az egész dalt egy kicsit eltolja a választott irányba. Többször is megnyomhatod, a Vissza gomb egy lépést visszavesz. Csupaszítás: koppintásonként elhallgattat egy kevésbé fontos sávot, és visszavesz a zengésből, hogy a dallam maradjon elöl.</p><div id="moods"></div></section>
 <section class="kz"><h2>Sávok</h2><p class="hlp">Play és stop: ezzel indítod vagy állítod meg az adott hangszert. Zárolás: a sáv az új dal generálásakor is megmarad. Más dallam: csak ezt a sávot írja újra az egész dalban. Másik hang: ugyanaz, más hangszeren.</p><label class="lenl">Új hang indulása<select id="qzs"><option value="1/4">Következő ütésre</option><option value="1/1">Következő ütem elejére</option><option value="1/8">Következő nyolcadra</option><option value="1/16">Következő tizenhatodra</option><option value="off">Azonnal</option></select></label><p class="hlp">Lejátszás közben ehhez igazodik minden: a zongora, a Hang gomb, a némítás, a szóló és az ugrás egy másik részre. Így minden együtt marad az ütemmel.</p><div id="trk"></div><select id="tnew" aria-label="Hangszer hozzáadása"></select></section>
 <section class="kz"><h2>Master</h2><p class="hlp">Az egész dalra hat. Mély, Közép, Magas: hangszínszabályzó. Delay: visszhang, Reverb: tér. A teljes effektlánc a Mixerben, a Fő sáv FX gombja alatt van.</p><div id="mq"></div><div class="row"><button id="mall">Összes master effekt</button><button id="ecb"></button></div><p class="hlp" style="margin-top:10px!important">Kímélő lejátszás: ha akad vagy recseg a hang, legyen bekapcsolva. Az MP3 ettől függetlenül teljes minőségben készül.</p></section>
 <section class="kz"><h2>Megjelenés</h2><div class="hbb"><button id="cbt" aria-expanded="false" aria-controls="cpan">Színek</button><button id="fbt" aria-expanded="false" aria-controls="fpan">Betűk</button><button id="hbt" aria-pressed="true">Súgó: be</button></div><div style="margin-top:12px"><div id="cpan" hidden><div id="cl" role="group" aria-label="Színvilág"></div><div id="cu"><label>Háttér<input type="color" id="c_bg"></label><label>Fő szín<input type="color" id="c_note"></label><label>Kiegészítő<input type="color" id="c_c2"></label></div><p style="font-size:15px;margin:10px 0 0">A három mezővel saját színhármast keverhetsz. Az app ebben a böngészőben megjegyzi.</p></div>
@@ -117,7 +117,7 @@ body.tb h1,body.tb h2,body.tb #fs1{background:var(--tbg);width:fit-content;max-w
 #lab .t{font-weight:700;color:var(--note)}
 #side{flex:none;position:relative}
 #ch{display:flex;height:56px;align-items:center}
-#sc.vt{display:block;overflow-x:hidden;scroll-margin-top:122px}.vt #lab{position:static;width:auto;display:flex;flex-direction:row-reverse;justify-content:flex-end;padding:0 0 0 62px;border-right:0;border-bottom:1px solid var(--l3)}.vt #lab div{height:26px;line-height:26px;font-size:12px;flex:none;overflow:hidden}.vt #side{display:flex}.vt #ch{flex:none;width:62px;flex-direction:column;align-items:stretch}.vt #ch div{padding:1px 3px 1px 0;overflow:hidden}.vt #ch select{min-height:0;height:100%;width:100%;padding:0 2px;font-size:13px;background-image:none;appearance:none;-webkit-appearance:none;text-align:center}.vt #roll{flex:none}.vt #roll .nt{border-right:0;border-bottom:2px solid var(--c2)}.vt #roll #head{left:0;right:0;bottom:auto;width:auto;height:3px;margin:-1px 0 0}.vt #head::before{position:absolute;left:0;top:-5px;width:10px;height:13px;margin:0;clip-path:polygon(0 0,100% 50%,0 100%)}
+#sc.vt{display:block;overflow-x:hidden;scroll-margin-top:122px}.vt #lab{position:static;width:auto;display:flex;flex-direction:row-reverse;justify-content:flex-end;padding:0 0 0 80px;border-right:0;border-bottom:1px solid var(--l3)}.vt #lab div{height:26px;line-height:26px;font-size:12px;flex:none;overflow:hidden}.vt #side{display:flex}#tim{display:none}.vt #tim{display:block;position:relative;flex:none;width:32px}#tim span{position:absolute;right:5px;font-size:11px;line-height:1;color:var(--mut)}#tim .q{font-size:13px;font-weight:700;color:var(--note)}.vt #ch{flex:none;width:48px;flex-direction:column;align-items:stretch}.vt #ch div{padding:1px 3px 1px 0;overflow:hidden}.vt #ch select{min-height:0;height:100%;width:100%;padding:0;font-size:12px;background-image:none;appearance:none;-webkit-appearance:none;text-align:center}.vt #roll{flex:none}.vt #roll .nt{border-right:0;border-bottom:2px solid var(--c2)}.vt #roll #head{left:0;right:0;bottom:auto;width:auto;height:3px;margin:-1px 0 0}.vt #head::before{position:absolute;left:0;top:-5px;width:10px;height:13px;margin:0;clip-path:polygon(0 0,100% 50%,0 100%)}
 #ch div{flex:1;padding:0 5px}#ch select{min-height:44px;font-weight:700}
 #roll{position:relative;cursor:pointer;touch-action:pan-x pan-y;background-color:var(--pan)}
 #roll i{position:absolute;display:block;pointer-events:none}#roll .nt{pointer-events:auto;touch-action:none;cursor:grab;border-right:5px solid var(--c2)}
@@ -128,9 +128,9 @@ body.tb h1,body.tb h2,body.tb #fs1{background:var(--tbg);width:fit-content;max-w
 .tools{padding-block:14px 26px;align-items:center;gap:8px 14px}
 .tools p{margin:0;flex:1 1 260px;font-size:15px}
 </style>
-<div class="w vh" data-v="dallam"><h2>Purple Axiom Melody</h2><p class="hlp">Itt írod a dallamot: balról jobbra telik az idő, feljebb magasabb a hang.</p><div style="height:12px"></div><div class="row"><button id="play" class="main" hidden>Lejátszás</button><button id="gen">Új dallam</button><button id="vary">Variáció</button><button id="fill">Üres ütemek kitöltése</button><button id="vtb" aria-pressed="false">Fentről lefelé</button></div><p id="hint" role="status" style="margin:8px 0 0;font-size:15px"></p></div>
+<div class="w vh" data-v="dallam"><h2>Purple Axiom Melody</h2><p class="hlp">Itt írod a dallamot: balról jobbra telik az idő, feljebb magasabb a hang. Fentről lefelé nézetben lefelé telik az idő, és jobbra magasabb a hang.</p><div style="height:12px"></div><div class="row"><button id="play" class="main" hidden>Lejátszás</button><button id="gen">Új dallam</button><button id="vary">Variáció</button><button id="fill">Üres ütemek kitöltése</button><button id="vtb" aria-pressed="false">Fentről lefelé</button></div><p id="hint" role="status" style="margin:8px 0 0;font-size:15px"></p></div>
 <div class="w hs" id="tbar" data-v="dallam" role="group" aria-label="Szerkesztett hangszer" style="padding-block:0 12px"></div>
-<div id="sc" data-v="dallam"><div id="lab"></div><div id="side"><div id="ch"></div><div id="roll" tabindex="0" role="application" aria-label="Hangrács. Nyilakkal mozogsz, Enterrel hangot teszel le vagy törölsz."></div></div></div>
+<div id="sc" data-v="dallam"><div id="lab"></div><div id="side"><div id="tim" aria-hidden="true"></div><div id="ch"></div><div id="roll" tabindex="0" role="application" aria-label="Hangrács. Nyilakkal mozogsz, Enterrel hangot teszel le vagy törölsz."></div></div></div>
 <div class="w row tools" data-v="dallam">
 <div class="row" id="lens" role="group" aria-label="Lerakott hang hossza"><button data-l="1">Rövid</button><button data-l="2">Közepes</button><button data-l="4">Hosszú</button></div>
 <div class="row" role="group" aria-label="Oktáv"><button data-oct="-1">Oktáv le</button><span class="ov" role="status"></span><button data-oct="1">Oktáv fel</button></div>
@@ -171,9 +171,9 @@ input[type=range]{width:100%;height:44px;accent-color:var(--note);margin:0}
 .fxs{border:1px solid var(--line);border-radius:6px;padding:10px;margin-bottom:10px;background:var(--p2)}.fxs.byp{opacity:.55}.fxs h4{margin:0;font-size:16px;flex:1 1 100px;line-height:44px}.fxs .row{margin-bottom:6px}.fxs .row button{min-height:44px;padding:0 10px;font-size:15px}.fxs .tr select{grid-column:2/-1}
 .sr{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:8px;align-items:center;margin-bottom:8px}.sr label{font-size:15px}
 #det h3{font-size:18px;margin:0 0 8px}
-#sfl{border:2px dashed var(--l3);border-radius:8px;padding:12px;max-width:520px}#sfl input{display:block;width:100%;min-height:46px;margin-top:6px;font:inherit;color:inherit}#sls>div{border:1px solid var(--line);border-radius:8px;padding:10px;margin-bottom:8px;background:var(--p2);display:grid;gap:8px;grid-template-columns:minmax(0,1fr) auto auto}#sls b{align-self:center;overflow-wrap:anywhere}#sls select{grid-column:1/-1}.bl{position:relative}.bl+.bl{margin-top:14px}.gh{position:absolute;top:-3px;bottom:0;left:0;width:3px;margin-left:-1px;background:var(--ink);box-shadow:0 0 0 1px var(--bg);opacity:0;z-index:0;pointer-events:none}.gh::before{content:"";position:absolute;top:0;left:-5px;border:6.5px solid transparent;border-top-color:var(--ink);border-bottom:0}#dr .w8,#bsq .w8{min-width:0;gap:4px;grid-template-columns:74px repeat(8,minmax(0,1fr))}#dr .w8{margin-bottom:4px}#dr .w8 button{min-height:38px}#dr .w8 span{height:38px;line-height:38px;font-size:14px}#dr{overflow-x:auto;padding-top:3px}#dr div{display:grid;grid-template-columns:88px repeat(16,minmax(30px,1fr));gap:4px;margin-bottom:6px;min-width:600px;align-items:center}
+#sfl{border:2px dashed var(--l3);border-radius:8px;padding:12px;max-width:520px}#sfl input{display:block;width:100%;min-height:46px;margin-top:6px;font:inherit;color:inherit}#sls>div{border:1px solid var(--line);border-radius:8px;padding:10px;margin-bottom:8px;background:var(--p2);display:grid;gap:8px;grid-template-columns:minmax(0,1fr) auto auto}#sls b{align-self:center;overflow-wrap:anywhere}#sls select{grid-column:1/-1}.lzl{display:flex;align-items:center;gap:8px;flex:1 1 200px;margin:0}.lzl input{flex:1;min-width:60px}#mixer #szp{grid-column:1/-1;margin:6px 0 22px}#stage{position:relative;height:330px;border:1px solid var(--l2);border-radius:8px;background:linear-gradient(var(--bg),var(--p2));overflow:hidden}#stage .sl{position:absolute;left:0;right:0;height:1px;background:var(--line)}#stage .sf,#stage .sn{position:absolute;left:0;right:0;text-align:center;font-size:13px;color:var(--mut);pointer-events:none}#stage .sf{top:5px}#stage .sn{bottom:5px}#stage::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--line)}#stp button{position:absolute;transform:translate(-50%,-50%);min-height:44px;padding:0 12px;border-radius:22px;border:2px solid var(--sc);background:var(--bg);color:var(--ink);white-space:nowrap;touch-action:none;cursor:grab;font-weight:600}#stp button.on{background:var(--sc);color:var(--sk)}#stp button.off{opacity:.4;border-style:dashed}#tone button{flex:1 1 104px}.bl{position:relative}.bl+.bl{margin-top:14px}.gh{position:absolute;top:-3px;bottom:0;left:0;width:3px;margin-left:-1px;background:var(--ink);box-shadow:0 0 0 1px var(--bg);opacity:0;z-index:0;pointer-events:none}.gh::before{content:"";position:absolute;top:0;left:-5px;border:6.5px solid transparent;border-top-color:var(--ink);border-bottom:0}#dr .w8,#bsq .w8{min-width:0;gap:4px;grid-template-columns:74px repeat(8,minmax(0,1fr))}#dr .dv,#dr .dh{min-width:0;gap:3px 5px;margin:0 0 3px;grid-template-columns:34px repeat(5,minmax(0,1fr))}#dr .dv span{height:auto;line-height:1;font-size:13px;text-align:right;padding-right:4px;color:var(--mut);background:none}#dr .dv span.q{font-size:17px;font-weight:700;color:var(--note)}#dr .dv button{min-height:0;height:var(--dvh)}#dr .dv.q:not(:nth-child(2)){margin-top:6px}#dr .dh span{height:26px;line-height:26px;font-size:13px;text-align:center;overflow:hidden;white-space:nowrap}.gh.y{left:0;right:0;top:0;bottom:auto;width:auto;height:3px;margin:-1px 0 0}.gh.y::before{left:0;top:-5px;border:6.5px solid transparent;border-left-color:var(--ink);border-right:0}#dr .w8{margin-bottom:4px}#dr .w8 button{min-height:38px}#dr .w8 span{height:38px;line-height:38px;font-size:14px}#dr{overflow-x:auto;padding-top:3px}#dr div{display:grid;grid-template-columns:88px repeat(16,minmax(30px,1fr));gap:4px;margin-bottom:6px;min-width:600px;align-items:center}
 #dr span{font-size:15px;font-weight:500;position:sticky;left:0;background:var(--pan);z-index:1;height:44px;line-height:44px}
-#dr button{min-height:44px;padding:0;border-radius:4px;background:var(--p2);border-color:var(--line)}#dr button.b{border-color:var(--mut)}#dr button.on{background:var(--note)}
+#dr button{min-height:44px;padding:0;border-radius:4px;background:var(--p2);border-color:var(--line)}#dr button.b{border-color:var(--mut)}#dr button.on{background:var(--note)}#dr button.so{background:linear-gradient(var(--note),var(--note)) center/38% 38% no-repeat var(--p2)}
 #studio .d{grid-column:1/-1}#dp{max-width:260px;margin-bottom:12px}
 </style>
 <style>
@@ -212,9 +212,9 @@ input[type=text]{font:500 16px var(--ff);min-height:46px;border-radius:4px;borde
 <div class="row"><input type="text" id="sname" maxlength="60" placeholder="A dal neve" aria-label="A dal neve"><button id="ssave">Mentés</button><button id="snew">Mentés új dalként</button></div>
 <p id="lm" role="status">Dalok betöltése…</p><ul id="dl"></ul></div></section>
 <section id="studio" data-v="mixer dobok"><div class="w g">
-<div id="mixer" data-v="mixer"><h2>Purple Axiom Mixer</h2><div class="row full" style="align-items:center"><label class="lenl" style="margin:0">Hangszerek száma<select id="tcount" style="width:84px;flex:none"></select></label><select id="tadd" aria-label="Új hangszer hozzáadása" style="width:auto"></select></div><p class="hlp" style="grid-column:1/-1">Itt állítod, melyik hangszer milyen hangos. A Némít elhallgattatja a sávot, a Szóló csak azt az egyet hagyja szólni. A sáv nevére koppintva a hangját szerkeszted, az FX gombbal az effekteket.</p><div id="mix"></div><div><h3 style="font-size:18px;margin:0 0 8px">Betöltött hangok</h3><p class="hlp">Melyik sáv milyen hangon szóljon. A Szerkesztés gomb a hang részletes beállításához visz.</p><div id="snd"></div></div><div id="det"></div><div id="fxp"></div></div>
+<div id="mixer" data-v="mixer"><h2>Purple Axiom Mixer</h2><div class="full" id="szp"><h3 style="font-size:18px;margin:0 0 4px">Színpad</h3><p class="hlp">Húzd a hangszereket oda, ahonnan szóljanak. Balra és jobbra: melyik oldalról jön. Lefelé, hozzád közelebb: hangosabb és szárazabb. Felfelé, távolabb: halkabb és zengősebb. A basszus középen marad, mert ott a legerősebb.</p><div id="stage" role="group" aria-label="Színpad"><i class="sl" style="bottom:22%"></i><i class="sl" style="bottom:48%"></i><i class="sl" style="bottom:74%"></i><span class="sf">Távol</span><span class="sn">Te itt állsz</span><div id="stp"></div></div><p id="stn" role="status" style="margin:12px 0 8px"></p><div id="tone" class="row"></div></div><div class="row full" style="align-items:center"><label class="lenl" style="margin:0">Hangszerek száma<select id="tcount" style="width:84px;flex:none"></select></label><select id="tadd" aria-label="Új hangszer hozzáadása" style="width:auto"></select></div><p class="hlp" style="grid-column:1/-1">Itt állítod, melyik hangszer milyen hangos. A Némít elhallgattatja a sávot, a Szóló csak azt az egyet hagyja szólni. A sáv nevére koppintva a hangját szerkeszted, az FX gombbal az effekteket.</p><div id="mix"></div><div><h3 style="font-size:18px;margin:0 0 8px">Betöltött hangok</h3><p class="hlp">Melyik sáv milyen hangon szóljon. A Szerkesztés gomb a hang részletes beállításához visz.</p><div id="snd"></div></div><div id="det"></div><div id="fxp"></div></div>
 <div data-v="mixer" class="d"><h2>Hangszín és pumpálás</h2><p class="hlp">Pumpálás: a lábdob ütésére lehalkul a többi hangszer, ettől lüktet az elektronikus zene. Swing: billegősebb ritmus. A Felfutás, a Hanghossz és a Fényesség a dallamra hat.</p><div id="fx"></div></div>
-<div class="d" id="dobok" data-v="dobok"><h2>Purple Axiom Drums</h2><p class="hlp">Itt választasz vagy írsz dobritmust. Koppints egy kész dobra, vagy kapcsolgasd lent a lépéseket.</p><div class="row" id="dv" style="margin-bottom:12px"></div><div class="row"><p class="hlp">Készlet: milyen dobok szóljanak. Kész minta: ismert alapritmusok. A rácson egy oszlop egy tizenhatod, a világosabb keret a negyedeket jelöli.</p><select id="kit" aria-label="Dobkészlet hangja" style="max-width:260px;margin-bottom:12px"><option value="ak">Akusztikus készlet</option><option value="t8">Mély elektronikus készlet</option><option value="t9">Klubkészlet</option><option value="lf">Poros lo-fi készlet</option><option value="bit">8 bites készlet</option><option value="br">Lágy seprűs készlet</option><option value="mel">Melodikus techno készlet</option><option value="deep">Mély progresszív készlet</option><option value="ind">Ipari techno készlet</option><option value="mini">Minimal készlet</option></select></div><select id="dp" aria-label="Kész dobminta"><option value="">Kész minta választása</option><option value="pop">Pop</option><option value="house">Négynegyedes tánc</option><option value="gal">Galoppozó house</option><option value="tec">Techno, nyitott cinnel</option><option value="tra">Trance</option><option value="tor">Tört klubritmus</option><option value="hip">Hiphop</option><option value="rock">Rock</option><option value="none">Üres</option></select><div id="dr"></div>
+<div class="d" id="dobok" data-v="dobok"><h2>Purple Axiom Drums</h2><p class="hlp">Itt választasz vagy írsz dobritmust. Koppints egy kész dobra, vagy kapcsolgasd lent a lépéseket.</p><div class="row" id="dv" style="margin-bottom:12px"></div><div class="row"><p class="hlp">Készlet: milyen dobok szóljanak. Kész minta: ismert alapritmusok. A rácson egy oszlop egy tizenhatod, a világosabb keret a negyedeket jelöli.</p><select id="kit" aria-label="Dobkészlet hangja" style="max-width:260px;margin-bottom:12px"><option value="ak">Akusztikus készlet</option><option value="t8">Mély elektronikus készlet</option><option value="t9">Klubkészlet</option><option value="lf">Poros lo-fi készlet</option><option value="bit">8 bites készlet</option><option value="br">Lágy seprűs készlet</option><option value="mel">Melodikus techno készlet</option><option value="deep">Mély progresszív készlet</option><option value="ind">Ipari techno készlet</option><option value="mini">Minimal készlet</option></select></div><select id="dp" aria-label="Kész dobminta"><option value="">Kész minta választása</option><option value="pop">Pop</option><option value="house">Négynegyedes tánc</option><option value="gal">Galoppozó house</option><option value="tec">Techno, nyitott cinnel</option><option value="tra">Trance</option><option value="tor">Tört klubritmus</option><option value="hip">Hiphop</option><option value="rock">Rock</option><option value="none">Üres</option></select><div class="row" style="margin-bottom:10px"><button id="vdb" aria-pressed="false">Fentről lefelé</button><label class="lzl">Hajtós<input type="range" id="lz" min="-100" max="100" step="5" aria-label="Cin időzítése: balra hajtós, jobbra laza">Laza</label></div><p class="hlp">Egy koppintás: erős ütés. Még egy: halk ütés, kis négyzettel jelölve. Harmadszorra eltűnik. Hajtós és Laza: a cin egy hajszállal a lábdob elé vagy mögé kerül.</p><div id="dr"></div>
 <h3 style="font-size:18px;margin:22px 0 8px">Saját minták</h3><p class="hlp">Tölts be saját hangfájlokat (WAV, MP3): lábdobot, tapsot, éneket, akkordot. Mindegyiknél kiválasztod, mire használja a dal. Csak olyat használj, amihez jogod van. A fájlok ebben a böngészőben maradnak.</p>
 <label id="sfl">Hangfájl betöltése<input type="file" id="sfile" accept="audio/*,.wav,.mp3,.aif,.aiff,.flac,.ogg,.m4a" multiple></label><p id="sfm" role="status" style="font-size:15px;margin:8px 0"></p><div id="sls"></div></div>
 </div></section>
@@ -2102,6 +2102,8 @@ input[type=text]{font:500 16px var(--ff);min-height:46px;border-radius:4px;borde
     ],
   };
   let S = {
+    lz: 0,
+    dep: {},
     lock: {},
     gid: '',
     qz: '1/4',
@@ -2913,9 +2915,51 @@ input[type=text]{font:500 16px var(--ff);min-height:46px;border-radius:4px;borde
           `<section class="bl" data-a="${a}" data-n="${b - a}">${rows.map(([n, c, f]) => `<div class="${c}${b - a == 8 ? ' w8' : ''}"><span>${n}</span>${Array.from({ length: b - a }, (_, q) => f(a + q)).join('')}</div>`).join('')}<i class="gh"></i></section>`,
       )
       .join('');
+  /* dobrács fentről lefelé: a sorok az ütem tizenhatodai (1, 1.2, 1.3, 1.4, 2...), az oszlopok a dobok */
+  let vd = false;
+  try {
+    vd = localStorage.getItem('axiom-fuggo-dob') == '1';
+  } catch (e) {}
+
+  /** drumV: A dobrács fentről lefelé nézete: függőlegesen az idő, vízszintesen a dobok. */
+  function drumV(cell) {
+    const a = $('bot').getBoundingClientRect().top - $('topb').offsetHeight;
+    $('dr').style.setProperty('--dvh', Math.max(22, Math.min(44, Math.floor((a - 26 - 3 - 18 - 16 * 3 - 10) / 16))) + 'px');
+    return `<section class="bl" data-a="0" data-n="16"><div class="dh"><span></span>${['Lábdob', 'Pergő', 'Cin', 'Taps', 'Nyitott'].map((n) => `<span>${n}</span>`).join('')}</div>${Array.from({ length: 16 }, (_, j) => `<div class="dv${j % 4 ? '' : ' q'}"><span class="${j % 4 ? '' : 'q'}">${(j >> 2) + 1}${j % 4 ? '.' + ((j % 4) + 1) : ''}</span>${[0, 1, 2, 3, 4].map((i) => cell(i, j)).join('')}</div>`).join('')}<i class="gh y"></i></section>`;
+  }
+  $('lz').oninput = (e) => {
+    S.lz = +e.target.value;
+    touch('drum');
+    keyM = {};
+  };
+  $('lz').onchange = () => draw();
+  $('vdb').onclick = () => {
+    vd = !vd;
+    try {
+      localStorage.setItem('axiom-fuggo-dob', vd ? 1 : 0);
+    } catch (e) {}
+    draw();
+    if (vd) scrollTo(0, scrollY + $('dr').getBoundingClientRect().top - $('topb').offsetHeight);
+  };
 
   /** ghMove: A lejátszótű mozgatása a lépésrácson. */
   function ghMove(id, G, vis) {
+    if (id == 'dr' && vd) {
+      const b = $('dr').firstElementChild,
+        g = b && b.lastElementChild;
+      if (!b || !b.offsetParent) return;
+      g.style.opacity = vis ? 1 : 0;
+      if (vis) {
+        const j = (G * 2) % 16,
+          q = Math.floor(j),
+          R = b.children,
+          A = R[q + 1],
+          y = A.offsetTop,
+          y2 = q < 15 ? R[q + 2].offsetTop : y + A.offsetHeight + 3;
+        g.style.transform = `translateY(${y + (j - q) * (y2 - y)}px)`;
+      }
+      return;
+    }
     const L = $(id).querySelectorAll('.bl');
     if (!L.length || !L[0].offsetParent) return;
     const j = (G * 2) % 16;
@@ -2950,7 +2994,7 @@ input[type=text]{font:500 16px var(--ff);min-height:46px;border-radius:4px;borde
     $('vtb').classList.toggle('on', vt);
     $('vtb').setAttribute('aria-pressed', vt);
     if (vt) {
-      PU = (W - 62) / R;
+      PU = (W - 80) / R;
       const a = $('bot').getBoundingClientRect().top - $('topb').offsetHeight - 34;
       cw = Math.max(6, a / n) * S.zoom;
     } else {
@@ -2962,7 +3006,14 @@ input[type=text]{font:500 16px var(--ff);min-height:46px;border-radius:4px;borde
       return `<div class="${r % sc().length ? '' : 't'}"${vt ? ` style="width:${PU}px"` : ''}>${nm(midi(r))}</div>`;
     }).join('');
     $('side').style.width = vt ? '' : n * cw + 'px';
-    $('ch').style.height = vt ? n * cw + 'px' : '';
+    $('ch').style.height = vt ? n * cw + 'px' : ''; /* időegységek: ütem és ütés, nagyításnál a nyolcadok is (+) */
+    if (vt) {
+      const e = cw >= 13 ? 1 : cw * 2 >= 12 ? 2 : 4;
+      let t = '';
+      for (let s = 0; s < n; s += e)
+        t += `<span class="${s % 8 ? '' : 'q'}" style="top:${s * cw + (s % 8 ? 1 : 2)}px">${(s >> 3) + 1}${s % 8 ? '.' + (((s % 8) >> 1) + 1) + (s % 2 ? '+' : '') : ''}</span>`;
+      $('tim').innerHTML = t;
+    } else $('tim').innerHTML = '';
     $('ch').innerHTML = S.chords
       .map(
         (c, b) =>
@@ -3043,6 +3094,7 @@ input[type=text]{font:500 16px var(--ff);min-height:46px;border-radius:4px;borde
       chordView();
       tstView();
       evView();
+      stView();
       ghView();
       dlmView();
       $('qzs').value = S.qz;
@@ -3074,16 +3126,17 @@ input[type=text]{font:500 16px var(--ff);min-height:46px;border-radius:4px;borde
       $(k).value = S[k];
       $('o' + k).textContent = S[k];
     }
-    $('dr').innerHTML = blk(
-      ['Lábdob', 'Pergő', 'Cin', 'Taps', 'Nyitott cin'].map((n, i) => [
-        n,
-        '',
-        (j) => {
+    {
+      const N = ['Lábdob', 'Pergő', 'Cin', 'Taps', 'Nyitott cin'],
+        cell = (i, j) => {
           const x = S.beat[i][j];
-          return `<button data-i="${i}" data-j="${j}" class="${x == '1' ? 'on ' : ''}${j % 4 ? '' : 'b'}" aria-pressed="${x == '1'}" aria-label="${n}, ${j + 1}. lépés"></button>`;
-        },
-      ]),
-    );
+          return `<button data-i="${i}" data-j="${j}" class="${x == '1' ? 'on ' : x == '2' ? 'so ' : ''}${j % 4 ? '' : 'b'}" aria-pressed="${x > '0'}" aria-label="${N[i]}, ${j + 1}. lépés${x == '2' ? ', halk' : ''}"></button>`;
+        };
+      $('lz').value = S.lz || 0;
+      $('vdb').classList.toggle('on', vd);
+      $('vdb').setAttribute('aria-pressed', vd);
+      $('dr').innerHTML = vd ? drumV(cell) : blk(N.map((n, i) => [n, '', (j) => cell(i, j)]));
+    }
     for (const k of [...TR.map((t) => t[0]), 'loop']) {
       const z = k == 'loop' ? S[k] : !S[k];
       $(k).classList.toggle('on', z);
@@ -4723,6 +4776,10 @@ input[type=text]{font:500 16px var(--ff);min-height:46px;border-radius:4px;borde
       ['--------10000000', '--------10110111'],
       ['100010001000----', '', '', '------------1111', '0000000000000000'],
     ];
+  /* halk ütések (a rácson 2-es) erőssége dobonként, és a cin eltolása a lábdobhoz képest: laza = később, hajtós = előbb */
+  const GHO = [0.35, 0.2, 0.42, 0.26, 0.4],
+    /** lzOf: Egy dobütés eltolása: a cin és a halk ütések lazább vagy hajtósabb időzítése. */
+    lzOf = (j, soft) => (j == 2 || j == 4 || soft ? ((S.lz || 0) / 100) * Math.min(0.016, st() * 0.07) * (j == 4 ? 0.7 : 1) : 0);
 
   /** voiceStep: Egy sáv egy lépésének élő megszólaltatása. */
   function voiceStep(c, B, T, i, t0, left, fil) {
@@ -4762,12 +4819,15 @@ input[type=text]{font:500 16px var(--ff);min-height:46px;border-radius:4px;borde
         for (let j = 0; j < 5; j++) {
           const z = (i % 8) * 2 + q,
             o = fil && fil[j] ? fil[j][z] : '-',
-            on1 = (o == '-' ? (S.beat[j] || '')[z] : o) == '1';
-          if (!on1) continue;
-          const y = q ? t0 + st() / 2 + sw(i) / 2 : t,
-            g = o != '-' && (j == 1 || j == 3) ? 0.5 + (0.5 * z) / 15 : j == 2 ? (z % 4 == 2 ? 1 : z % 2 ? 0.68 : 0.84) : 1;
-          hit(c, B.T.drum, y, j, g);
-          if (!j && hear('drum')) B.duck(y);
+            bv = o == '-' ? (S.beat[j] || '')[z] : o,
+            soft = bv == '2';
+          if (bv != '1' && !soft) continue;
+          let y = (q ? t0 + st() / 2 + sw(i) / 2 : t) + lzOf(j, soft);
+          if (y < 0) y += B.wrap || 0;
+          y = Math.max(0, y);
+          const g = o != '-' && (j == 1 || j == 3) ? 0.5 + (0.5 * z) / 15 : j == 2 ? (z % 4 == 2 ? 1 : z % 2 ? 0.68 : 0.84) : 1;
+          hit(c, B.T.drum, y, j, soft ? g * GHO[j] : g);
+          if (!j && !soft && hear('drum')) B.duck(y);
         }
     } else {
       const x = notesOf(T).find((n) => n.s == i),
@@ -4813,7 +4873,7 @@ input[type=text]{font:500 16px var(--ff);min-height:46px;border-radius:4px;borde
     return (keyM[id] = inPart(k.p, () => {
       const T = k.t,
         A = [T, S.bpm, S.swing];
-      if (T == 'drum') A.push(S.beat, S.kit, S.tk ? S.key : -1, S.smp, Object.keys(SMP).length);
+      if (T == 'drum') A.push(S.beat, S.lz || 0, S.kit, S.tk ? S.key : -1, S.smp, Object.keys(SMP).length);
       else {
         A.push(S.bars, S.key, S.scale, S.strict, S.chords);
         if (T == 'acc') A.push(S.ap, S.cx, S.uacc ? patch('acc') : S.ainst, smpOf(S.ainst) ? 1 : 0);
@@ -4857,7 +4917,7 @@ input[type=text]{font:500 16px var(--ff);min-height:46px;border-radius:4px;borde
       g = c.createGain();
     g.connect(c.destination);
     inPart(k.p, () => {
-      const B = { T: { [T]: g }, duck() {} };
+      const B = { T: { [T]: g }, duck() {}, wrap: len };
       for (let i = 0; i < n; i++) voiceStep(c, B, T, i, i * st(), 999, false);
     });
     const d = await c.startRendering(),
@@ -5074,7 +5134,15 @@ input[type=text]{font:500 16px var(--ff);min-height:46px;border-radius:4px;borde
   let folH = 0;
   /** folE: Szerkesztéskor leállítja a követést. */
   const folE = (e) => {
-    if (on && foll && e.target.closest('button,select,input') && (e.type == 'click' || e.target.tagName == 'SELECT')) folSet(false);
+    if (
+      on &&
+      foll &&
+      e.target.id != 'vdb' &&
+      e.target.id != 'lz' &&
+      e.target.closest('button,select,input') &&
+      (e.type == 'click' || e.target.tagName == 'SELECT')
+    )
+      folSet(false);
   };
   addEventListener('pointerdown', () => (folH = performance.now()), true);
   for (const i of ['dobok', 'bsq', 'bpt']) for (const v of ['click', 'focusin']) $(i).addEventListener(v, folE, true);
@@ -6016,7 +6084,7 @@ input[type=text]{font:500 16px var(--ff);min-height:46px;border-radius:4px;borde
         S.beat.forEach((b, j) => {
           for (let q = 0; q < d.bars; q++)
             [...b].forEach((x, i) => {
-              if (x == '1') p += `M${(q + i / 16) * S.pz} ${2 + j * 4}h${Math.max(1, S.pz / 22)}`;
+              if (x > '0') p += `M${(q + i / 16) * S.pz} ${2 + j * 4}h${Math.max(1, S.pz / 22)}`;
             });
         });
       else if (k.t == 'acc')
@@ -6512,7 +6580,7 @@ input[type=text]{font:500 16px var(--ff);min-height:46px;border-radius:4px;borde
     if (j == null) return;
     push();
     const a = [...S.beat[i]];
-    a[j] = a[j] == '1' ? '0' : '1';
+    a[j] = a[j] == '1' ? '2' : a[j] == '2' ? '0' : '1';
     S.beat[i] = a.join('');
     S.di = -1;
     S.drum = true;
@@ -6576,9 +6644,27 @@ input[type=text]{font:500 16px var(--ff);min-height:46px;border-radius:4px;borde
           () => null,
         )
       : Promise.resolve(null);
+  let blobU = '';
+  /* a Claude-on kívül, saját weboldalon: a böngésző saját letöltése, tartalék linkkel */
+
+  /** webSave: Letöltés a Claude-on kívül, a böngésző saját letöltésével. */
+  function webSave(filename, data) {
+    if (blobU) URL.revokeObjectURL(blobU);
+    const b = data instanceof Blob ? data : new Blob([data]);
+    blobU = URL.createObjectURL(b);
+    const a = document.createElement('a');
+    a.href = blobU;
+    a.download = filename;
+    a.textContent = 'Ha nem indult el, koppints ide.';
+    a.style.color = 'var(--note)';
+    say('Kész: ' + filename + '. ');
+    $('msg').append(a);
+    a.click();
+  }
 
   /** save: Fájl letöltése. */
   async function save(filename, data) {
+    if (!window.claude) return webSave(filename, data);
     if (!dl) return say('A letöltés itt most nem érhető el. Nyisd meg a saját Claude-fiókodban.');
     try {
       await dl.save({ filename, data });
@@ -6999,7 +7085,7 @@ input[type=text]{font:500 16px var(--ff);min-height:46px;border-radius:4px;borde
     }
     dis(false);
     await save('Purple Axiom' + (stemN ? ' ' + stemN : '') + '.' + kind, f);
-    if (isFinite(I)) $('msg').textContent += ` Hangosság: ${I.toFixed(1).replace('.', ',').replace('-', '−')} LUFS.`;
+    if (isFinite(I)) $('msg').append(` Hangosság: ${I.toFixed(1).replace('.', ',').replace('-', '−')} LUFS.`);
   }
 
   /** zip: Egy fájl becsomagolása ZIP-be. */
@@ -7065,8 +7151,15 @@ input[type=text]{font:500 16px var(--ff);min-height:46px;border-radius:4px;borde
           if (k.t == 'drum') {
             for (let q = 0; q < 2; q++)
               S.beat.forEach((b, j) => {
-                if (b[(i % 8) * 2 + q] == '1')
-                  note(9, [36, 38, 42, 39, 46][j], [118, 100, j == 2 && q ? 62 : 84, 104, 90][j], G + q / 2, G + q / 2 + 0.4);
+                const bv = b[(i % 8) * 2 + q];
+                if (bv > '0')
+                  note(
+                    9,
+                    [36, 38, 42, 39, 46][j],
+                    bv == '2' ? 34 : [118, 100, j == 2 && q ? 62 : 84, 104, 90][j],
+                    G + q / 2,
+                    G + q / 2 + 0.4,
+                  );
               });
           } else if (mt >= 0)
             notesOf(k.t)
@@ -7856,11 +7949,11 @@ input[type=text]{font:500 16px var(--ff);min-height:46px;border-radius:4px;borde
   }
   $('phide').onclick = () => {
     pnSet(false);
-    vt && draw();
+    (vt || vd) && draw();
   };
   $('pshow').onclick = () => {
     pnSet(true);
-    vt && draw();
+    (vt || vd) && draw();
   };
   /* dokk: hangindító és hangerő a kiválasztott sávhoz (alapból az éppen szerkesztett) */
   let dkt = null;
@@ -8555,6 +8648,7 @@ input[type=text]{font:500 16px var(--ff);min-height:46px;border-radius:4px;borde
   const mGrp = () => {
     const m = new Map();
     for (const p of S.parts) {
+      if (p.slow) continue;
       const d = PD(p.id),
         k = cKey(d);
       m.has(k) ? m.get(k).push(p) : m.set(k, [p]);
@@ -8599,6 +8693,76 @@ input[type=text]{font:500 16px var(--ff);min-height:46px;border-radius:4px;borde
 
   /** mTwin: Második csúcspont-e ez a rész. */
   const mTwin = (p) => /^(Drop 2|Refrén 3)$/.test(p.name);
+  /* a kiállás akkordjai és dallama fele olyan gyorsan haladnak, ettől nagyobbat szól utána a csúcspont */
+
+  /** slowP: A fele olyan gyors akkordváltású részek. */
+  const slowP = () => S.parts.filter((p) => p.slow),
+    /** mainP: Az első rendes tempójú rész. */
+    mainP = () => S.parts.find((p) => !p.slow);
+
+  /** slowCh: A kiállás akkordjai a fő menetből, fele olyan gyorsan. */
+  function slowCh() {
+    const m = mainP();
+    if (m)
+      for (const p of slowP()) {
+        const a = PD(m.id),
+          d = PD(p.id);
+        d.chords = Array.from({ length: d.bars }, (_, i) => a.chords[(i >> 1) % a.chords.length]);
+        d.cx = Array.from({ length: d.bars }, (_, i) => (a.cx || [])[(i >> 1) % a.chords.length] || '');
+      }
+  }
+
+  /** slowSet: Egy sáv hangjai a lassú kiálláshoz igazítva. */
+  function slowSet(t) {
+    const m = mainP();
+    if (m)
+      for (const p of slowP()) {
+        const N = inPart(m.id, () => clone(notesOf(t)));
+        inPart(p.id, () => {
+          const n = S.bars * 8,
+            M = t == 'mel' ? N.filter((x) => x.s < n / 2).map((x) => ({ ...x, s: x.s * 2, l: x.l * 2 })) : N;
+          M.forEach((x) => {
+            if (x.s % 8 == 0 || x.l >= 4) x.r = snap(cl(x.r), x.s >> 3);
+          });
+          setN(p.id, t, M);
+        });
+      }
+  }
+  /* halk pergők a fő ütések közé, és a stílushoz illő időzítés */
+
+  /** ghostAll: Halk pergők elhelyezése az egész dalban. */
+  function ghostAll() {
+    const G = genreOf(S.style),
+      V = PD(S.parts[0].id).beat,
+      free = [3, 6, 7, 9, 10, 11, 14, 15].filter((z) => ![0, 1, 3].some((j) => (V[j] || '')[z] == '1')).sort(() => Math.random() - 0.5);
+    S.lz = { techno: -22, trance: -28, house: 26, minim: 18, sajat: 20 }[G] ?? 14;
+    for (const p of S.parts) {
+      if (!/Groove|Drop|Verze|Refrén|Téma/.test(p.name)) continue;
+      const d = PD(p.id),
+        b = [...d.beat];
+      if (!/1/.test(b[0]) || !/1/.test(b[2])) continue;
+      const n = (/Drop|Refrén/.test(p.name) ? 3 : 2) - (G == 'minim' ? 1 : 0),
+        a = [...(b[1] || Z0)];
+      free.slice(0, n).forEach((z) => {
+        if (a[z] == '0') a[z] = '2';
+      });
+      b[1] = a.join('');
+      d.beat = b;
+    }
+  }
+  /* befejezés: az utolsó nyolc ütemben egyre rövidebb részlet ismétlődik, közben fogynak a sávok; L: a sávok abban a sorrendben, ahogy maradnak */
+
+  /** endLoop: Befejezés egyre rövidebb ismétléssel. */
+  function endLoop(c, s, l, L) {
+    const E = Math.min(8, l),
+      g = l - E;
+    L.forEach(([t, p]) => c(t, p, s, g, t == 'drum' ? { f: 1 } : {}));
+    let q = s + g;
+    (E == 8 ? [2, 2, 1, 1, 1, 1] : Array(E).fill(1)).forEach((n, i) => {
+      L.slice(0, Math.max(2, L.length - (i >> 1))).forEach(([t, p]) => c(t, p, q, n));
+      q += n;
+    });
+  }
 
   /** setMel: Dallam beírása az egész dalba. */
   function setMel(I) {
@@ -8609,6 +8773,7 @@ input[type=text]{font:500 16px var(--ff);min-height:46px;border-radius:4px;borde
         if (mTwin(p)) inPart(p.id, () => bend('mel'));
       }
     });
+    slowSet('mel');
     answer();
   }
 
@@ -8734,6 +8899,7 @@ input[type=text]{font:500 16px var(--ff);min-height:46px;border-radius:4px;borde
     S.gone = {};
     S.solo = [];
     S.fxc = {};
+    S.dep = {};
     S.clips = null;
     S.parts = [{ id: 'p' + nid(), name: 'Verze', d: null }];
     S.pid = S.parts[0].id;
@@ -8951,10 +9117,11 @@ input[type=text]{font:500 16px var(--ff);min-height:46px;border-radius:4px;borde
     const c = (t, p, a, l, x) => {
       if (l > 0) K.push({ t, p, s: a, l, o: 0, ...x });
     };
+    const EN = rnd(2);
     L.forEach((l, i) => {
       sec.push({ n: NM[i], s, l });
       const h2 = l >> 1;
-      me.push([s, lv[i]], [s + l - 0.1, i == 5 ? 94 : i == 7 ? 35 : lv[i]]);
+      me.push([s, lv[i]], [s + l - 0.1, i == 5 ? 94 : i == 7 && !EN ? 35 : lv[i]]);
       if (i == 0) {
         c(G, In, s, l, { au: 'in' });
         c('drum', In, s + h2, l - h2);
@@ -8983,7 +9150,14 @@ input[type=text]{font:500 16px var(--ff);min-height:46px;border-radius:4px;borde
         c('bass', V1, s + h2, l - h2, { au: 'open' });
         c('drum', Bk, s + h2, l - h2, { au: 'in' });
       }
-      if (i == 7) {
+      if (i == 7 && EN)
+        endLoop(c, s, l, [
+          ['drum', V1],
+          [G, V1],
+          ['bass', V1],
+          ['acc', V1],
+        ]);
+      if (i == 7 && !EN) {
         c('drum', V1, s, l);
         c('bass', V1, s, l);
         c('acc', V1, s, l, { au: 'out' });
@@ -8995,6 +9169,7 @@ input[type=text]{font:500 16px var(--ff);min-height:46px;border-radius:4px;borde
     S.fo = 1;
     S.ax = {};
     setMel(mGrp().map((g) => newMel((g.find((x) => !mTwin(x)) || g[0]).id)));
+    ghostAll();
     blur(K, sec);
     S.clips = K;
     S.sec = sec;
@@ -9024,6 +9199,7 @@ input[type=text]{font:500 16px var(--ff);min-height:46px;border-radius:4px;borde
     S.gone = {};
     S.solo = [];
     S.fxc = {};
+    S.dep = {};
     S.clips = null;
     S.parts = [{ id: 'p' + nid(), name: 'Groove', d: null }];
     S.pid = S.parts[0].id;
@@ -9191,6 +9367,7 @@ input[type=text]{font:500 16px var(--ff);min-height:46px;border-radius:4px;borde
     const c = (t, p, a, l, x) => {
       if (l > 0) K.push({ t, p, s: a, l, o: 0, ...x });
     };
+    const EN = rnd(2);
     L.forEach((l, i) => {
       sec.push({ n: NM[i], s, l });
       const h2 = l >> 1,
@@ -9203,7 +9380,7 @@ input[type=text]{font:500 16px var(--ff);min-height:46px;border-radius:4px;borde
               [s + l - 0.25, 4],
               [s + l - 0.02, 4],
             ]
-          : [[s + l - 0.1, i == 7 ? 45 : lv[i]]]),
+          : [[s + l - 0.1, i == 7 && !EN ? 45 : lv[i]]]),
       );
       if (i == 0) {
         c('drum', In, s, h2);
@@ -9250,7 +9427,14 @@ input[type=text]{font:500 16px var(--ff);min-height:46px;border-radius:4px;borde
         for (const t of ['drum', 'bass', 'mel', 'acc', A]) c(t, Dr, s, l, t == 'drum' ? { f: 1 } : {});
         c(P, Dr, s + h2, l - h2, { au: 'in' });
       }
-      if (i == 7) {
+      if (i == 7 && EN)
+        endLoop(c, s, l, [
+          ['drum', V1],
+          [A, V1],
+          ['bass', V1],
+          ['acc', V1],
+        ]);
+      if (i == 7 && !EN) {
         c('drum', V1, s, h2, { f: 1 });
         c('drum', In, s + h2, l - h2);
         c('bass', V1, s, l - q, { au: 'close' });
@@ -9263,6 +9447,7 @@ input[type=text]{font:500 16px var(--ff);min-height:46px;border-radius:4px;borde
     S.fs = rnd(997);
     S.fo = 1;
     S.ax = {};
+    ghostAll();
     blur(K, sec);
     S.clips = K;
     S.sec = sec;
@@ -9302,6 +9487,7 @@ input[type=text]{font:500 16px var(--ff);min-height:46px;border-radius:4px;borde
     S.gone = {};
     S.solo = [];
     S.fxc = {};
+    S.dep = {};
     S.clips = null;
     S.parts = [{ id: 'p' + nid(), name: 'Groove', d: null }];
     S.pid = S.parts[0].id;
@@ -9398,6 +9584,11 @@ input[type=text]{font:500 16px var(--ff);min-height:46px;border-radius:4px;borde
       const N = phrase(t);
       for (const p of S.parts) setN(p.id, t, N);
     }
+    if (g != 'minim' && rnd(4) && new Set(S.chords.slice(0, 4)).size > 2) {
+      S.parts.find((p) => p.id == Bk).slow = 1;
+      slowCh();
+      MEL().forEach(slowSet);
+    }
     const Dz = twin(Dr, 'Drop 2');
     S.fs = rnd(997);
     const fx = (k, ch) => (S.fxc[k] = FCH[ch][1].map(([t, p]) => ({ id: nid(), t, on: true, p: { ...FC0(t), ...p } })));
@@ -9465,6 +9656,7 @@ input[type=text]{font:500 16px var(--ff);min-height:46px;border-radius:4px;borde
     const c = (t, p, a, l, x) => {
       if (t && l > 0) K.push({ t, p, s: a, l, o: 0, ...x });
     };
+    const EN = rnd(2);
     L.forEach((l, i) => {
       sec.push({ n: NM[i], s, l });
       const h2 = l >> 1,
@@ -9517,13 +9709,23 @@ input[type=text]{font:500 16px var(--ff);min-height:46px;border-radius:4px;borde
         c(A, Bk, s + h2, l - h2, { au: 'in' });
         c('drum', Bk, s + h2, l - h2, { au: 'in' });
       }
-      if (i == 9) {
+      if (i == 9 && EN) {
         c('fx', 'boom', s, 1);
-        c('drum', Gv, s, h2, { f: 1 });
-        c('drum', In, s + h2, l - h2, { au: 'close' });
-        c('bass', Gv, s, h2, { au: 'close' });
-        c('acc', Gv, s, l, { au: 'out' });
-        c(A, Gv, s, h2, { au: 'out' });
+        endLoop(c, s, l, [
+          ['drum', Gv],
+          [A, Gv],
+          ['bass', Gv],
+          ['acc', Gv],
+        ]);
+      }
+      if (i == 9 && !EN) {
+        /* tükör: a sávok fordított sorrendben hagyják el a dalt */ c('fx', 'boom', s, 1);
+        const w = l >> 2;
+        c('drum', Gv, s, l - w, { f: 1 });
+        c('drum', In, s + l - w, w, { au: 'close' });
+        c('bass', Gv, s, l - w);
+        c(A, Gv, s, h2, { au: 'close' });
+        c('acc', Gv, s, w, { au: 'out' });
       }
       s += l;
     });
@@ -9532,7 +9734,15 @@ input[type=text]{font:500 16px var(--ff);min-height:46px;border-radius:4px;borde
     sec.forEach((x, i) => {
       me.push([x.s, V[i]]);
       if (i == 3 || i == 7) me.push([x.s + x.l - 0.27, 90], [x.s + x.l - 0.25, 4], [x.s + x.l - 0.02, 4]);
-      else if (i == 9) me.push([x.s + x.l * 0.6, 78], [x.s + x.l, 20]);
+      else if (i == 9)
+        me.push(
+          ...(EN
+            ? [[x.s + x.l - 0.1, 86]]
+            : [
+                [x.s + x.l * 0.75, 80],
+                [x.s + x.l, 30],
+              ]),
+        );
       else if (i == 0) me.push([x.s + x.l - 0.1, 80]);
       else me.push([x.s + x.l - 0.1, V[i]]);
     });
@@ -9540,6 +9750,7 @@ input[type=text]{font:500 16px var(--ff);min-height:46px;border-radius:4px;borde
     S.fo = 1;
     S.ax = {};
     setMel(mGrp().map((g) => newMel((g.find((x) => !mTwin(x)) || g[0]).id)));
+    ghostAll();
     blur(K, sec);
     S.clips = K;
     S.sec = sec;
@@ -9579,6 +9790,7 @@ input[type=text]{font:500 16px var(--ff);min-height:46px;border-radius:4px;borde
     S.lock = O.lock;
     S.bpm = O.bpm;
     S.swing = O.swing;
+    if (LK.includes('drum')) S.lz = O.lz || 0;
     if (tonal) {
       S.key = O.key;
       S.scale = O.scale;
@@ -9615,6 +9827,7 @@ input[type=text]{font:500 16px var(--ff);min-height:46px;border-radius:4px;borde
       map[t] = n;
       S.mix[n] = O.mix[t];
       S.ch[n] = O.ch[t];
+      if (O.dep && O.dep[t] != null) S.dep[n] = O.dep[t];
       S[n] = O[t];
       if (O.fxc[t]) S.fxc[n] = O.fxc[t];
       else delete S.fxc[n];
@@ -9951,6 +10164,205 @@ input[type=text]{font:500 16px var(--ff);min-height:46px;border-radius:4px;borde
       },
     ],
   };
+  /* csupaszítás: egy koppintásra egy kevésbé fontos sáv elhallgat, a zengés csökken, a dallam előrébb jön */
+
+  /** bare: Csupaszítás: elhallgattat egy kevésbé fontos sávot, és visszavesz a zengésből. */
+  function bare() {
+    const im = { ctr: 0, par: 1, riff: 2, arp: 3 },
+      can = [
+        ...S.xt
+          .filter((x) => x.role in im)
+          .sort((a, b) => im[a.role] - im[b.role])
+          .map((x) => x.id),
+        'acc',
+      ].filter((t) => hear(t) && !S.lock[t] && !S.gone[t] && clipsNow().some((k) => k.t == t)),
+      t = can[0];
+    if (t) S[t] = false;
+    for (const q of TR.map((x) => x[0]))
+      for (const k of ['rev', 'delay']) fxP(q, k, (p) => (p.mix = cl1(p.mix - (q == 'mel' ? 3 : 8), 0, 100)));
+    S.rev = cl1(S.rev - 7, 0, 80);
+    S.echo = cl1(S.echo - 4, 0, 80);
+    S.mix.mel = cl1(S.mix.mel + 3, 0, 100);
+    return t
+      ? 'Elhallgatott: ' + new DOMParser().parseFromString(trn(t), 'text/html').body.textContent + '. A sávoknál visszakapcsolhatod.'
+      : 'Nincs több elvehető sáv, a zengésből vettem vissza.';
+  }
+  MD.bare = ['Csupaszítás', bare];
+  /* színpad: a sávok helye balra-jobbra (panoráma) és közel-távol (hangerő, magasak, zengés) */
+  const DEP0 = { mel: 16, bass: 34, drum: 52, acc: 70 },
+    /** depOf: Milyen messze áll egy sáv a színpadon (0 közel, 100 távol). */
+    depOf = (t) =>
+      S.dep && S.dep[t] != null
+        ? S.dep[t]
+        : DEP0[t] != null
+          ? DEP0[t]
+          : { arp: 44, ctr: 86, par: 26, riff: 40 }[(S.xt.find((x) => x.id == t) || {}).role] || 60;
+
+  /** stY: Távolságból függőleges hely a színpadon. */
+  const stY = (d) => 84 - d * 0.72,
+    /** plain: HTML-jelölés eltávolítása egy névből. */
+    plain = (s) => new DOMParser().parseFromString(s, 'text/html').body.textContent;
+
+  /** stPos: Egy hangszer helye és mérete a színpadon. */
+  function stPos(b, t) {
+    const d = depOf(t);
+    b.style.left = 50 + S.ch[t].pan * 0.35 + '%';
+    b.style.top = stY(d) + '%';
+    b.style.fontSize = 17 - d * 0.045 + 'px';
+    b.style.zIndex = 100 - Math.round(d);
+  }
+
+  /** stView: A színpad kirajzolása. */
+  function stView() {
+    const cur = S.sel == 'master' ? 'mel' : S.sel;
+    $('stp').innerHTML = TR.map(([t, n]) => {
+      const c = t == 'drum' ? th[2] : tcol(t);
+      return `<button data-st="${t}" class="${t == cur ? 'on' : ''}${hear(t) ? '' : ' off'}" aria-pressed="${t == cur}" style="--sc:${c};--sk:${lum(c) > 0.18 ? '#000' : '#fff'}">${n}</button>`;
+    }).join('');
+    for (const b of $('stp').children) {
+      stPos(b, b.dataset.st);
+      stLab(b);
+    }
+    $('stn').innerHTML = 'Hangszín: <b>' + trn(cur) + '</b>. Koppints egy hangszerre, és itt állítod a hangját.';
+  }
+
+  /** stLab: A hangszer helyének szöveges leírása képernyőolvasóhoz. */
+  const stLab = (b) => {
+    const t = b.dataset.st,
+      p = S.ch[t].pan,
+      d = depOf(t);
+    b.setAttribute(
+      'aria-label',
+      `${plain(trn(t))}, ${p < -8 ? 'bal oldalt' : p > 8 ? 'jobb oldalt' : 'középen'}, ${d < 30 ? 'közel' : d < 65 ? 'középen hátrébb' : 'távol'}`,
+    );
+  };
+  /* a mélység változását a húzás kezdetéhez méri, így oda-vissza húzva ugyanoda ér */
+
+  /** stMove: Húzás közben átállítja a panorámát, a hangerőt, a magasakat és a zengést. */
+  function stMove(z, pan, dep) {
+    const t = z.t,
+      lim = t == 'bass' ? 0 : t == 'drum' ? 30 : 100;
+    S.ch[t].pan = Math.round(cl1(pan, -lim, lim)) || 0;
+    dep = Math.round(cl1(dep, 0, 100));
+    S.dep = { ...S.dep, [t]: dep };
+    const k = dep - z.d;
+    S.mix[t] = Math.round(cl1(z.m - k * 0.3, 4, 100));
+    S.ch[t].hi = Math.round(cl1(z.h - k * 0.07, -12, 12));
+    const f = (S.fxc[t] || []).find((f) => f.t == 'rev' && f.on);
+    if (f && t != 'bass') {
+      f.p = { ...FC0('rev'), ...f.p, mix: Math.round(cl1(z.r + k * (t == 'drum' ? 0.15 : 0.45), 0, 80)) };
+      bus && bus.tune(t, f);
+    }
+    bus && bus.set();
+  }
+
+  /** stGrab: A húzás kiinduló értékei. */
+  const stGrab = (t) => {
+    S.ch = { ...S.ch, [t]: { ...S.ch[t] } };
+    S.mix = { ...S.mix };
+    S.fxc = clone(S.fxc);
+    let f = (S.fxc[t] || []).find((f) => f.t == 'rev' && f.on);
+    if (!f && t != 'bass') {
+      f = { id: nid(), t: 'rev', on: true, p: { ...FC0('rev'), size: 60, mix: 0 } };
+      S.fxc[t] = [...(S.fxc[t] || []), f];
+      rewire(t);
+    }
+    return { t, d: depOf(t), m: S.mix[t], h: S.ch[t].hi, r: f ? +{ ...FC0('rev'), ...f.p }.mix : 0, p: S.ch[t].pan };
+  };
+  {
+    let z = null;
+    const P = $('stp');
+    P.addEventListener('pointerdown', (e) => {
+      const b = e.target.closest('[data-st]');
+      if (!b) return;
+      const t = b.dataset.st;
+      z = { b, t, x: e.clientX, y: e.clientY, mv: 0 };
+      b.setPointerCapture(e.pointerId);
+    });
+    P.addEventListener('pointermove', (e) => {
+      if (!z) return;
+      const dx = e.clientX - z.x,
+        dy = e.clientY - z.y;
+      if (!z.mv) {
+        if (Math.hypot(dx, dy) < 6) return;
+        z.mv = 1;
+        z.g = stGrab(z.t);
+      }
+      const r = $('stage').getBoundingClientRect();
+      stMove(z.g, z.g.p + ((dx / r.width) * 100) / 0.35, z.g.d - ((dy / r.height) * 100) / 0.72);
+      stPos(z.b, z.t);
+    });
+    const up = () => {
+      if (!z) return;
+      const t = z.t;
+      z = null;
+      S.sel = t;
+      draw();
+    };
+    P.addEventListener('pointerup', up);
+    P.addEventListener('pointercancel', up);
+    P.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-st]');
+      if (b && e.detail == 0) {
+        S.sel = b.dataset.st;
+        draw();
+      }
+    });
+    P.addEventListener('keydown', (e) => {
+      const b = e.target.closest('[data-st]'),
+        k = { ArrowLeft: [-10, 0], ArrowRight: [10, 0], ArrowUp: [0, 8], ArrowDown: [0, -8] }[e.key];
+      if (!b || !k) return;
+      e.preventDefault();
+      const t = b.dataset.st,
+        g = stGrab(t);
+      stMove(g, g.p + k[0], g.d + k[1]);
+      S.sel = t;
+      draw();
+      P.querySelector(`[data-st="${t}"]`).focus();
+    });
+  }
+  /* hangszín szavakkal: két saját EQ a sáv elején; [EQ sorszáma, mező, lépés dB-ben] */
+  const TW = {
+    fat: ['Vastagabb', 1, 'lo', 2],
+    clr: ['Tisztább', 1, 'mid', -2],
+    near: ['Előrébb', 2, 'mid', 2],
+    air: ['Levegősebb', 1, 'hi', 2],
+    dull: ['Tompább', 1, 'hi', -2],
+    thin: ['Vékonyabb', 1, 'lo', -2],
+    zero: ['Alaphelyzet'],
+  };
+  $('tone').innerHTML = Object.entries(TW)
+    .map(([k, v]) => `<button data-tw="${k}">${v[0]}</button>`)
+    .join('');
+  $('tone').onclick = (e) => {
+    const w = TW[e.target.dataset.tw];
+    if (!w) return;
+    const t = S.sel == 'master' ? 'mel' : S.sel,
+      n = plain(trn(t));
+    S.sel = t;
+    S.fxc = clone(S.fxc);
+    let A = S.fxc[t] || [],
+      msg;
+    if (!w[1]) {
+      A = A.filter((f) => !f.w);
+      msg = n + ': a hangszín alaphelyzetben.';
+    } else {
+      let f = A.find((f) => f.w == w[1]);
+      if (!f) {
+        f = { id: nid(), t: 'eq', w: w[1], on: true, p: { ...FC0('eq'), mf: w[1] == 1 ? 7.5 : 73 } };
+        A = [f, ...A];
+      }
+      f.on = true;
+      const v = +f.p[w[2]] || 0,
+        x = cl1(v + w[3], -8, 8);
+      f.p[w[2]] = x;
+      msg = x == v ? n + ': ennél többet már nem érdemes.' : `${n}: ${w[0].toLowerCase()} (${x > 0 ? '+' : ''}${x} dB).`;
+    }
+    S.fxc[t] = A;
+    draw();
+    rewire(t);
+    toast(msg);
+  };
   $('moods').innerHTML = Object.entries(MD)
     .map(([k, v]) => `<button data-md="${k}">${v[0]}</button>`)
     .join('');
@@ -9960,13 +10372,13 @@ input[type=text]{font:500 16px var(--ff);min-height:46px;border-radius:4px;borde
     S.bg = { ...S.bg, p: { ...S.bg.p } };
     S.fxc = clone(S.fxc);
     S.mix = { ...S.mix };
-    m[1]();
+    const msg = m[1]();
     keyM = {};
     draw();
     if (bus) bus.set();
     [...TR.map((t) => t[0]), 'master'].forEach(rewire);
     if (!on) play(S.mode == 'song' ? cur0 : 0);
-    toast(m[0] + ' lett. A Vissza gomb visszaveszi.');
+    toast(msg || m[0] + ' lett. A Vissza gomb visszaveszi.');
   };
   /* egyszerű vagy teljes nézet */
 
@@ -10245,6 +10657,9 @@ input[type=text]{font:500 16px var(--ff);min-height:46px;border-radius:4px;borde
         d.kit = S.kit;
         d.beat = v.map((x, i) => (old[i] || old.filter(Boolean).length >= 4 ? x : '0'.repeat(16)));
       });
+      const z = S.lz;
+      ghostAll();
+      S.lz = z;
     } else if (t == 'bass') {
       if (!S.bg.on && !S.ubass) {
         const c = pick(Object.keys(BC));
@@ -10263,6 +10678,7 @@ input[type=text]{font:500 16px var(--ff);min-height:46px;border-radius:4px;borde
         d.chords = Array.from({ length: d.bars }, (_, i) => n[i % 4]);
         d.ap = ap;
       });
+      slowCh();
       eachP((d) => {
         const o = S;
         S = { ...S, ...d };
@@ -10274,7 +10690,10 @@ input[type=text]{font:500 16px var(--ff);min-height:46px;border-radius:4px;borde
         Object.values(d.xn || {}).forEach(fixN);
         S = o;
       });
-    } else setAll(t, phrase(t));
+    } else {
+      setAll(t, phrase(t));
+      slowSet(t);
+    }
     S[t] = true;
     delete S.gone[t];
   }
@@ -11428,7 +11847,7 @@ input[type=text]{font:500 16px var(--ff);min-height:46px;border-radius:4px;borde
         } else
           for (let j = 0; j < N * 2; j++)
             S.beat.forEach((b, d) => {
-              if (b[j % 16] == '1') add(j / 2, 0.4, 0, d);
+              if (b[j % 16] > '0') add(j / 2, b[j % 16] == '2' ? 0.2 : 0.4, 0, d);
             });
       });
     }
@@ -12895,15 +13314,80 @@ input[type=text]{font:500 16px var(--ff);min-height:46px;border-radius:4px;borde
         pmsg('Nem sikerült törölni.');
       }
   };
-  const NO = 'A mentés itt most nem érhető el. Nyisd meg az appot a saját Claude-fiókodban.';
+  const NO =
+    'A mentés itt most nem érhető el.' +
+    (window.claude ? ' Nyisd meg az appot a saját Claude-fiókodban.' : ' Privát böngészőablakban a dalok nem menthetők.');
+  /* saját weboldalon a dalok ennek a böngészőnek a tárolójába (IndexedDB) kerülnek; ugyanazt a felületet adja, mint a Claude tárolója */
+
+  /** webDb: Dalkönyvtár a böngészőben, ha az app saját weboldalon fut. */
+  function webDb() {
+    const op = () =>
+        new Promise((ok, no) => {
+          const q = indexedDB.open('axiom-konyvtar', 1);
+          q.onupgradeneeded = () => q.result.createObjectStore('d');
+          q.onsuccess = () => ok(q.result);
+          q.onerror = () => no(q.error);
+        }),
+      run = async (m, fn) => {
+        const d = await op();
+        return new Promise((ok, no) => {
+          const t = d.transaction('d', m),
+            q = fn(t.objectStore('d'));
+          t.oncomplete = () => {
+            d.close();
+            ok(q.result);
+          };
+          t.onerror = t.onabort = () => {
+            d.close();
+            no(t.error);
+          };
+        });
+      },
+      L = [],
+      all = async () => {
+        const k = await run('readonly', (s) => s.getAllKeys()),
+          v = await run('readonly', (s) => s.getAll());
+        return { docs: k.map((id, i) => ({ id, data: () => v[i] })) };
+      },
+      tell = async () => {
+        const s = await all();
+        L.forEach((f) => f(s));
+      };
+    return {
+      doc: (p) => {
+        const id = p.split('/').pop();
+        return {
+          set: async (o) => {
+            await run('readwrite', (s) => s.put(o, id));
+            await tell();
+          },
+          delete: async () => {
+            await run('readwrite', (s) => s.delete(id));
+            await tell();
+          },
+        };
+      },
+      collection: () => ({
+        onSnapshot(f, e) {
+          L.push(f);
+          all().then(f, e);
+        },
+      }),
+    };
+  }
   (async () => {
     const slow = setTimeout(() => lm('A könyvtár betöltése a szokásosnál tovább tart…'), 1e4);
     try {
       const [d, u] = window.claude && claude.use ? await Promise.all([claude.use('db'), claude.use('user')]) : [];
       const id = u && (await u.id());
-      if (!d || !id) throw 0;
-      db = d;
-      col = 'data/users/' + id;
+      if (window.claude) {
+        if (!d || !id) throw 0;
+        db = d;
+        col = 'data/users/' + id;
+      } else {
+        db = webDb();
+        col = 'sajat';
+      }
       let first = true;
       db.collection(col).onSnapshot(
         (s) => {
@@ -12922,7 +13406,14 @@ input[type=text]{font:500 16px var(--ff);min-height:46px;border-radius:4px;borde
           synView();
           sndView();
           const n = songs();
-          if (first || !n) lm(n ? 'A dalaidat csak te látod.' : 'Még nincs mentett dalod. Adj nevet a mostaninak, és mentsd el.');
+          if (first || !n)
+            lm(
+              n
+                ? window.claude
+                  ? 'A dalaidat csak te látod.'
+                  : 'A dalaid ebben a böngészőben maradnak. Ha törlöd a böngésző adatait, ezek is elvesznek.'
+                : 'Még nincs mentett dalod. Adj nevet a mostaninak, és mentsd el.',
+            );
           if (first) {
             first = false;
             lock(false);
