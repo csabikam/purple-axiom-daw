@@ -22,6 +22,7 @@ A dalok annak a böngészőnek a tárolójában maradnak, ahol elmentetted őket
 - **Műfajok:** progresszív house, melodikus techno, minimal, techno, house, trance, trap, drill, boom bap, lo-fi, afrobeat
 - **Tanulj ebből:** egy betöltött dal tempójából, felépítéséből és hangzásából karakter készül az új dalokhoz; a felvétel a gépeden marad
 - **MIDI- és hangböngésző:** ZIP-csomagok betöltése, előhallgatás, keresés, csillagozás
+- **Gyári csomag:** 228 saját ritmus, basszus, dallam és akkordmenet 12 műfajhoz, és 94 dobhang
 - **Lábdob-műhely:** mélység, hossz, csattanás, teltség
 - **MIDI betöltése:** dob, dallam, akkord vagy basszus .mid fájlból, a dal hangneméhez igazítva
 - **Letöltés:** WAV, MP3, MIDI, sávonként is
@@ -39,7 +40,7 @@ Minden az `index.html` fájlban van: felül a stílusok (CSS), középen a felü
 | Keverő és effektek | `mkbus`, `unit`, `rewire` |
 | Lejátszás | `play`, `stop`, `tick`, `clipStep`, `frame` |
 | Előre számolt hurkok | `makeLoop`, `loopOf`, `pump` |
-| Mastering és letöltés | `finish`, `limit`, `exportA`, `midiBytes`, `midiRead`, `pkLoad`, `brShow` |
+| Mastering és letöltés | `finish`, `limit`, `exportA`, `midiBytes`, `midiRead`, `pkLoad`, `brShow`, `gyDrum`, `gyBass`, `gyMel`, `gyAcc` |
 | Felület | `draw`, `trkView`, `songView`, `synView`, `basView` |
 | Mentés és visszavonás | `keep`, `canon`, `step` |
 

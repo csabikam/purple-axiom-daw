@@ -31,9 +31,9 @@ h2{font-size:22px;line-height:1.15;margin:0 0 12px}
 #pno button::after{content:"";position:absolute;left:50%;bottom:6px;width:8px;height:8px;margin-left:-4px;border-radius:50%;pointer-events:none}#pno button.sc::after{background:var(--note);box-shadow:0 0 0 1px #0008}#pno button.dn{background:var(--note)}
 #rec{border-color:#ff3b4e}#rec.on{background:#ff3b4e;border-color:#ff3b4e;color:#000}
 #pshow{position:absolute;right:8px;bottom:calc(100% + 8px);background:var(--pan)}.pn #pshow{display:none}
-#topb{position:sticky;top:0;z-index:9;background:var(--bg)}html{scroll-padding-top:122px!important}#sk{padding:5px 8px 4px;border-bottom:1px solid var(--line)}#skb{position:relative;height:34px;touch-action:none;cursor:pointer}#sks{display:flex;gap:2px;height:100%}#sks span{display:block;min-width:0;overflow:hidden;white-space:nowrap;font-size:13px;line-height:34px;padding-left:4px;background:var(--tone);border-radius:3px;color:var(--mut)}#sks span.dr{background:color-mix(in srgb,var(--note) 42%,var(--bg));color:var(--ink)}#sks span.now{box-shadow:inset 0 0 0 2px var(--note);color:var(--ink)}#skn{position:absolute;top:-3px;bottom:-3px;left:0;width:3px;margin-left:-1px;background:var(--c2);border-radius:2px;pointer-events:none;box-shadow:0 0 0 1px var(--bg)}#skn::before{content:"";position:absolute;top:-1px;left:-5px;border:6.5px solid transparent;border-top-color:var(--c2);border-bottom:0}#skt{display:flex;justify-content:space-between;font-size:14px;line-height:20px;font-variant-numeric:tabular-nums}
+#topb{position:sticky;top:0;z-index:9;background:var(--bg)}html{scroll-padding-top:152px!important}#sk{padding:5px 8px 4px;border-bottom:1px solid var(--line)}#skb{position:relative;height:34px;touch-action:none;cursor:pointer}#sks{display:flex;gap:2px;height:100%}#sks span{display:block;min-width:0;overflow:hidden;white-space:nowrap;font-size:13px;line-height:34px;padding-left:4px;background:var(--tone);border-radius:3px;color:var(--mut)}#sks span.dr{background:color-mix(in srgb,var(--note) 42%,var(--bg));color:var(--ink)}#sks span.now{box-shadow:inset 0 0 0 2px var(--note);color:var(--ink)}#skn{position:absolute;top:-3px;bottom:-3px;left:0;width:3px;margin-left:-1px;background:var(--c2);border-radius:2px;pointer-events:none;box-shadow:0 0 0 1px var(--bg)}#skn::before{content:"";position:absolute;top:-1px;left:-5px;border:6.5px solid transparent;border-top-color:var(--c2);border-bottom:0}#skt{display:flex;gap:6px;align-items:center;padding-top:5px;font-size:14px;line-height:19px;font-variant-numeric:tabular-nums}#skt>div{flex:none;margin-left:auto;text-align:right;white-space:nowrap}#skt b,#skt span{display:block}#skt select{width:auto;min-height:44px;height:44px;margin:0;padding:0 24px 0 10px;font-size:15px;text-overflow:ellipsis}#tkey{flex:0 0 68px}#tsc{flex:1 1 0;min-width:0;max-width:220px}#skt select.on{border-color:var(--note)}
 #nav{background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:6px;align-items:center;padding:6px 8px}#nav button{min-height:44px;padding:0 8px}#loop{min-width:72px}#undo,#redo{padding:2px 1px!important;width:46px;line-height:1}#undo svg,#redo svg{margin:auto}#undo small,#redo small{display:block;font-size:13px;margin-top:2px;pointer-events:none}
-#toast{position:fixed;left:50%;top:126px;transform:translateX(-50%);z-index:12;background:var(--ink);color:var(--bg);border-radius:6px;padding:10px 14px;font-size:15px;width:max-content;max-width:calc(100% - 32px)}
+#toast{position:fixed;left:50%;top:156px;transform:translateX(-50%);z-index:12;background:var(--ink);color:var(--bg);border-radius:6px;padding:10px 14px;font-size:15px;width:max-content;max-width:calc(100% - 32px)}
 #nb{margin-left:auto;width:60px;font-size:13px;line-height:15px;text-align:center;color:var(--mut)}#nbpm{display:block;width:100%;height:29px;border:1px solid var(--note);border-radius:4px;background:var(--bg);color:var(--note);font:700 17px var(--ff);text-align:center;padding:0;appearance:textfield;-moz-appearance:textfield}#nbpm::-webkit-inner-spin-button{display:none;-webkit-appearance:none}#nav span{margin-left:auto;font-size:15px;color:var(--mut);white-space:nowrap}
 #bot{position:fixed;left:0;right:0;bottom:0;z-index:9}#tabs{background:var(--bg);border-top:1px solid var(--note);display:grid;grid-template-columns:repeat(7,minmax(0,1fr));padding:4px max(2px,calc(50vw - 420px)) 8px}
 #tabs a{color:var(--mut);text-decoration:none;text-align:center;font-size:13px;font-weight:500;padding:6px 0;border-radius:4px}
@@ -43,7 +43,7 @@ h2{font-size:22px;line-height:1.15;margin:0 0 12px}
 <div id="toast" role="status" hidden></div>
 <div id="br" role="dialog" aria-modal="true" aria-label="MIDI- és hangböngésző" hidden><div id="brh"><div class="row"><button data-bt="midi">MIDI</button><button data-bt="snd">Hangok</button><button id="brx">Bezárás</button></div><div id="brs"></div><input type="search" id="brq" placeholder="Keresés név szerint" aria-label="Keresés név szerint"><div id="brc" role="group" aria-label="Kategória"></div><p id="brm" role="status"></p></div><div id="brl"></div></div>
 <div id="vo" hidden><canvas id="vc"></canvas><div id="vm"><button id="vnext">Másik látvány</button><button id="vplay">PLAY</button><button id="vx">Bezárás</button></div></div>
-<div id="topb"><nav id="nav" aria-label="Lejátszás"><button id="play2">PLAY</button><button id="loop" title="Lejátszás módja"></button><button id="undo" title="Visszavonás"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;pointer-events:none"><path d="M9 5 4 10l5 5M4 10h10a6 6 0 0 1 0 12h-3"/></svg><small>Vissza</small></button><button id="redo" title="Újra"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;pointer-events:none"><path d="m15 5 5 5-5 5M20 10H10a6 6 0 0 0 0 12h3"/></svg><small>Előre</small></button><label id="nb"><input type="number" id="nbpm" inputmode="numeric" min="40" max="240" step="1">BPM</label></nav><div id="sk"><div id="skb" role="slider" tabindex="0" aria-label="Hol tart a dal" aria-valuemin="0"><div id="sks"></div><i id="skn"></i></div><div id="skt"><b id="skp"></b><span id="skc"></span></div></div></div>
+<div id="topb"><nav id="nav" aria-label="Lejátszás"><button id="play2">PLAY</button><button id="loop" title="Lejátszás módja"></button><button id="undo" title="Visszavonás"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;pointer-events:none"><path d="M9 5 4 10l5 5M4 10h10a6 6 0 0 1 0 12h-3"/></svg><small>Vissza</small></button><button id="redo" title="Újra"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;pointer-events:none"><path d="m15 5 5 5-5 5M20 10H10a6 6 0 0 0 0 12h3"/></svg><small>Előre</small></button><label id="nb"><input type="number" id="nbpm" inputmode="numeric" min="40" max="240" step="1">BPM</label></nav><div id="sk"><div id="skb" role="slider" tabindex="0" aria-label="Hol tart a dal" aria-valuemin="0"><div id="sks"></div><i id="skn"></i></div><div id="skt"><select id="tkey" aria-label="Alaphang"></select><select id="tsc" aria-label="Skála"></select><div><b id="skp"></b><span id="skc"></span></div></div></div></div>
 <div id="bot"><button id="pshow">Zongora</button><div id="dock"><div id="drow"><button id="dhit" class="main">Hang</button><select id="dtr" aria-label="Melyik sáv hangja és hangereje"></select><input type="range" id="dvol" min="0" max="100" aria-label="A kiválasztott sáv hangereje"><output id="dvo"></output></div><div class="dc" role="group" aria-label="Zongora oktávja"><button data-oct="1" aria-label="Oktáv fel">Okt. +</button><button data-oct="-1" aria-label="Oktáv le">Okt. −</button></div><div id="pno" role="group" aria-label="Zongora"></div><div class="dc"><button id="rec" aria-pressed="false" aria-label="Felvétel">Felv.</button><button id="phide" aria-label="Zongora elrejtése">Elrejt</button></div></div><nav id="tabs" aria-label="Funkciók"><a href="#v-kezdes" data-tab="kezdes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l12 8-12 8z"/></svg>Kezdés</a><a href="#v-dallam" data-tab="dallam"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17h5M8 12h6M14 7h7"/></svg>Dallam</a><a href="#v-dobok" data-tab="dobok"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="8" rx="9" ry="4"/><path d="M3 8v8c0 2 4 4 9 4s9-2 9-4V8"/></svg>Dobok</a><a href="#v-basszus" data-tab="basszus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 18V8h5v10h5V8h5v10h5"/></svg>Basszus</a><a href="#v-szinti" data-tab="szinti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12c3-12 7-12 10 0s7 12 10 0"/></svg>Szinti</a><a href="#v-mixer" data-tab="mixer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v18M12 3v18M19 3v18M2 15h6M9 8h6M16 13h6"/></svg>Mixer</a><a href="#v-dalok" data-tab="dalok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Dal</a></nav></div>
 <style>
 header{padding-block:20px 14px}
@@ -164,7 +164,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--note);margin:0}
 #mix{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(67px,130px);justify-content:start;gap:6px;overflow-x:auto;grid-column:1/-1;padding-bottom:6px}.st .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .st{background:var(--p2);border:1px solid var(--line);border-radius:6px;padding:6px;display:grid;gap:6px;justify-items:stretch;text-align:center}
 .st.sel{border-color:var(--note)}.st button{padding:0;font-size:14px;min-height:44px;border-radius:4px}
-.st .nm{border-color:transparent;font-weight:700}.st.sel .nm{color:var(--note)}
+.st .nm{border-color:transparent;font-weight:700}.st .tn{font-style:normal;font-weight:700;font-size:15px;line-height:24px;height:24px;border-radius:4px;background:var(--tone)}.st.sel .tn{background:var(--note);color:var(--onn)}.st .tn+.nm{min-height:36px}.st.sel .nm{color:var(--note)}
 .fd{display:flex;justify-content:center;gap:6px;height:190px}
 .fd input::-webkit-slider-runnable-track{width:4px;height:100%}.fd input::-webkit-slider-thumb{width:28px;height:16px;margin:0 -12px}.fd input::-moz-range-track{width:4px;height:100%}.fd input::-moz-range-thumb{width:28px;height:16px}.fd input{writing-mode:vertical-lr;direction:rtl;width:32px;height:100%;touch-action:none}
 .mt{width:8px;border-radius:2px;background:var(--line);overflow:hidden;position:relative}
@@ -2821,8 +2821,8 @@ input[type=text]{font:500 16px var(--ff);min-height:46px;border-radius:4px;borde
     S.solo = S.solo.filter(has);
     $('mix').innerHTML = [...TR, ['master', 'Fő']]
       .map(
-        ([k, n]) =>
-          `<div class="st" id="st${k}">${k == 'master' ? `<button class="nm" id="nmaster">${n}</button>` : `<button class="nm" id="n${k}">${n}</button>`}<div class="fd"><input type="range" id="v${k}" min="0" max="100" aria-label="${n} hangereje"><div class="mt"><b id="m${k}"></b></div></div><output id="o${k}"></output>${k == 'master' ? '<button id="mreset">Alap</button>' : `<button id="${k}">Némít</button><button id="s${k}">Szóló</button>`}<button data-fxb="${k}">FX</button></div>`,
+        ([k, n], i) =>
+          `<div class="st" id="st${k}"><i class="tn"${k == 'master' ? ' aria-hidden="true">Σ' : `>${i + 1}`}</i>${k == 'master' ? `<button class="nm" id="nmaster">${n}</button>` : `<button class="nm" id="n${k}">${n}</button>`}<div class="fd"><input type="range" id="v${k}" min="0" max="100" aria-label="${n} hangereje"><div class="mt"><b id="m${k}"></b></div></div><output id="o${k}"></output>${k == 'master' ? '<button id="mreset">Alap</button>' : `<button id="${k}">Némít</button><button id="s${k}">Szóló</button>`}<button data-fxb="${k}">FX</button></div>`,
       )
       .join('');
     for (const [k] of TR) {
@@ -3286,6 +3286,7 @@ input[type=text]{font:500 16px var(--ff);min-height:46px;border-radius:4px;borde
     $('roll').style.height = (vt ? n * cw : R * RH) + 'px';
     $('roll').style.width = vt ? R * PU + 'px' : '';
     $('roll').innerHTML = h + `<i id="cur" style="${gBox(cur.s, 1, cur.r, 0, 0, 0, 0)}"></i><i id="head"></i>`;
+    topSc();
     $('strict').classList.toggle('on', S.strict);
     $('strict').setAttribute('aria-pressed', S.strict);
     $('sknote').textContent =
@@ -4699,8 +4700,8 @@ input[type=text]{font:500 16px var(--ff);min-height:46px;border-radius:4px;borde
   }
 
   /** drumBuf: Egy dobhang kiszámítása (lábdob, pergő, cin, taps). */
-  function drumBuf(kit, type) {
-    const kk = type == 0 && S.kk ? JSON.stringify(S.kk) : '',
+  function drumBuf(kit, type, raw) {
+    const kk = type == 0 && S.kk && !raw ? JSON.stringify(S.kk) : '',
       id = kit + type + kk;
     if (DBUF.has(id)) return DBUF.get(id);
     if (kk) {
@@ -4838,8 +4839,17 @@ input[type=text]{font:500 16px var(--ff);min-height:46px;border-radius:4px;borde
     DP2 = [0, 0, 0.12, -0.06, -0.14];
   /* saját minták: {azonosító: {name, buf, root}} */
   const SMP = {},
+    GYC = {},
+    /** gyS: Gyári dobhang elkészítése, amikor először kell. */
+    gyS = (id) => {
+      if (GYC[id]) return GYC[id];
+      const p = id.split('_'),
+        b = p[1] == 'p' ? percBuf(+p[2], +p[3]) : KD[p[1]] ? drumBuf(p[1], +p[2], 1) : null;
+      return b ? (GYC[id] = { name: id, buf: b, g: 1, root: 60 }) : null;
+    },
     /** smpOf: A sávhoz rendelt saját hangminta, ha van. */
-    smpOf = (v) => (typeof v == 'string' && v.slice(0, 4) == 'smp_' ? SMP[v.slice(4)] : null);
+    smpOf = (v) =>
+      typeof v == 'string' && v.slice(0, 4) == 'smp_' ? SMP[v.slice(4)] || (v.slice(4, 7) == 'gy_' ? gyS(v.slice(4)) : null) : null;
   /* a lábdob az alaphanghoz hangolódik */
 
   /** KF: A lábdob hangolása a dal hangneméhez. */
@@ -6973,6 +6983,37 @@ input[type=text]{font:500 16px var(--ff);min-height:46px;border-radius:4px;borde
     chScale(e.target.value);
     draw();
   };
+  /* alaphang és skála a felső sávban: a választás rögzül, az új dalok is ebben készülnek */
+  $('tkey').onchange = (e) => {
+    S.strict = true;
+    S.key = +e.target.value;
+    keyM = {};
+    draw();
+    toast('Alaphang: ' + nm(S.key) + '. Az új dalok is ebben készülnek.');
+  };
+  $('tsc').onchange = (e) => {
+    const v = e.target.value;
+    if (v == '-') {
+      S.strict = false;
+      draw();
+      toast('Feloldva: új dalnál az app választ skálát.');
+      return;
+    }
+    S.strict = true;
+    chScale(v);
+    keyM = {};
+    draw();
+    toast('Skála: ' + SC[v][0] + '. Az új dalok is ebben készülnek.');
+  };
+
+  /** topSc: A felső sáv alaphang- és skálaválasztója. */
+  function topSc() {
+    $('tkey').value = S.key;
+    const f = $('tsc').lastElementChild;
+    if (f) f.hidden = f.disabled = !S.strict;
+    $('tsc').value = S.scale;
+    for (const i of ['tkey', 'tsc']) $(i).classList.toggle('on', S.strict);
+  }
   $('bars').onchange = (e) => {
     push();
     const was = S.bars;
@@ -7754,7 +7795,15 @@ input[type=text]{font:500 16px var(--ff);min-height:46px;border-radius:4px;borde
     });
     return c
       .map((a) =>
-        !a.length ? '0' : row == 2 && a.length > 1 ? (a.length > 2 ? '4' : '3') : Math.max(...a) < M * 0.55 && row != 0 ? '2' : '1',
+        !a.length
+          ? '0'
+          : row == 2 && a.length > 1
+            ? a.length > 2
+              ? '4'
+              : '3'
+            : (Math.max(...a) < M * 0.55 && row != 0) || (Math.max(...a) < 52 && row == 0)
+              ? '2'
+              : '1',
       )
       .join('');
   }
@@ -8088,6 +8137,8 @@ input[type=text]{font:500 16px var(--ff);min-height:46px;border-radius:4px;borde
   $('key').innerHTML = ['C', 'C# / Desz', 'D', 'D# / Esz', 'E', 'F', 'F# / Gesz', 'G', 'G# / Asz', 'A', 'B (A#)', 'H']
     .map((x, i) => `<option value="${i}">${x}</option>`)
     .join('');
+  $('tkey').innerHTML = Array.from({ length: 12 }, (_, i) => `<option value="${i}">${nm(i)}</option>`).join('');
+  $('tsc').innerHTML = $('scale').innerHTML + '<option value="-">Rögzítés feloldása</option>';
 
   /** valid: Ellenőrzi, hogy egy mentett dal használható-e. */
   const valid = (o) => o && SC[o.scale] && Array.isArray(o.notes) && Array.isArray(o.chords) && o.chords.length == o.bars;
@@ -8431,8 +8482,8 @@ input[type=text]{font:500 16px var(--ff);min-height:46px;border-radius:4px;borde
     if (key != sndKey || !$('snd').children.length) {
       sndKey = key;
       $('snd').innerHTML = TR.map(
-        ([t, n]) =>
-          `<div class="sr"><label for="q${t}">${n}</label><select id="q${t}" data-t="${t}">${
+        ([t, n], i) =>
+          `<div class="sr"><label for="q${t}">${i + 1}. ${n}</label><select id="q${t}" data-t="${t}">${
             isPc(t)
               ? PKN.map((n, i) => `<option value="p:${i}">${n} ütősök</option>`).join('')
               : t == 'drum'
@@ -13595,6 +13646,7 @@ input[type=text]{font:500 16px var(--ff);min-height:46px;border-radius:4px;borde
     brK = '',
     brS = '',
     brFav = {},
+    brM = '',
     brLast = null,
     brG = 0;
   try {
@@ -13784,6 +13836,408 @@ input[type=text]{font:500 16px var(--ff);min-height:46px;border-radius:4px;borde
     }
     return { all: L.filter((x) => /\.midi?$/i.test(x.n)).length, bad, ok };
   }
+  /* saját gyári csomag: kézzel írt ritmusok, basszusok, dallamok és akkordmenetek. x erős, o halk, r két gyors, t három gyors ütés */
+  const GYM = {
+    house: ['House', 124, 't9', 'gumi', [4, 7], [4, 1]],
+    techno: ['Techno', 132, 'ind', 'roll', [8, 2], [8, 20]],
+    minim: ['Minimal', 125, 'mini', 'roll', [8, 6], [8, 31]],
+    melt: ['Melodikus techno', 124, 'mel', 'roll', [8, 3], [8, 21]],
+    prog: ['Progresszív house', 123, 'deep', 'reese', [8, 8], [8, 17]],
+    trance: ['Trance', 138, 't9', 'gumi', [2, 0], [5, 1]],
+    trapn: ['Trap', 142, 't8', 'b808', [6, 1], [5, 3]],
+    drill: ['Drill', 142, 't8', 'b808', [4, 0], [5, 2]],
+    boom: ['Boom bap', 90, 'lf', 'gumi', [4, 1], [4, 2]],
+    lofih: ['Lo-fi', 76, 'lf', 'gumi', [4, 0], [4, 8]],
+    afrob: ['Afrobeat', 104, 'ak', 'gumi', [3, 3], [4, 1]],
+    brk: ['Breakbeat', 134, 'br', 'reese', [8, 10], [8, 23]],
+  };
+  /* név|lábdob|pergő|taps|cin|nyitott cin|a második ütem vége: k lábdob, s pergő, h cin, c taps, d lábdob nélkül */
+  const GYR = {
+    house: `Pincelejárat|x...x...x...x...||....x.......x...|o.oxo.oxo.oxo.ox|..x...x...x...x.|k
+Napfelkelte a tetőn|x...x...x...x...||....x.......x...|x.o.x.o.x.o.x.o.|..x...x...x...x.|h
+Fapadló|x...x...x...x..x|.......o.o......|....x.......x...|oxo.oxo.oxo.oxox|..x...x...x...x.|s
+Chicagói gép|x...x...x...x...|....x..x....x...|............x...|xoxoxoxoxoxoxoxo|......x.......x.|c
+Hajnali büfé|x...x...x..xx...||....x.......x..o|..ox..ox..ox..ox|..x...x...x...x.|k
+Tükörgömb|x...x...x...x...||....x.......x...|x.xxx.xxx.xxx.xx|..x...x...x...x.|h
+Oldalra billen|x...x...x...x...|...o......o..o..|....x.......x...|..x..ox...x..ox.|..........x.....|s
+Meleg lemez|x...x...x...x.o.||....x.......x...|o.x.o.xoo.x.o.xo|......x.......x.|d`,
+    techno: `Vasöntöde|x...x...x...x...||............x...|..x...x...x...x.|..x...x...x...x.|h
+Éjszakai műszak|x...x...x...x...||....x.......x...|xoxoxoxoxoxoxoxo||d
+Alagútfúró|x..ox..ox..ox..o|||..x...x...x...x.|..............x.|k
+Hideg beton|x...x...x...x...|......o..o....o.||oxoxoxoxoxoxoxox|..x...x...x...x.|s
+Tizenhatodos futószalag|x...x...x...x...||....x.......x...|xxxxxxxxxxxxxxxx|..x...x...x...x.|d
+Szikrakisülés|x...x...x.x.x...||.......x......x.|..xo..xo..xo..xo||c
+Transzformátorház|x...x...x...x...|...x..x...x..x..||o.o.o.o.o.o.o.o.|..x...x...x...x.|s
+Robotkar|x...x...x...x..x||....x.......x...|..xx..xx..xx..xr||h`,
+    minim: `Tűhegy|x...x...x...x...||....o.......o...|..x...x...x...x.||h
+Halk lépcsőház|x...x...x...x...|.......o......o.|............x...|..xo..x...xo..x.||s
+Csepegő csap|x...x...x...x...|...o......o.....|....x.......x...|o.x...x.o.x...xo||k
+Papírvágó|x...x...x..x....||....x.......x...|..x..ox...x..ox.|..............o.|c
+Üres galéria|x...x...x...x...|......o...o.....||o.o.x.o.o.o.x.o.||d
+Három lépés oldalra|x..x..x.x...x...||....x.......x...|..x...x...x...x.||h
+Zsebóra|x...x...x...x...|..o..o..o..o..o.||....x.......x...||s
+Neoncső zúg|x...x...x...x.o.||....x..o....x...|.ox..ox..ox..ox.||k`,
+    melt: `Távoli vihar|x...x...x...x...||............x...|..x...x...x...x.||d
+Lassú dagály|x...x...x...x...||....x.......x...|o.x.o.x.o.x.o.x.|..............x.|h
+Csillagtérkép|x...x...x...x...|.......o.......o|....x.......x...|..xo..xo..xo..xo||s
+Fekete tó|x...x...x...x...|...o..o....o..o.||x.o.x.o.x.o.x.o.|..x...x...x...x.|k
+Hosszú árnyék|x...x...x...x...||....x.......x...|..xx..xx..xx..xx||d
+Harang a ködben|x...x...x..xx...||............x..o|o.x.o.x.o.x.o.x.|......x.......x.|c
+Utolsó komp|x...x...x...x...|......o......o..|....x.......x...|xoxoxoxoxoxoxoxo||h
+Északi fény|x...x...x...x...||....x.......x...|..x...x...x..ox.|..x...x...x...x.|k`,
+    prog: `Nyitott országút|x...x...x...x...||....x.......x...|o.xoo.xoo.xoo.xo|..x...x...x...x.|h
+Reggeli pára|x...x...x...x...|.......o........|....x.......x...|x.o.x.o.x.o.x.o.|..............x.|s
+Kilátó|x...x...x...x..o||....x.......x...|..xo..xo..xo..xo|..x...x...x...x.|k
+Vonatablak|x...x...x...x...|...o...o...o...o|....x.......x...|xoxoxoxoxoxoxoxo||d
+Tengerszint|x...x...x...x...||....x.......x...|..x...x...x...x.|......x.......x.|h
+Mély levegő|x...x...x...x...||............x...|o.x.o.x.o.x.o.x.||c
+Aranyóra|x...x...x.o.x...||....x.......x...|xxoxxxoxxxoxxxox|..x...x...x...x.|k
+Parti út|x...x...x...x...|......o..o......|....x.......x...|..xx..x...xx..x.|..x...x...x...x.|s`,
+    trance: `Csúcsidő|x...x...x...x...||....x.......x...|xoxoxoxoxoxoxoxo|..x...x...x...x.|d
+Szárnyalás|x...x...x...x...|...........o....|....x.......x...|x.xxx.xxx.xxx.xx|..x...x...x...x.|h
+Lézerszövet|x...x...x...x...|..............o.|....x.......x...|o.o.o.o.o.o.o.o.|..x...x...x...x.|s
+Napkitörés|x...x...x...x...|.............oxx|....x.......x...|xoxxxoxxxoxxxoxx|..x...x...x...x.|d
+Végtelen híd|x...x...x...x...|.......o......o.|....x.......x...|..xo..xo..xo..xo|..x...x...x...x.|k
+Fénysebesség|x...x...x...x.x.||....x.......x...|oxoxoxoxoxoxoxox|..x...x...x...x.|h`,
+    trapn: `Éjféli kocsisor|x.....x...x.....|........x.......||x.x.x.x.x.x.rrx.||k
+Arany lánc|x.........x..x..|........x.......||x.x.x.xxx.x.x.t.||h
+Hideg telefon|x..x......x.....|........x.......|........x.......|x.x.rrx.x.x.x.x.||k
+Üres parkoló|x.............x.|........x.......||x.x.x.x.x.t.x.rr|......x.........|s
+Füst a tükörben|x.....x..x......|........x.....o.||xoxoxoxoxoxoxoxo||h
+Kamera a sarkon|x..x..x.........|........x.......||x.x.x.x.t.x.x.xx||k
+Lassú lift|x.........x.....|........x.......|........x.......|x...x...x...x.r.|......x.........|c
+Gyémántpor|x.x.......x...x.|........x.......||xxx.xxx.x.x.t.t.||h`,
+    drill: `Déli part|x..x......x..x..|........x.....x.||x..x..x.x..x..x.||h
+Szürke tömb|x.....x....x....|........x.......||x..x..x.x..x.rx.||k
+Kapucni|x....x....x.....|........x.....x.||x..x..xxx..x..x.||s
+Bezárt kapu|x..x.........x..|........x......o||x.x..x.x..x.t.x.||h
+Hosszú busz|x.........x.....|........x..x....||x..x..x.x..xr.x.||k
+Neon a pocsolyában|x..x..x.........|........x.....x.|........x.......|x..x..x.x..x..rr||h`,
+    boom: `Poros tasak|x......x..x.....|....x.......x..o||x.o.x.o.x.o.x.o.||k
+Lépcsőház 93|x..x....x.x.....|....x..o....x...||x.x.x.x.x.x.x.x.||s
+Zsebre tett kéz|x.......x.x....o|....x.......x...||x.oxx.oxx.oxx.ox||k
+Kazetta B oldal|x.x....x..x.....|....x....o..x...||x.x.x.x.x.x.x.x.|..............x.|s
+Rágógumi|x.....x...xx....|....x.......x..o||xoxoxoxoxoxoxoxo||k
+Kőfal|x.........x.x...|....x..o.o..x...||x.o.x.o.x.o.x.o.|......x.........|s
+Sarki bolt|x..x..x...x.....|....x.......x...|....x.......x...|x.x.x.x.x.x.x.xo||k
+Metrópótló|x......xx.x.....|....x.......x.o.||x.ooxxooxxoox.oo||s`,
+    lofih: `Esős ablak|x.........x.....|....x.......x...||x.o.x.o.x.o.x.o.||h
+Kihűlt tea|x..x......x.....|....x.......x..o||o.x.o.x.o.x.o.x.||s
+Macska a párkányon|x......x..x.....|....x.......x...||x.oxo.oxx.oxo.ox||k
+Vasárnap délután|x.....x...x.....|....x.......x...|............o...|x...x...x...x...|......o.........|h
+Régi füzet|x.x.......x.....|....x..o....x...||oxoxoxoxoxoxoxox||s
+Takaró alatt|x.........xx....|....x.......x...||x.o.x.ooo.o.x.o.||k
+Lámpafény|x.......x.x.....|....x.......x..o||x.x.x.x.x.x.x.x.|..............o.|h
+Csendes könyvtár|x..o......x.....|....o.......x...||o.o.o.o.o.o.o.o.||s`,
+    afrob: `Lagosi este|x...x...x...x...|...x..x...x.....||x.oox.oox.oox.oo|..............x.|k
+Homokos lábak|x.....x...x.....|...x......x.x...||xoooxoooxoooxooo||s
+Piactér|x...x.....x.x...|...x..x.....x...||x.xox.xox.xox.xo|......x.........|k
+Tengerparti büfé|x..x....x.....x.|......x.....x...|...x......x.....|xoxoxoxoxoxoxoxo||h
+Mangófa|x.......x.....x.|...x..x...x.x...||o.xoo.xoo.xoo.xo||k
+Délutáni szél|x...x...x...x..x|...x......x.....|............x...|xooxooxoxooxooxo||s
+Esti dobkör|x.....x.x.....x.|...x..x...x.....|...o......o.....|x.x.x.x.x.x.x.x.|..x.......x.....|c
+Körtánc|x..x..x...x.....|......x...x.x...||xoxxoxxoxoxxoxxo||k`,
+    brk: `Törött korlát|x.x.......xx....|....x..o.o..x..o||x.x.x.x.x.x.x.x.||s
+Raktárépület|x..x......x.....|....x.......x...||xoxoxoxoxoxoxoxo|......x.......x.|k
+Körhinta|x......x..x.....|....x..o.x..x...||x.oxx.oxx.oxx.ox||s
+Gyorsforgalmi|x.x...x...x.....|....x.......x..x||x.x.x.x.x.x.x.x.|..............x.|h
+Üvegszilánk|x.....x..xx.....|....x.o.....x.o.||oxoxoxoxoxoxoxox||k
+Ugróiskola|x..x....x.x.....|....x..x....x...|....x.......x...|..x...x...x...x.|......x.......x.|s`,
+  };
+  /* basszus: 0 alaphang, 1 terc, 2 kvint, 3 szeptim, 4 oktáv; - kitart, . szünet; a-e ugyanez rácsúszva */
+  const GYB = {
+    house: `Gumikerék|..0...0...0-.03.;..0...0...0-.42.
+Ugró labda|0..0..4...0.4.2.;0..0..4...3.2.0.
+Pincebasszus|0..00..3..0.0.4.;0..00..3..2.3.0.
+Esti séta|0--.0.2.3--.2.0.;0--.0.2.3--.4-3.
+Olajos lánc|..00..0...00..3a;..00..0...33..2a`,
+    techno: `Gördülő kő|.000.000.000.000
+Alagsori motor|..0...0...0...0.;..0...0...0..00.
+Vontatókötél|.00..00..00..003;.00..00..00..000
+Síndobogás|0.00.00.0.00.03.
+Fúrófej|..00..00..00..4a`,
+    minim: `Lábujjhegyen|0.....0...3.....;0.....0.....2.0.
+Kopogtatás|..0..0....0..3..
+Kis kavics|0..0......0..4..;0..0......3..2..
+Csendes lépés|......0...0.....;......0...0..3a.
+Gombostű|0.0....0..0....3`,
+    melt: `Mély hullám|.000.000.000.000;.000.000.000.004
+Sötét folyosó|..0-..0-..0-..0-;..0-..0-..0-..4-
+Szívverés|0-..0-..0-..0-3a
+Holdjárás|.00..00..00.0.4a
+Fenékáram|..000.0...000.3.`,
+    prog: `Hosszú táv|..0-..0-..0-..0-;..0-..0-..3-..2-
+Lejtő|0-.0..0-.0..3-2-;0-.0..0-.0..4-3-
+Sima aszfalt|.0.0.0.0.0.0.0.4
+Kompátkelés|0--...0-0--...3a;0--...0-0--...2a
+Kora reggel|..0..0....0..04.`,
+    trance: `Ellenütem|..0...0...0...0.
+Háromszoros vágta|.000.000.000.000;.000.000.000.044
+Oktávugrás|..0.4.0...0.4.0.;..0.4.0...3.4.3.
+Emelkedő|.00..00..00..04e`,
+    trapn: `Mély csúszás|0-----0---0--c--;0-----0---0---e-
+Remegő szélvédő|0---------0--0--;0---------3--c--
+Lassú süllyedés|0--0------0-----;0--0------0---d-
+Nehéz ajtó|0-------------2-;0-----0-------e-
+Kettős ütés|0.0-------0---3a`,
+    drill: `Csúszós kanyar|0--0------e--c--;0--0------2--d--
+Hullámlemez|0-----e----c----;0-----2----d----
+Sikátor|0----0----e---b-;0----0----2-----
+Fékcsikorgás|0--0--e------c--`,
+    boom: `Állj meg a sarkon|0-.....0..0-.3.4;0-.....0..0-.2.0
+Bólogatós|0--0....0-2-..3.;0--0....0-2-..4.
+Nagybőgős|0-..2-..3-..2-..;0-..2-..4-..3-..
+Vastag zsinór|0-...0..3-0-....
+Hátsó ülés|0-0....3..2-0...`,
+    lofih: `Puha szék|0-----..2-....0.;0-----..3-....2.
+Lassú eső|0--.....0-..2-..
+Öreg nagybőgő|0-..0-..2-..3-..;0-..0-..3-..2-..
+Félálom|0-------..0.2-..;0-------..3-....`,
+    afrob: `Ringó csípő|0..0..2...3.2...;0..0..2...4.3...
+Folyóparti|0-....0-..3-2-..
+Napernyő|0..2..3...2.0...;0..2..4...3.2...
+Lágy hullám|0-.0....0-.2..3.
+Hátradőlve|..0...0.3...2.0.`,
+    brk: `Kábelköteg|0-..0..0..3-....;0-..0..0..2-..4.
+Szakadt hangfal|0---..0-..0---c-
+Kerülőút|0-0....3..0-2...
+Fordulat|0-.0....4-.3..2.`,
+  };
+  /* dallam: 1-7 a moll skála foka, z y x w: 7 6 5 4 lent, a b c d e: 8 9 10 11 12; négy ütem, nyolcadokban */
+  const GYD = {
+    house: `Integetés|5..3..5.4..3..1.5..3..5.7..5..4.
+Kávézóterasz|1.3.5-..4.3.1-..1.3.5-..7.5.4-..
+Piros szoknya|5.5..4.3-.1..3..5.5..4.7-.5..3..`,
+    techno: `Riasztófény|1...1..3....1...1...1..3....z...
+Monoton jel|5..5..5.5..5..4.5..5..5.5..5..3.
+Fémhang|1.1..1..3.1..1..1.1..1..4.3..1..`,
+    minim: `Két szó|1......3........1......z........
+Kapucsengő|..5...4.......3...5...4.......1.
+Papírhajó|1..5......4..3..1..5......3..z..`,
+    melt: `Csillaghullás|5--3--1-7--5--3-6--5--3-4--3--z-
+Éjjeli vonat|1-3-5-a-7---5---1-3-5-7-6---5---
+Üzenet a palackban|a--7-5--6--5-3--4--3-1--3---z---
+Utolsó fény|5---4-3-1-------5---4-3-7-------
+Végtelen lépcső|1.3.5.7.3.5.7.a.z.2.4.6.z.2.5.7.
+Mély kút|1-----3-z-------1-----4-3-------`,
+    prog: `Hazafelé|3--4--5-5---3---4--3--1-1-------
+Tágas égbolt|5---7-a-7-5-4---3---5-4-3-1-----
+Gyertyafény|1--3--5-4--3--1-z--1--3-1-------
+Ablaknyitás|5-5-7--5--4-3---4-4-5--3--1-z---
+Vitorla|a---7---5---4-3-5---4---3-------`,
+    trance: `Kitárt karok|5.5.7.a.7.5.4.3.4.4.5.7.5.4.3.1.
+Szivárványhíd|a--7--5-6--5--3-4--5--6-7---5---
+Zuhanás felfelé|1-3-5-7-a-7-5-3-1-4-6-a-b-7-5-4-
+Ezer lámpás|5---a---7-5-4-5-6---a---7-------`,
+    trapn: `Kihalt utca|5.4.3---5.4.1---5.4.3---6.5.4---
+Zenélő doboz|a.7.5.3.a.7.5.3.a.6.5.3.7.6.5.2.
+Fekete autó|1..1..3..1..z...1..1..3..5..4...
+Hideg csengő|5-------3-1-------------4-3-z---`,
+    drill: `Lefolyórács|1.1.3---1.1.z---1.1.3---5.4.3---
+Szirénák messze|5---4---3---4-3-1---z---1-------
+Rács mögött|a..7..5.6..5..3.a..7..5.4..3..1.`,
+    boom: `Fütyülő szomszéd|5-3-4-1-..3-1-..5-3-4-7-..5-4-..
+Zongora a pincében|1-3---5-4-3-1---1-3---7-5-4-3---
+Régi mozi|a---7-5-4---5---a---7-5-3-------`,
+    lofih: `Levél a zsebben|5--4--3-1-------4--3--1-z-------
+Párás szemüveg|3-5-7---5-3-4---3-5-7---a-7-5---
+Csendes kikötő|1---3---5-----4-3---1---z-------
+Papírsárkány|5-7-5-4-3---1---4-5-4-3-1-------`,
+    afrob: `Nevetés a parton|5.5.4.3..1.3..4.5.5.4.7..5.4..3.
+Kagylófüzér|1.3.4.5...5.4.3.1.3.4.7...5.4.3.
+Naplementetánc|5..4..3.4..3..1.5..4..3.7..5..4.`,
+    brk: `Szétszórt fények|5-..4-3-....1-..5-..4-7-....5-..
+Fordított idő|a--..7--..5--.4.a--..7--..4--.3.`,
+  };
+  /* akkordmenet: a moll fokai; 7 vagy 9 a színezés */
+  const GYA = {
+    house: `Meleg fények|1:7 4:7 1:7 5:7
+Félhomályos bár|1:9 6:7 4:7 5:7
+Gospel a pincéből|6:7 7 1:7 1:7
+Nyári terasz|4:7 5:7 1:7 3:7`,
+    techno: `Egyetlen gondolat|1 1 1 1
+Hideg fordulat|1 1 6 1
+Ipari köd|1 1 7 7`,
+    minim: `Félbehagyott mondat|1:7 1:7 4:7 1:7
+Két szín|1:9 1:9 6:7 6:7`,
+    melt: `Nagy érzés|1 6 3 7
+Sötét szárnyak|1 6 4 5
+Lebegés|6:7 7 1:9 1:9
+Hosszú búcsú|1 3 7 4
+Megérkezés|4 6 1 7`,
+    prog: `Nyílt tenger|1:9 6:7 3:7 7
+Hajnali pálya|6:7 3 7 1
+Visszatérés|1:7 7 6:7 7
+Tisztás|3:7 7 4:9 6:7`,
+    trance: `Himnusz|6 7 1 3
+Könnyes fények|1 6 3 7
+Csúcstámadás|4 6 7 1
+Napfelkelte|6 3 7 4`,
+    trapn: `Sötét szoba|1 1 6 5
+Fenyegetés|1 6 1 5
+Távoli kórus|1 4 6 5`,
+    drill: `Szürke ég|1 6 4 5
+Hátrapillantás|1 1 4 6`,
+    boom: `Bakelitpor|1:9 4:7 1:9 5:7
+Füstös szoba|4:7 1:7 6:7 5:7
+Sarki lámpa|1:7 7 6:7 5:7`,
+    lofih: `Elázott jegyzet|4:9 5:7 1:9 1:9
+Kinti neszek|6:7 5:7 1:7 3:7
+Halk nosztalgia|1:9 4:9 7:7 3:7
+Pihenő|3:7 6:7 4:7 5:7`,
+    afrob: `Ringatózás|1:7 4:7 5:7 1:7
+Meleg homok|6:7 7 1:7 4:7
+Esti szellő|1:9 3:7 4:7 5:7`,
+    brk: `Szürkület|1:9 7 6:7 4:7
+Széles sáv|6 7 1 1`,
+  };
+  /* saját dobhangok: tizennégy kidolgozott készlet; a hangok csak akkor készülnek el, amikor először kellenek */
+  const GYK = {
+    gy0: ['Bársonykalapács', [46, 210, 0.026, 0.46, 0.22, 1.5, 184, 2200, 0.16, 1350, 0.2, 8600, 0.042, 0.6, 0.3]],
+    gy1: ['Vaskapu', [49, 340, 0.015, 0.34, 0.62, 3.1, 208, 1500, 0.17, 1650, 0.16, 7300, 0.05, 0.88, 0.27]],
+    gy2: ['Mélytenger', [40, 150, 0.04, 0.72, 0.14, 1.3, 172, 2300, 0.18, 1150, 0.24, 8800, 0.05, 0.5, 0.36]],
+    gy3: ['Kavics', [54, 260, 0.013, 0.2, 0.42, 1.6, 236, 2700, 0.09, 1900, 0.12, 9400, 0.026, 0.55, 0.18]],
+    gy4: ['Klubfal', [50, 280, 0.018, 0.4, 0.5, 2.4, 198, 1900, 0.17, 1500, 0.19, 8000, 0.046, 0.66, 0.3]],
+    gy5: ['Papírdoboz', [58, 170, 0.022, 0.17, 0.24, 1.9, 182, 1250, 0.12, 1050, 0.13, 5200, 0.05, 0.28, 0.18]],
+    gy6: ['Üvegház', [48, 300, 0.015, 0.3, 0.36, 1.5, 244, 3100, 0.13, 2250, 0.17, 10200, 0.034, 0.8, 0.34]],
+    gy7: ['Széntároló', [43, 230, 0.024, 0.52, 0.48, 4.2, 176, 1400, 0.21, 1300, 0.22, 6600, 0.058, 0.92, 0.3]],
+    gy8: ['Selyemszál', [47, 170, 0.026, 0.32, 0.12, 1.2, 190, 2600, 0.12, 1450, 0.18, 9000, 0.036, 0.42, 0.26]],
+    gy9: ['Csontkopogás', [62, 330, 0.011, 0.15, 0.55, 1.4, 262, 2400, 0.07, 2500, 0.09, 8400, 0.022, 0.7, 0.15]],
+    gya: ['Hosszú 808', [39, 130, 0.05, 0.93, 0.2, 1.6, 166, 2500, 0.15, 1250, 0.21, 8300, 0.038, 0.82, 0.34]],
+    gyb: ['Rövid pofon', [52, 310, 0.014, 0.22, 0.66, 2.2, 220, 1800, 0.11, 1750, 0.14, 7800, 0.03, 0.6, 0.2]],
+    gyc: ['Raktárvisszhang', [45, 250, 0.021, 0.48, 0.4, 2.7, 188, 1700, 0.24, 1400, 0.3, 7500, 0.06, 0.75, 0.4]],
+    gyd: ['Kopott bakelit', [56, 150, 0.028, 0.22, 0.16, 1.5, 164, 1550, 0.15, 1100, 0.15, 4700, 0.055, 0.24, 0.2]],
+  };
+  for (const k in GYK) Object.defineProperty(KD, k, { value: GYK[k][1], enumerable: false });
+  const GYT = ['lábdob', 'pergő', 'cin', 'taps', 'nyitott cin'];
+  /* két ütem dobból hangjegyek; a második ütem végén kis fordulat */
+
+  /** gyDrum: Gyári ritmus sorból hangjegyek. */
+  function gyDrum(L) {
+    const [n, ...R] = L.split('|'),
+      f = R.pop(),
+      nm = ['KICK', 'SNARE', 'CLAP', 'HIHAT', 'OPEN HAT'],
+      T = [];
+    R.forEach((s, i) => {
+      const a = (s || '').padEnd(16, '.').slice(0, 16),
+        b = [...a],
+        put = (q, c) => {
+          if (b[q] == '.') b[q] = c;
+        };
+      if (f == 'k' && i == 0) put(R[0][14] == '.' ? 14 : 11, 'x');
+      if (f == 's' && i == 1) {
+        put(13, 'o');
+        put(15, 'o');
+      }
+      if (f == 'h' && i == 3) b[14] = b[15] = 'r';
+      if (f == 'c' && i == 2) {
+        put(14, 'o');
+        put(15, 'x');
+      }
+      if (f == 'd' && i == 0) for (let q = 12; q < 16; q++) b[q] = '.';
+      if (f == 'd' && i == 4) put(14, 'x');
+      const N = [];
+      [...a, ...b].forEach((c, q) => {
+        const t = q / 4,
+          l = 0.2,
+          m = 60;
+        if (c == 'x' || c == 'o') N.push({ t, m, v: c == 'x' ? [118, 108, 104, q % 4 ? 92 : 104, 100][i] : 46, c: 9, l });
+        if (c == 'r') for (const d of [0, 0.12]) N.push({ t: t + d, m, v: 88, c: 9, l: 0.1 });
+        if (c == 't') for (const d of [0, 0.06, 0.12]) N.push({ t: t + d, m, v: 84, c: 9, l: 0.06 });
+      });
+      if (N.length) T.push({ name: nm[i], N });
+    });
+    return { n, T };
+  }
+
+  /** gyBass: Gyári basszusmenet hangjegyekké. */
+  function gyBass(L) {
+    const [n, s] = L.split('|'),
+      B = s.split(';'),
+      a = B[0] + (B[1] || B[0]),
+      N = [],
+      I = [0, 3, 7, 10, 12];
+    for (let q = 0; q < 32; q++) {
+      const c = a[q],
+        z = '01234'.indexOf(c),
+        w = 'abcde'.indexOf(c),
+        d = z >= 0 ? z : w;
+      if (d < 0) continue;
+      let l = 1;
+      while (q + l < 32 && a[q + l] == '-') l++;
+      if (w >= 0 && N.length) N[N.length - 1].l = q / 4 - N[N.length - 1].t + 0.15;
+      N.push({ t: q / 4, m: 36 + I[d], v: q % 16 ? 96 : 116, c: 1, l: (l / 4) * (l > 1 ? 0.95 : 0.8) });
+    }
+    return { n, T: [{ name: '808', N }] };
+  }
+  const GYO = { w: -7, x: -5, y: -4, z: -2, 1: 0, 2: 2, 3: 3, 4: 5, 5: 7, 6: 8, 7: 10, a: 12, b: 14, c: 15, d: 17, e: 19 };
+
+  /** gyMel: Gyári dallam hangjegyekké. */
+  function gyMel(L) {
+    const [n, s] = L.split('|'),
+      N = [];
+    for (let q = 0; q < 32; q++) {
+      const o = GYO[s[q]];
+      if (o == null) continue;
+      let l = 1;
+      while (q + l < 32 && s[q + l] == '-') l++;
+      N.push({ t: q / 2, m: 60 + o, v: q % 8 ? (q % 2 ? 80 : 92) : 106, c: 2, l: (l / 2) * 0.94 });
+    }
+    return { n, T: [{ name: 'MELODY', N }] };
+  }
+
+  /** gyAcc: Gyári akkordmenet hangjegyekké, közeli fekvésekkel. */
+  function gyAcc(L) {
+    const [n, s] = L.split('|'),
+      I = [0, 2, 3, 5, 7, 8, 10],
+      N = [];
+    let pr = null;
+    s.split(' ').forEach((x, b) => {
+      const [d, e] = x.split(':'),
+        k = +d - 1,
+        at = (i) => I[(k + i) % 7] + 12 * Math.floor((k + i) / 7),
+        V = [0, 2, 4, ...(e ? [6] : []), ...(e == '9' ? [8] : [])].map((i) => (at(i) % 12) + 60);
+      const root = 48 + I[k] - (I[k] > 5 ? 12 : 0);
+      let W = [...new Set(V)].sort((p, q) => p - q);
+      if (pr)
+        W = W.map((m) => {
+          const o = [m - 12, m, m + 12].filter((z) => z >= 55 && z <= 76);
+          return o.sort((p, q) => Math.abs(p - pr) - Math.abs(q - pr))[0];
+        });
+      pr = W.reduce((a, m) => a + m, 0) / W.length;
+      N.push({ t: b * 4, m: root, v: 92, c: 3, l: 3.9 });
+      for (const m of new Set(W)) N.push({ t: b * 4, m, v: 78, c: 3, l: 3.9 });
+    });
+    return { n, T: [{ name: 'CHORDS', N }] };
+  }
+  const PKF = [];
+  {
+    const A = (O, f, g) => {
+      for (const k in O)
+        O[k].split('\n').forEach((l) => {
+          const x = f(l);
+          PKF.push({ ...x, d: GYM[k][0], g, b: GYM[k][1], k, gy: 1 });
+        });
+    };
+    A(GYR, gyDrum, ['ritmus']);
+    A(GYB, gyBass, ['bass']);
+    A(GYD, gyMel, ['mel']);
+    A(GYA, gyAcc, ['acc']);
+  }
+
+  /** gyL: A gyári dobhangok azonosítói. */
+  const gyL = () =>
+      [0, 1, 3, 2, 4]
+        .flatMap((t) => Object.keys(GYK).map((k) => `gy_${k}_${t}`))
+        .concat(Array.from({ length: 24 }, (_, i) => `gy_p_${i % 6}_${(i / 6) | 0}`)),
+    /** gyN: Egy gyári dobhang neve. */
+    gyN = (id) => {
+      const p = id.split('_');
+      return p[1] == 'p' ? PN[+p[2]] + ' ' + PKN[+p[3]].toLowerCase() + ' ütős' : GYK[p[1]][0] + ' ' + GYT[+p[2]];
+    };
+
+  /** pkAll: A gyári és a betöltött minták együtt. */
+  const pkAll = () => [...PKF, ...PKL];
   /* előhallgatás */
   let brNd = null;
   /** brStop: Az előhallgatás leállítása. */
@@ -13825,43 +14279,68 @@ input[type=text]{font:500 16px var(--ff);min-height:46px;border-radius:4px;borde
     const [k, a, b] = id.split('~'),
       t0 = ac.currentTime + 0.08;
     let end = 2;
+    const kit0 = S.kit,
+      smp0 = S.smp,
+      gyx = k == 'm' && (pkAll()[+a] || {}).gy ? pkAll()[+a] : null,
+      gm = gyx && GYM[gyx.k];
     if (k == 'm') {
-      const x = PKL[+a];
+      const x = pkAll()[+a];
       if (!x) return;
       const q = 60 / (x.b || S.bpm),
         mx = Math.min(16, Math.max(4, Math.ceil((Math.max(...x.T.flatMap((t) => t.N.map((n) => n.t))) + 0.01) / 4) * 4)),
         rep = mx <= 4 ? 2 : 1;
       end = mx * rep * q + 0.6;
       const L = x.T.map((t) => ({
-        k: midiKind(
-          x.T.length > 1 && t.name
-            ? t.name
-            : x.n + ' ' + ['', 'kick', 'snare', 'hihat', 'clap'][{ ritmus: 0, kick: 1, pergo: 2, cin: 3, taps: 4 }[x.g[0]] || 0],
-          t.N,
-        ),
+        k:
+          x.T.length == 1 && /^(bass|mel|acc)$/.test(x.g[0])
+            ? x.g[0]
+            : midiKind(
+                x.T.length > 1 && t.name
+                  ? t.name
+                  : x.n + ' ' + ['', 'kick', 'snare', 'hihat', 'clap'][{ ritmus: 0, kick: 1, pergo: 2, cin: 3, taps: 4 }[x.g[0]] || 0],
+                t.N,
+              ),
         N: t.N,
       }));
       let c = 0;
-      for (const t of L)
-        for (const z of t.N) {
-          if (z.t >= mx || c++ > 900) continue;
-          const v = 0.35 + (z.v / 127) * 0.65,
-            row = typeof t.k == 'number' ? t.k : t.k == 'gm' ? GMR[z.m] : null;
-          for (let u = 0; u < rep; u++) {
-            const T = t0 + (z.t + u * mx) * q;
-            if (row != null) hit(ac, G, T, row, v);
-            else if (t.k != 'gm')
-              tone(
-                ac,
-                G,
-                z.m - (t.k == 'bass' && z.m > 50 ? 24 : 0),
-                T,
-                Math.max(0.1, z.l * q),
-                t.k == 'bass' ? 'bass' : t.k == 'acc' ? 'piano' : 'pluck',
-                v * (t.k == 'acc' ? 0.22 : 0.45),
-              );
+      if (gm && x.g[0] != 'bass') {
+        S.kit = gm[2];
+        S.smp = {};
+      }
+      const o = S.bg;
+      if (gm && x.g[0] == 'bass') S.bg = { on: true, ch: gm[3], rate: '1/4', p: { ...BC[gm[3]][1] } };
+      let pm = 36;
+      try {
+        for (const t of L)
+          for (const z of t.N) {
+            if (z.t >= mx || c++ > 900) continue;
+            const v = 0.35 + (z.v / 127) * 0.65,
+              row = typeof t.k == 'number' ? t.k : t.k == 'gm' ? GMR[z.m] : null;
+            for (let u = 0; u < rep; u++) {
+              const T = t0 + (z.t + u * mx) * q;
+              if (row != null) hit(ac, G, T, row, v);
+              else if (gm && t.k == 'bass') {
+                const m = z.m + 12 * S.bg.p.oct;
+                bvoice(ac, G, { m, pr: pm, e: ((Math.max(0.6, z.l * 4) * q) / 0.25 / (60 / S.bpm)) * 0.25, acc: z.v > 110 }, T);
+                pm = m;
+              } else if (gm) synth(ac, G, z.m, T, z.l * q, v * (t.k == 'acc' ? 0.2 : 0.45), bank(...gm[t.k == 'acc' ? 5 : 4]), 2);
+              else if (t.k != 'gm')
+                tone(
+                  ac,
+                  G,
+                  z.m - (t.k == 'bass' && z.m > 50 ? 24 : 0),
+                  T,
+                  Math.max(0.1, z.l * q),
+                  t.k == 'bass' ? 'bass' : t.k == 'acc' ? 'piano' : 'pluck',
+                  v * (t.k == 'acc' ? 0.22 : 0.45),
+                );
+            }
           }
-        }
+      } finally {
+        S.kit = kit0;
+        S.smp = smp0;
+        S.bg = o;
+      }
     }
     if (k == 'w') {
       const x = PKW[+a],
@@ -13943,7 +14422,7 @@ input[type=text]{font:500 16px var(--ff);min-height:46px;border-radius:4px;borde
       end = 2.2;
     }
     if (k == 'u') {
-      const u = SMP[a];
+      const u = smpOf('smp_' + a);
       if (u) sampler(ac, G, u, u.root, t0, Math.min(6, u.buf.duration), 0.6);
       end = Math.min(6, u ? u.buf.duration + 0.2 : 1);
     }
@@ -13992,7 +14471,18 @@ input[type=text]{font:500 16px var(--ff);min-height:46px;border-radius:4px;borde
     S.parts.forEach((p, i) => {
       if (had[i] && full) PD(p.id).beat = ['1' + '0'.repeat(15), ...PD(p.id).beat.slice(1)];
     });
-    const r = midiPut(T, x.n, '');
+    const r = midiPut(T, x.n, x.T.length == 1 && /^(bass|mel|acc)$/.test(x.g[0]) ? x.g[0] : '');
+    if (x.gy && x.g[0] == 'mel')
+      eachP((d) => {
+        const o = S;
+        S = { ...S, ...d };
+        const f = (a) =>
+          a.forEach((z) => {
+            if (z.s % 8 == 0 && z.l > 1 && z.s < S.bars * 8) z.r = snap(z.r, z.s >> 3);
+          });
+        f(notesOf('mel'));
+        S = o;
+      });
     if (full)
       S.parts.forEach((p, i) => {
         if (had[i] && !x.T.some((t) => midiKind(t.name || x.n, t.N) === 0 || t.N.some((z) => GMR[z.m] === 0 && z.c == 9)))
@@ -14004,9 +14494,12 @@ input[type=text]{font:500 16px var(--ff);min-height:46px;border-radius:4px;borde
   /** pkGen: Generáláskor dobritmus a betöltött csomagból. */
   function pkGen() {
     if (!pkOn || S.lock.drum) return;
-    const F = PKL.filter(
-      (x) => x.g[0] == 'ritmus' && x.T.length > 1 && x.b && Math.min(...[1, 2, 0.5].map((k) => Math.abs(x.b * k - S.bpm))) <= S.bpm * 0.07,
-    );
+    const ge = genreOf(S.style),
+      gk = ge == 'hip' ? S.style : { melh: 'house' }[ge] || ge,
+      F = (PKL.length ? PKL : PKF.filter((x) => x.k == gk || (ge == 'sajat' && /^(house|prog|minim|boom)$/.test(x.k)))).filter(
+        (x) =>
+          x.g[0] == 'ritmus' && x.T.length > 1 && x.b && Math.min(...[1, 2, 0.5].map((k) => Math.abs(x.b * k - S.bpm))) <= S.bpm * 0.07,
+      );
     if (!F.length) return;
     const x = pick(F),
       T = x.T.filter((t) => typeof midiKind(t.name || x.n, t.N) == 'number');
@@ -14032,15 +14525,15 @@ input[type=text]{font:500 16px var(--ff);min-height:46px;border-radius:4px;borde
     brStop();
     let t = ($('brt') || {}).value;
     if ((k == 'w' || k == 'u') && !/^[0-4]$/.test(t || '')) {
-      const n = k == 'w' ? PKW[+a].n + ' ' + PKW[+a].d : SMP[a].name,
+      const n = k == 'w' ? PKW[+a].n + ' ' + PKW[+a].d : a.slice(0, 3) == 'gy_' ? gyN(a) : SMP[a].name,
         z = midiKind(n.replace(/([a-z])([A-Z0-9])/g, '$1 $2'), [{ t: 0, m: 60, l: 1, c: 0 }]);
       t = typeof z == 'number' ? z : 3;
     }
     if (k == 'm') {
-      const x = PKL[+a];
+      const x = pkAll()[+a];
       if (!x) return;
       mBar = 0;
-      mLast = { T: x.T, name: x.n };
+      mLast = { T: x.T, name: x.n + (x.gy ? ' ' + ({ bass: 'bass', mel: 'melo', acc: 'chord' }[x.g[0]] || '') : '') };
       const d = pkPut(x, x.g[0] == 'ritmus');
       keyM = {};
       if (bus && bus.cov) bus.cut();
@@ -14084,14 +14577,14 @@ input[type=text]{font:500 16px var(--ff);min-height:46px;border-radius:4px;borde
   /** brCats: A böngésző kategóriái. */
   const brCats = () =>
     brT == 'midi'
-      ? PKC.filter(([k]) => !k || (k == 'fav' ? PKL.some((x) => brFav['m:' + x.n]) : PKL.some((x) => x.g.includes(k))))
+      ? PKC.filter(([k]) => !k || (k == 'fav' ? pkAll().some((x) => brFav['m:' + x.n]) : pkAll().some((x) => x.g.includes(k))))
       : [
           ['', 'Mind'],
           ['fav', 'Csillagos'],
           ...BK.map((c, i) => ['s' + i, c[0]]),
           ['b', 'Basszusgép'],
           ['k', 'Dobkészlet'],
-          ...(PKW.length || Object.keys(SMP).length ? [['w', 'Dobminták']] : []),
+          ['w', 'Dobhangok'],
         ];
 
   /** brItems: A böngésző találatai a kategória és a keresés szerint. */
@@ -14099,20 +14592,25 @@ input[type=text]{font:500 16px var(--ff);min-height:46px;border-radius:4px;borde
     const q = brS.toLowerCase(),
       o = [];
     if (brT == 'midi')
-      PKL.forEach((x, i) =>
-        o.push([
-          'm~' + i,
-          x.n.replace(/_/g, ' '),
-          [x.g.map((g) => (PKC.find((c) => c[0] == g) || [])[1]).join(', '), x.b ? x.b + ' BPM' : ''].filter(Boolean).join(' · '),
-          x.g,
-          'm:' + x.n,
-        ]),
+      pkAll().forEach(
+        (x, i) =>
+          (!brM || (brM == 'sajat' ? !x.gy : x.k == brM)) &&
+          o.push([
+            'm~' + i,
+            x.n.replace(/_/g, ' '),
+            [x.g.map((g) => (PKC.find((c) => c[0] == g) || [])[1]).join(', '), x.b ? x.b + ' BPM' : '', x.gy ? x.d : '']
+              .filter(Boolean)
+              .join(' · '),
+            x.g,
+            'm:' + x.n,
+          ]),
       );
     else {
       BK.forEach((c, i) => c[2].forEach((x, j) => o.push([`s~${i}~${j}`, x[0], c[0], ['s' + i], `s:${i}:${j}`])));
       Object.entries(BC).forEach(([k, v]) => o.push(['b~' + k, v[0], 'Basszusgép', ['b'], 'b:' + k]));
       KNK().forEach((k) => o.push(['k~' + k, KN[k], 'Dobkészlet', ['k'], 'k:' + k]));
       PKW.forEach((x, i) => o.push(['w~' + i, x.n, 'Dobminta · ' + x.d, ['w'], 'w:' + x.n]));
+      for (const k of gyL()) o.push(['u~' + k, gyN(k), 'Gyári dobhang', ['w'], 'u:' + k]);
       Object.entries(SMP).forEach(([k, x]) => {
         if (!PKW.some((p) => p.n == x.name)) o.push(['u~' + k, x.name, 'Saját minta', ['w'], 'u:' + k]);
       });
@@ -14141,9 +14639,13 @@ input[type=text]{font:500 16px var(--ff);min-height:46px;border-radius:4px;borde
       w = brK == 'w';
     $('brs').innerHTML =
       brT == 'midi'
-        ? `<label class="fl2" style="margin-bottom:8px">${PKL.length ? 'Másik csomag vagy MIDI-fájl' : 'MIDI-csomag (ZIP) vagy .mid fájl betöltése'}<input type="file" id="brf" accept=".zip,.mid,.midi,application/zip,audio/midi"></label>` +
-          (PKL.length
-            ? `<div class="row"><button id="brg" class="${pkOn ? 'on' : ''}" aria-pressed="${pkOn}">Generálásnál is ebből: ${pkOn ? 'be' : 'ki'}</button><button id="brz" style="flex:0 0 auto">Csomag törlése</button></div>`
+        ? `<label style="margin-bottom:8px">Műfaj<select id="brgn"><option value="">Minden műfaj</option>${Object.entries(GYM)
+            .map(([k, v]) => `<option value="${k}"${k == brM ? ' selected' : ''}>${v[0]}</option>`)
+            .join(
+              '',
+            )}${PKL.length ? `<option value="sajat"${brM == 'sajat' ? ' selected' : ''}>Csak a saját csomagom</option>` : ''}</select></label><label class="fl2" style="margin-bottom:8px">${PKL.length ? 'Másik csomag vagy MIDI-fájl' : 'Saját csomag (ZIP) vagy .mid fájl betöltése'}<input type="file" id="brf" accept=".zip,.mid,.midi,application/zip,audio/midi"></label>` +
+          (1
+            ? `<div class="row"><button id="brg" class="${pkOn ? 'on' : ''}" aria-pressed="${pkOn}">Generálásnál is ebből: ${pkOn ? 'be' : 'ki'}</button>${PKL.length || PKW.length ? '<button id="brz" style="flex:0 0 auto">Csomag törlése</button>' : ''}</div>`
             : '')
         : /^[bk]$/.test(brK)
           ? ''
@@ -14161,12 +14663,19 @@ input[type=text]{font:500 16px var(--ff);min-height:46px;border-radius:4px;borde
       if (old != null && [...$('brt').options].some((o) => o.value == old)) $('brt').value = old;
       else if (!w) $('brt').value = brK == 's0' ? 'bass' : brK == 's5' ? 'acc' : S.et == 'bass' ? 'mel' : S.et;
     }
+    if ($('brgn'))
+      $('brgn').onchange = (e) => {
+        brM = e.target.value;
+        brStop();
+        brShow();
+        $('brl').scrollTop = 0;
+      };
     if ($('brg'))
       $('brg').onclick = () => {
         pkOn = !pkOn;
         pkSave().catch(() => {});
         brShow();
-        $('brm').textContent = pkOn ? 'A következő dalok dobja a csomagból jön, ha van hozzá illő tempójú ritmus.' : '';
+        $('brm').textContent = pkOn ? 'A következő dalok dobja innen jön, ha van a műfajhoz illő ritmus.' : '';
       };
     if ($('brz'))
       $('brz').onclick = async (e) => {
@@ -14175,9 +14684,9 @@ input[type=text]{font:500 16px var(--ff);min-height:46px;border-radius:4px;borde
         PKL = [];
         PKW = [];
         pkN = '';
-        pkOn = false;
+        brM = '';
         try {
-          await pkDo('readwrite', (s) => s.delete('csomag'));
+          await pkSave();
         } catch (x) {}
         brShow();
         $('brm').textContent = 'A csomagot töröltem innen.';
