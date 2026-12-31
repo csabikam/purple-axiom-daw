@@ -16,7 +16,7 @@ A dalok annak a böngészőnek a tárolójában maradnak, ahol elmentetted őket
 
 - **Generálás:** teljes dal intróval, kiállással, droppal; sávzárolás, három változat, korábbi dalok, négy dallamötlet, értékelésből tanuló ízlés
 - **Dallam:** hangrács, 25 skála, akkordszerkesztő, vízszintes és fentről lefelé nézet
-- **Dob és basszus:** lépésszekvenszer halk ütésekkel, laza vagy hajtós időzítés, több készlet, külön basszusgép
+- **Dob, ütősök és basszus:** lépésszekvenszer halk ütésekkel, laza vagy hajtós időzítés, több készlet, külön basszusgép
 - **Hangok:** hullámtáblás szintetizátor, sok beépített hangszín, saját hangminták
 - **Keverés:** színpad (a hangszerek húzással helyezhetők el), hangszín szavakkal, mixer, sávonkénti effektek, burkológörbék, mastering
 - **Letöltés:** WAV, MP3, MIDI, sávonként is
