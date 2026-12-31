@@ -19,7 +19,10 @@ A dalok annak a böngészőnek a tárolójában maradnak, ahol elmentetted őket
 - **Dob, ütősök és basszus:** lépésszekvenszer halk ütésekkel, laza vagy hajtós időzítés, több készlet, külön basszusgép
 - **Hangok:** hullámtáblás szintetizátor, sok beépített hangszín, saját hangminták
 - **Keverés:** színpad (a hangszerek húzással helyezhetők el), hangszín szavakkal, mixer, sávonkénti effektek, burkológörbék, mastering
-- **Műfajok:** progresszív house, melodikus techno, minimal, techno, house, trance, trap, drill, boom bap
+- **Műfajok:** progresszív house, melodikus techno, minimal, techno, house, trance, trap, drill, boom bap, lo-fi, afrobeat
+- **Tanulj ebből:** egy betöltött dal tempójából, felépítéséből és hangzásából karakter készül az új dalokhoz; a felvétel a gépeden marad
+- **MIDI- és hangböngésző:** ZIP-csomagok betöltése, előhallgatás, keresés, csillagozás
+- **Lábdob-műhely:** mélység, hossz, csattanás, teltség
 - **MIDI betöltése:** dob, dallam, akkord vagy basszus .mid fájlból, a dal hangneméhez igazítva
 - **Letöltés:** WAV, MP3, MIDI, sávonként is
 
@@ -29,14 +32,14 @@ Minden az `index.html` fájlban van: felül a stílusok (CSS), középen a felü
 
 | Terület | Fontosabb funkciók |
 | --- | --- |
-| Dal generálása | `genSong`, `clubSong`, `ownSong`, `beatSong`, `genKeep`, `genBest` |
+| Dal generálása | `genSong`, `clubSong`, `ownSong`, `beatSong`, `tnRun`, `tnChar`, `genKeep`, `genBest` |
 | Dallam | `motifMel`, `makeBars`, `genMel`, `mScore`, `answer` |
 | Akkordok | `progGen`, `rootW`, `colBar`, `voicL` |
 | Hangszerek | `synth`, `bvoice`, `drumBuf`, `hit`, `sampler` |
 | Keverő és effektek | `mkbus`, `unit`, `rewire` |
 | Lejátszás | `play`, `stop`, `tick`, `clipStep`, `frame` |
 | Előre számolt hurkok | `makeLoop`, `loopOf`, `pump` |
-| Mastering és letöltés | `finish`, `limit`, `exportA`, `midiBytes`, `midiRead` |
+| Mastering és letöltés | `finish`, `limit`, `exportA`, `midiBytes`, `midiRead`, `pkLoad`, `brShow` |
 | Felület | `draw`, `trkView`, `songView`, `synView`, `basView` |
 | Mentés és visszavonás | `keep`, `canon`, `step` |
 
