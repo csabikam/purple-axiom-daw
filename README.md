@@ -1,0 +1,44 @@
+# Purple Axiom DAW
+
+*digital sound of your soul*
+
+Böngészőben futó zenekészítő app elektronikus zenéhez. Egy gombnyomásra teljes dalt készít, amit utána sávonként lehet szerkeszteni, cserélni, keverni és letölteni.
+
+## Indítás
+
+Nyisd meg az `index.html` fájlt egy friss böngészőben. Telepíteni nem kell semmit.
+
+Két dolog csak a Claude-on belüli változatban működik teljesen: a dalok mentése a saját tárolóba, és a fájlok letöltése. Az automatikus mentés (a legutóbbi dal) mindenhol megy.
+
+## Mit tud
+
+- **Generálás:** teljes dal intróval, kiállással, droppal; sávzárolás, három változat, korábbi dalok, négy dallamötlet, értékelésből tanuló ízlés
+- **Dallam:** hangrács, 25 skála, akkordszerkesztő, vízszintes és fentről lefelé nézet
+- **Dob és basszus:** lépésszekvenszer, több készlet, külön basszusgép
+- **Hangok:** hullámtáblás szintetizátor, sok beépített hangszín, saját hangminták
+- **Keverés:** mixer, sávonkénti effektek, burkológörbék, mastering
+- **Letöltés:** WAV, MP3, MIDI, sávonként is
+
+## A kód felépítése
+
+Minden az `index.html` fájlban van: felül a stílusok (CSS), középen a felület (HTML), alul a program (JavaScript). Minden elnevezett funkció előtt magyar komment mondja meg, mit csinál. Keresd a `/** név: leírás */` sorokat.
+
+| Terület | Fontosabb funkciók |
+| --- | --- |
+| Dal generálása | `genSong`, `clubSong`, `ownSong`, `genKeep`, `genBest` |
+| Dallam | `motifMel`, `makeBars`, `genMel`, `mScore`, `answer` |
+| Akkordok | `progGen`, `rootW`, `colBar`, `voicL` |
+| Hangszerek | `synth`, `bvoice`, `drumBuf`, `hit`, `sampler` |
+| Keverő és effektek | `mkbus`, `unit`, `rewire` |
+| Lejátszás | `play`, `stop`, `tick`, `clipStep`, `frame` |
+| Előre számolt hurkok | `makeLoop`, `loopOf`, `pump` |
+| Mastering és letöltés | `finish`, `limit`, `exportA`, `midiBytes` |
+| Felület | `draw`, `trkView`, `songView`, `synView`, `basView` |
+| Mentés és visszavonás | `keep`, `canon`, `step` |
+
+A dal teljes állapota az `S` változóban van. A `draw()` ebből rajzolja újra a felületet, a `keep()` ezt menti.
+
+## Külső elemek
+
+- [lamejs](https://github.com/zhuker/lamejs) az MP3 készítéséhez, csak letöltéskor töltődik be
+- Google Fonts a betűtípusokhoz
