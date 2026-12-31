@@ -20,6 +20,7 @@ A dalok annak a böngészőnek a tárolójában maradnak, ahol elmentetted őket
 - **Hangok:** hullámtáblás szintetizátor, sok beépített hangszín, saját hangminták
 - **Keverés:** színpad (a hangszerek húzással helyezhetők el), hangszín szavakkal, mixer, sávonkénti effektek, burkológörbék, mastering
 - **Műfajok:** progresszív house, melodikus techno, minimal, techno, house, trance, trap, drill, boom bap, lo-fi, afrobeat
+- **Dal a nulláról:** üres loop, amelyet lépésenként töltesz meg (dob, basszus, akkordok, dallam), a végén teljes dal lesz belőle
 - **Tanulj ebből:** egy betöltött dal tempójából, felépítéséből és hangzásából karakter készül az új dalokhoz; a felvétel a gépeden marad
 - **MIDI- és hangböngésző:** ZIP-csomagok betöltése, előhallgatás, keresés, csillagozás
 - **Gyári csomag:** 228 saját ritmus, basszus, dallam és akkordmenet 12 műfajhoz, és 94 dobhang
@@ -33,7 +34,7 @@ Minden az `index.html` fájlban van: felül a stílusok (CSS), középen a felü
 
 | Terület | Fontosabb funkciók |
 | --- | --- |
-| Dal generálása | `genSong`, `clubSong`, `ownSong`, `beatSong`, `tnRun`, `tnChar`, `genKeep`, `genBest` |
+| Dal generálása | `genSong`, `clubSong`, `ownSong`, `beatSong`, `nuStart`, `nuSong`, `tnRun`, `tnChar`, `genKeep`, `genBest` |
 | Dallam | `motifMel`, `makeBars`, `genMel`, `mScore`, `answer` |
 | Akkordok | `progGen`, `rootW`, `colBar`, `voicL` |
 | Hangszerek | `synth`, `bvoice`, `drumBuf`, `hit`, `sampler` |
