@@ -17,7 +17,9 @@ with sync_playwright() as p:
     g.click("#vzb")
     print("látványok", belul("VM.length"))
     for i in range(6, belul("VM.length")):
-        g.select_option("#vsel", str(i))
+        belul("vWake()")
+        g.click("#vgb")
+        g.click(f"[data-vg='{i}']")
         g.wait_for_timeout(500)
         # a kép nem egyszínű
         sz = g.evaluate("() => { const c = document.createElement('canvas'); c.width = 24; c.height = 48; const x = c.getContext('2d'); x.drawImage(vc, 0, 0, 24, 48); const d = x.getImageData(0, 0, 24, 48).data, s = new Set(); for (let i = 0; i < d.length; i += 4) s.add((d[i] >> 4) + '.' + (d[i+1] >> 4) + '.' + (d[i+2] >> 4)); return s.size }")
@@ -25,9 +27,11 @@ with sync_playwright() as p:
         if i == 7:
             g.screenshot(path="md_elo.png")
     assert not belul("mdBad")
+    belul("vWake()")
     g.click("#vplay")
     g.wait_for_timeout(300)
     g.screenshot(path="md_allo.png")
+    belul("vWake()")
     g.click("#vx")
     g.click("[data-tab=dalok]")
     g.locator("#vdo").scroll_into_view_if_needed()

@@ -51,7 +51,10 @@ const vdb = () =>
   };
 
 /** vocSig: Milyen beállításokkal készült a feldolgozott ének. */
-const vocSig = (x) => [x.v, x.tn, x.fx, S.bpm, x.tn == 'k' && !/harm|robot/.test(x.fx) ? '' : S.key + S.scale].join();
+const vocSig = (x) =>
+  x.lp
+    ? [x.v, 'lp', x.a, x.d, x.n, x.md, lqP(x), S.bpm].join()
+    : [x.v, x.tn, x.fx, S.bpm, x.tn == 'k' && !/harm|robot/.test(x.fx) ? '' : S.key + S.scale].join();
 /* egy lépés: negyedenként egymásba úsztatott szeletek a kész énekből */
 
 /** vocStep: Az ének egy szeletének megszólaltatása. */
@@ -270,6 +273,7 @@ function vocLev(y, sr) {
 async function vocProc(x, say) {
   const R = VR[x.v] || (VR[x.v] = await vocLoad(x.v));
   if (!R) return null;
+  if (x.lp) return lqProc(x, R, say);
   const A = await vocAna(R, say),
     sr = R.sr,
     r = x.bpm / S.bpm,
@@ -367,13 +371,15 @@ async function vocProc(x, say) {
 const vocSave = (id, R) => {
     const q = new Int16Array(R.x.length);
     for (let i = 0; i < q.length; i++) q[i] = Math.max(-1, Math.min(1, R.x[i])) * 32767;
-    return vdo('readwrite', (s) => s.put({ sr: R.sr, q, t: Date.now() }, id));
+    const o = { sr: R.sr, q, t: Date.now() };
+    if (R.y) o.r = Int16Array.from(R.y, (v) => Math.max(-1, Math.min(1, v)) * 32767);
+    return vdo('readwrite', (s) => s.put(o, id));
   },
   /** vocLoad: Nyers felvétel betöltése. */
   vocLoad = async (id) => {
     try {
       const o = await vdo('readonly', (s) => s.get(id));
-      return o ? { sr: o.sr, x: Float32Array.from(o.q, (v) => v / 32767) } : null;
+      return o ? { sr: o.sr, x: Float32Array.from(o.q, (v) => v / 32767), y: o.r ? Float32Array.from(o.r, (v) => v / 32767) : null } : null;
     } catch (e) {
       return null;
     }
@@ -424,7 +430,7 @@ function vocAdd(R, s, l, sg) {
   if (i > 12) return null;
   const id = 'x' + i,
     v = 'v' + nid(),
-    no = vocN().reduce((a, x) => Math.max(a, x.no), 0) + 1;
+    no = vocN().reduce((a, x) => (x.lp ? a : Math.max(a, x.no)), 0) + 1;
   VR[v] = R;
   S.xt = [
     ...S.xt,
@@ -502,6 +508,7 @@ function enView() {
     );
   const O = (A, v) => A.map(([k, n]) => `<option value="${k}"${k == v ? ' selected' : ''}>${n}</option>`).join('');
   $('enl').innerHTML = vocN()
+    .filter((x) => !x.lp)
     .map((x) => {
       const P = VP[x.id];
       return `<div class="env" data-v="${x.id}"><div class="row"><b>${esc(x.name)}</b><button data-e="play">${on ? 'STOP' : 'Meghallgatom'}</button></div>${P && P.miss ? '<p class="hlp">Ez a felvétel nincs ezen az eszközön.</p>' : ''}<div class="lbf"><label>Hangolás<select data-e="tn">${O(ENT, x.tn)}</select></label><label>Hatás<select data-e="fx">${O(ENF, x.fx)}</select></label></div><label class="enr2">Hangerő<input type="range" min="0" max="100" value="${S.mix[x.id]}" data-e="mix"></label><label class="enr2">Zengés<input type="range" min="0" max="100" value="${S.ch[x.id].rs}" data-e="rs"></label><div class="enq"><span>Időzítés: <b>${x.sh > 0 ? '+' : ''}${x.sh} ms</b></span><button data-e="sh" data-d="-20">Előbb</button><button data-e="sh" data-d="20">Később</button></div><div class="row"><button data-e="mute">${S[x.id] ? 'Némít' : 'Visszakapcsol'}</button><button data-e="del">Törlés</button></div></div>`;

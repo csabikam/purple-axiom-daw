@@ -640,6 +640,8 @@ const stopSoft = () => {
 
 /** genKeep: Új dal úgy, hogy a zárolt sávok megmaradnak. */
 function genKeep() {
+  /* az új dal új hangokat kap, a régi második hang nem illene alá */
+  S.l2 = Object.fromEntries(Object.entries(S.l2 || {}).filter(([t]) => S.lock[t] && !S.gone[t]));
   const LK = TR.map((t) => t[0]).filter((t) => S.lock[t] && !S.gone[t]);
   if (!LK.length || !S.parts.length) {
     genSong();

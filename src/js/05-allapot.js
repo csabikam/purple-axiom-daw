@@ -127,6 +127,7 @@ const CK = [
     'ainst',
     'ubass',
     'bg',
+    'l2',
     'chr',
     'tk',
   ],

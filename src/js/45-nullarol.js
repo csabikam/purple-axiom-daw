@@ -324,6 +324,88 @@ $('nub').onclick = () => {
   nuStart();
   toast('Üres dal. A Vissza gomb visszahozza az előzőt.');
 };
+/* Ritmus átvétele a Purple Axiom Pulse játékból. A kód: PULSE1;tempó;swing;ütemek;lábdob;pergő;cin;tam,
+   a soroknál ütemenként 16 jel, ugyanúgy, mint a dobrácson */
+let puD = null;
+
+/** puRead: A beillesztett kód beolvasása; hibás kódnál null. */
+function puRead(t) {
+  const m = /PULSE1;(\d{2,3});(\d{1,3});([124]);([0-4]+);([0-4]+);([0-4]+);([0-4]+)/.exec(t.replace(/\s/g, ''));
+  if (!m) return null;
+  const n = +m[3],
+    R = m.slice(4, 8);
+  if (R.some((x) => x.length != n * 16) || !R.some((x) => /[1-4]/.test(x))) return null;
+  return { bpm: +m[1], swing: Math.min(100, +m[2]), n, R };
+}
+
+/** puBar: A ritmus egyik ütemének beírása a megnyitott mintába. */
+function puBar(b) {
+  const c = puD.R.map((x) => x.slice(b * 16, b * 16 + 16)),
+    Z = '0'.repeat(16);
+  S.beat = [c[0], c[1], c[2], Z, Z];
+  S.di = -1;
+  S.drum = true;
+  if (S.tr && S.tr.drum === false) S.tr = { ...S.tr, drum: true };
+  if (/[1-4]/.test(puD.R[3]) && !pcId()) {
+    const had = S.pb;
+    if (!had) S.pb = Array(6).fill(Z);
+    /* új ütősök sáv: a többi mintában üresen indul, hogy ne szóljon bele a dalba */
+    eachP((d) => d != S && !d.pb && (d.pb = Array(6).fill(Z)));
+    addTrack('perc');
+  }
+  if (pcId()) {
+    S.pb = [...(S.pb || Array(6).fill(Z))];
+    S.pb[5] = c[3];
+  }
+  puD.b = b;
+  keyM = {};
+  draw();
+  bus && bus.set();
+  $('pur').innerHTML =
+    puD.n < 2
+      ? ''
+      : Array.from({ length: puD.n }, (_, i) => `<button data-pb="${i}" class="${i == b ? 'on' : ''}" aria-pressed="${i == b}">${i + 1}. ütem</button>`).join('') +
+        '<button data-pb="all">Többi ütem új mintába</button>';
+}
+
+/** puGo: A kód betöltése új dalba vagy a megnyitott mintába. */
+function puGo(fresh) {
+  const d = puRead($('puc').value);
+  if (!d) return ($('pum').textContent = 'Ez nem teljes Pulse-kód. Másold ki újra a játékból a Copy for DAW gombbal.');
+  puD = d;
+  if (fresh) nuStart();
+  setBpm(d.bpm);
+  S.swing = d.swing;
+  puBar(0);
+  $('pum').textContent =
+    (fresh ? 'Kész az új dal a ritmusoddal, ' : 'Bekerült a nyitott mintába, ') +
+    d.bpm +
+    ' BPM.' +
+    (fresh ? '' : ' A Vissza gomb visszahozza az előzőt.') +
+    (d.n > 1 ? ' Egy mintába egy ütem fér. Válaszd ki, melyik szóljon:' : '');
+  if (fresh) $('pub').scrollIntoView({ block: 'nearest' });
+  if (!on) play(0);
+}
+$('pun').onclick = () => puGo(true);
+$('pup').onclick = () => puGo(false);
+$('pur').onclick = (e) => {
+  const v = e.target.dataset.pb;
+  if (v == null || !puD) return;
+  if (v != 'all') return puBar(+v);
+  const p = S.parts.find((q) => q.id == S.pid),
+    b0 = puD.b,
+    add = [];
+  for (let b = 0; b < puD.n; b++) {
+    if (b == b0) continue;
+    puBar(b);
+    add.push({ id: 'p' + nid() + b, name: 'Pulse ' + (b + 1), d: grab(PK) });
+  }
+  puBar(b0);
+  S.parts.splice(S.parts.indexOf(p) + 1, 0, ...add);
+  draw();
+  e.target.disabled = true;
+  $('pum').textContent = 'Kész: ' + add.map((x) => x.name).join(', ') + '. A mintaválasztóban és a playlistben találod őket.';
+};
 $('nug').onchange = (e) => {
   nuSty(e.target.value, !NUS.some(([t]) => nuHas(t)));
   draw();

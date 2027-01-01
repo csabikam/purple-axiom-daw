@@ -136,8 +136,12 @@ function riTone(c, out, Z, m, t, d, k, v, trk) {
 
 /** riNeed: Betöltés számolás előtt. */
 const riNeed = (t) => {
-  const i = t == 'acc' ? (S.uacc ? '' : S.ainst) : t == 'bass' || t == 'drum' ? '' : instOf(t);
-  return (i && String(i).slice(0, 3) == 'ri_' && riLoad(i)) || null;
+  const i = t == 'acc' ? (S.uacc ? '' : S.ainst) : t == 'bass' || t == 'drum' ? '' : instOf(t),
+    P = [i, l2Ok(t) && S.l2 && S.l2[t] ? S.l2[t].v.slice(2) : '']
+      .filter((x) => x && String(x).slice(0, 3) == 'ri_')
+      .map(riLoad)
+      .filter(Boolean);
+  return P.length ? Promise.all(P) : null;
 };
 {
   const e = $('inst'),

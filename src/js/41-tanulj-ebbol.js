@@ -135,7 +135,7 @@ function tnKey(m, sr) {
     R = [];
   for (let i = 0; i < 12; i++) R.push([co(MA, i), i, 0], [co(MI, i), i, 1]);
   R.sort((a, b) => b[0] - a[0]);
-  return { key: R[0][1], minor: R[0][2], v: R[0][0] };
+  return { key: R[0][1], minor: R[0][2], v: R[0][0], W };
 }
 /* ütemenként a mély sáv ereje: ahol tartósan kiesik, ott a kiállás */
 

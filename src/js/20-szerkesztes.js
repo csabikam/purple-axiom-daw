@@ -535,6 +535,7 @@ function delTrack(id) {
   if (S.clips) S.clips = S.clips.filter((k) => k.t != id);
   delete S.xn[id];
   delete S.fxc[id];
+  if (S.l2) delete S.l2[id];
   S.parts.forEach((p) => {
     if (p.d && p.d.xn) delete p.d.xn[id];
   });

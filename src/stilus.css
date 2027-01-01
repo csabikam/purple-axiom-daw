@@ -950,7 +950,8 @@ body.tb #fs2 {
 body:not(.simple) #smore {
   display: none;
 }
-#hm {
+#hm,
+#ko {
   position: fixed;
   inset: 0;
   z-index: 20;
@@ -961,10 +962,12 @@ body:not(.simple) #smore {
   flex-direction: column;
   gap: 12px;
 }
-#hm[hidden] {
+#hm[hidden],
+#ko[hidden] {
   display: none;
 }
-#hm > * {
+#hm > *,
+#ko > * {
   width: 100%;
   max-width: 560px;
   margin: 0 auto;
@@ -1331,7 +1334,8 @@ body:not(.simple) #smore {
   outline-offset: 4px;
   border-radius: 8px;
 }
-#en {
+#en,
+#lq {
   position: fixed;
   inset: 0;
   z-index: 20;
@@ -1339,10 +1343,12 @@ body:not(.simple) #smore {
   overflow: auto;
   padding: 0 16px max(24px, env(safe-area-inset-bottom));
 }
-#en[hidden] {
+#en[hidden],
+#lq[hidden] {
   display: none;
 }
-#en > * {
+#en > *,
+#lq > * {
   max-width: 560px;
   margin-left: auto;
   margin-right: auto;
@@ -1395,7 +1401,8 @@ body:not(.simple) #smore {
   transform-origin: left;
   transform: scaleX(0);
 }
-#en .hmf {
+#en .hmf,
+#lq .hmf {
   margin-bottom: 16px;
 }
 .env {
@@ -3802,14 +3809,242 @@ input[type="text"] {
   width: 100%;
   margin: 0 0 8px;
 }
-#vm #vsel {
-  flex: 1 1 0;
-  min-width: 0;
-  width: auto;
-  margin: 0;
-}
 #vm button {
   flex: none;
   min-width: 0;
   padding: 0 12px;
+}
+#vm #vgb {
+  flex: 1 1 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#vpi {
+  position: absolute;
+  top: 14px;
+  left: 0;
+  right: 0;
+  margin: 0;
+  text-align: center;
+  font-size: 15px;
+  text-shadow: 0 0 8px #000, 0 0 3px #000;
+  color: #fff;
+  pointer-events: none;
+  transition: opacity 0.4s;
+}
+#vpi[hidden],
+#vg[hidden] {
+  display: none;
+}
+#vo.idle #vpi {
+  opacity: 0;
+}
+#vg {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  overflow-y: auto;
+  background: var(--bg);
+  padding: 0 12px 24px;
+}
+.vgh {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--bg);
+  padding: 10px 0;
+}
+.vgh h2 {
+  margin: 0;
+}
+#vgl {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(108px, 1fr));
+  gap: 8px;
+}
+#vgl button {
+  padding: 0 0 8px;
+  overflow: hidden;
+  background: var(--pan);
+  color: inherit;
+  min-width: 0;
+}
+#vgl button.on {
+  outline: 3px solid var(--note);
+}
+#vg canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3/4;
+  pointer-events: none;
+}
+#vgl span {
+  display: block;
+  margin-top: 6px;
+  font-size: 15px;
+  line-height: 1.2;
+}
+#vgl button {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+}
+
+/* loop, második hang, kottaolvasás */
+#lqm {
+  font-size: 17px;
+  margin-bottom: 12px;
+}
+#lql .env > button {
+  width: 100%;
+  margin-bottom: 8px;
+}
+#hmk button {
+  flex: 1;
+}
+#hmk[hidden],
+#hml[hidden] {
+  display: none;
+}
+.l2a {
+  display: block;
+  margin: -4px 0 14px;
+  font-size: 15px;
+}
+.l2 {
+  display: grid;
+  gap: 8px;
+  margin: -4px 0 16px;
+  padding: 10px 0 2px 12px;
+  border-left: 2px solid var(--note);
+}
+.l2 label {
+  display: grid;
+  gap: 4px;
+}
+.l2 select,
+.l2 input {
+  width: 100%;
+  min-width: 0;
+}
+.l2 .row > * {
+  flex: 1;
+}
+.kol select {
+  width: 100%;
+}
+.kol {
+  grid-template-columns: 1fr;
+}
+#kot,
+#kom {
+  font-size: 17px;
+  line-height: 1.45;
+}
+#kom {
+  min-height: 2.9em;
+  text-align: center;
+}
+#kop {
+  height: 8px;
+  flex: none;
+  border-radius: 4px;
+  background: var(--line);
+  overflow: hidden;
+}
+#kop i {
+  display: block;
+  height: 100%;
+  background: var(--note);
+  transition: width 0.3s;
+}
+#kov {
+  overflow-x: auto;
+  flex: none;
+  background: var(--pan);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+#kov svg {
+  display: block;
+  height: 190px;
+  margin: 0 auto;
+  fill: currentColor;
+}
+#kov text {
+  font-size: 12px;
+  font-weight: 600;
+}
+#kov .ok,
+#kov .now {
+  color: var(--note);
+  fill: var(--note);
+}
+#kov .bad {
+  color: #ff6a76;
+  fill: #ff6a76;
+}
+.kopn {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  height: 170px;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.kopn .wk {
+  height: 170px;
+  min-height: 0;
+  padding: 0 0 10px;
+  background: #f4f4f0;
+  color: #111;
+  border: 1px solid #555;
+  border-radius: 0 0 6px 6px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  font-weight: 600;
+}
+.kopn .bk {
+  position: absolute;
+  top: 0;
+  width: calc(62% / var(--n));
+  min-width: 0;
+  min-height: 0;
+  height: 104px;
+  padding: 0;
+  transform: translateX(-50%);
+  background: #161616;
+  border: 1px solid #555;
+  border-radius: 0 0 5px 5px;
+  z-index: 1;
+}
+.kopn .wk:active {
+  background: #cfcfc8;
+}
+.kopn .hit {
+  background: var(--note);
+  color: var(--onn);
+}
+.kopn .bad {
+  background: #ff6a76;
+}
+.kor {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.kor button {
+  min-height: 64px;
+}
+.kor b,
+.kor small {
+  display: block;
 }

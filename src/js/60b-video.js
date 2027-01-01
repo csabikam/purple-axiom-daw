@@ -356,6 +356,11 @@ async function vdSave() {
   }
 }
 
+$('vdg').onclick = () =>
+  vgOpen(+$('vdm').value, (m) => {
+    $('vdm').value = m;
+    vdView();
+  });
 $('vdk').onclick = vdMake;
 $('vdx').onclick = () => {
   if (vdStop) vdStop.v = true;

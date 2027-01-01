@@ -88,7 +88,7 @@ function keyNote(m) {
   }
   const k = S.nt,
     q = instOf(k);
-  tone(ac, pv.T[k] || pv.T.mel, m, t, 0.6, q == 'my' ? 'my:' + k : q, 0.5, k != 'mel');
+  tone2(k, ac, pv.T[k] || pv.T.mel, m, t, 0.6, q == 'my' ? 'my:' + k : q, 0.5, k != 'mel');
 }
 let ln = null;
 const kq = {};

@@ -17,7 +17,7 @@ function lkey(k) {
   if (keyM[id]) return keyM[id];
   return (keyM[id] = inPart(k.p, () => {
     const T = k.t,
-      A = [T, S.bpm, S.swing];
+      A = [T, S.bpm, S.swing, (S.l2 || {})[T] || 0];
     if (layOf(T))
       A.push(
         layOf(T).E,

@@ -196,7 +196,8 @@ function voiceStep(c, B, T, i, t0, left, fil) {
       voicL(i >> 3)
         .slice(1)
         .forEach((m, q) =>
-          tone(
+          tone2(
+            'acc',
             c,
             B.T.acc,
             m,
@@ -248,7 +249,8 @@ function voiceStep(c, B, T, i, t0, left, fil) {
     if (x) {
       const V = x.v || vel(T, i);
       velB = 0.62 + 0.38 * V;
-      tone(
+      tone2(
+        T,
         c,
         B.T[T],
         midT(x.r, T),

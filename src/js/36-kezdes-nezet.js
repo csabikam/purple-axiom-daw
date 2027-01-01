@@ -292,7 +292,7 @@ const setAll = (t, N) => S.parts.forEach((p) => setN(p.id, t, N)),
 
 /** redo1: Egyetlen sáv újraírása az egész dalban. */
 function redo1(t) {
-  if (vocOf(t)) return enOpen();
+  if (vocOf(t)) return vocEd(t);
   if (layOf(t)) {
     toast('Ezt te játszottad fel. Újat a Jam ablakban vehetsz fel.');
     return;
@@ -359,7 +359,7 @@ function redo1(t) {
 
 /** snd1: Másik hangszín egy sávra. */
 function snd1(t) {
-  if (vocOf(t)) return enOpen();
+  if (vocOf(t)) return vocEd(t);
   if ((layOf(t) || {}).k == 'drum') {
     toast('Ez a réteg a dobkészlettel szól. Cseréld a Dob sáv hangját.');
     return;

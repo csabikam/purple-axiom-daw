@@ -83,6 +83,49 @@ const UTG = [
     },
   ],
   [
+    'Felvettem valamit zongorán vagy gitáron',
+    [
+      'Az Ötleteknél nyisd meg a Hangszerfelvételt, és válaszd ki a fájlt. Legfeljebb fél perc fér bele.',
+      'Hallgasd vissza, jól értettem-e. Egyetlen hangszerrel, zaj nélkül a legpontosabb.',
+      'Építs belőle dalt, vagy tedd minden hangját külön sávra.',
+    ],
+    'Hangszerfelvétel',
+    () => hmOpen(true),
+  ],
+  [
+    'Van egy loopom, azt tenném a dalba',
+    [
+      'A Loop ablakban válaszd ki a hangfájlt.',
+      'Az app felismeri a tempóját, és a dalodhoz nyújtja. A hangmagasság megmarad.',
+      'Ha furcsán gyors vagy lassú, állíts más ütemszámot.',
+    ],
+    'Loop',
+    () => lqOpen(),
+  ],
+  [
+    'Gazdagabb hangzást szeretnék',
+    [
+      'A Mixerben a hangszer alatt nyomd meg a „+ Második hang” gombot.',
+      'Válaszd ki, mi szóljon alatta. Zongora alá jól illik egy lágy szőnyeg.',
+      'A csúszkával állítsd be, mennyire hallatsszon.',
+    ],
+    'Mixer',
+    () => {
+      go('mixer');
+      setTimeout(() => $('snd').scrollIntoView({ block: 'start' }), 80);
+    },
+  ],
+  [
+    'Megtanulnék kottát olvasni',
+    [
+      'A Kottaolvasás három hanggal kezdődik, és leckénként bővül.',
+      'Nézd meg a hangot a vonalakon, és nyomd meg a zongorán.',
+      'A végén a saját dalod dallamát is kottából játszhatod.',
+    ],
+    'Kottaolvasás',
+    () => koOpen(),
+  ],
+  [
     'Ráénekelnék a dalra',
     [
       'Tegyél be fülhallgatót, hogy a zene ne kerüljön a felvételre.',

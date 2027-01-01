@@ -27,12 +27,12 @@ function layVoice(c, B, T, i, t0, left) {
     } else if (k == 'b') {
       if (S.bg.on) bvoice(c, o, { m: 36 + (S.key % 12) + (S.bg.p.oct || 0) * 12, pr: null, e: 4, acc: true }, t);
       else tone(c, o, 36 + (S.key % 12), t, 0.5, S.ubass ? 'my:bass' : 'bass', 0.5, 1);
-    } else if (k == 'n') tone(c, o, v + sh, t, Math.min(e[3] || 1, Math.max(0.5, left)) * st(), I, 0.5, 1);
+    } else if (k == 'n') tone2(T, c, o, v + sh, t, Math.min(e[3] || 1, Math.max(0.5, left)) * st(), I, 0.5, 1);
     else if (k == 'a') {
       const V = I.slice(0, 2) == 'my' || I == 'pad' ? 0.17 : 0.21,
         r = 48 + ((S.key + par()[v % 7]) % 12);
-      chNotes(v, e[3]).forEach((m) => tone(c, o, m, t, 0.9, I, V, 1));
-      tone(c, o, r, t, 0.9, I, V * 0.8, 1);
+      chNotes(v, e[3]).forEach((m) => tone2(T, c, o, m, t, 0.9, I, V, 1));
+      tone2(T, c, o, r, t, 0.9, I, V * 0.8, 1);
     }
   }
 }

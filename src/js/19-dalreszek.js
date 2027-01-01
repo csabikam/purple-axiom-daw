@@ -303,6 +303,8 @@ function stop() {
     bus = null;
   }
   btnP(false);
+  /* teljes képernyőn megállás után a mozgó előnézet folytatja */
+  if (!$('vo').hidden) setTimeout(() => !on && !$('vo').hidden && vRest(), 0);
   const h = $('head');
   if (h) h.style.opacity = 0;
   document.querySelectorAll('.gh').forEach((x) => (x.style.opacity = 0));
@@ -315,5 +317,5 @@ const peek = (r) => {
   pv = pv || mkbus(ac, true);
   pv.set();
   const q = instOf(S.nt);
-  tone(ac, pv.T[S.nt], midi(r), ac.currentTime + 0.01, 0.35, q == 'my' ? 'my:' + S.nt : q, 0.5, S.nt != 'mel');
+  tone2(S.nt, ac, pv.T[S.nt], midi(r), ac.currentTime + 0.01, 0.35, q == 'my' ? 'my:' + S.nt : q, 0.5, S.nt != 'mel');
 };

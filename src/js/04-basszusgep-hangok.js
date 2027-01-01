@@ -311,6 +311,7 @@ let S = {
   xn: {},
   xi: {},
   xo: {},
+  l2: {},
   nt: 'mel',
   strict: false,
   et: 'mel',

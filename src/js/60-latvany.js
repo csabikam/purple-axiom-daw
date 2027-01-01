@@ -2,7 +2,9 @@
 const VM = ['Spektrum', 'Hullám', 'Alagút', 'Csillagok', 'Naplemente', 'A dal hangjai', ...MDP.map((x) => x.nev)];
 /* videókészítés közben igaz: ilyenkor a látvány a videó képkockáit rajzolja */
 let vRec = false,
-  vAll = false;
+  vAll = false,
+  /* igaz, amíg zene nélkül, kitalált lüktetésre mozog az előnézet */
+  vPre = false;
 let vz0 = 0,
   vG = 0,
   vK = 0,
@@ -109,7 +111,7 @@ const tcol = (t) => {
 /** vizNotes: „A dal hangjai” látvány. */
 function vizNotes(c, w, H, full) {
   const bot = full ? (vRec ? H * 0.1 : 84) : 0,
-    szol = on || vRec,
+    szol = on || vRec || vPre,
     G = vG,
     E = events(),
     SP = w < 500 ? 12 : 20,
@@ -239,7 +241,7 @@ function viz(cv, m) {
     vizNotes(c, w, H, cv.id == 'vc' || vRec);
     return;
   }
-  if (m >= MDN && !(calm && !vRec) && mdDraw(c, w, H, D, m, vAll || !(on || vkRun || vRec))) return;
+  if (m >= MDN && !(calm && !vRec) && mdDraw(c, w, H, D, m, vAll || !(on || vkRun || vRec || vPre))) return;
   if (m == 0 || m >= MDN || (calm && !vRec && m > 1)) {
     const n = w < 500 ? 32 : 56,
       g = w / n;
@@ -398,7 +400,128 @@ const vRest = () => {
   vT.forEach((_, i) => (vT[i] = 128 + Math.sin(i / 14) * 26));
   vK = 0;
   viz($('vo').hidden ? $('vz') : $('vc'), S.vm);
+  if (!$('vo').hidden) vPrev();
 };
+
+/** vName: A választott látvány neve a teljes képernyős gombon. */
+const vName = () => {
+  $('vgb').textContent = VM[S.vm];
+  $('vgb').setAttribute('aria-label', 'Látvány: ' + VM[S.vm] + '. Mind előnézetben');
+};
+
+/** vBeat: Kitalált zene az előnézethez: lüktető színkép, hullám és mély ütés a t. másodpercben. */
+function vBeat(t) {
+  const k = Math.exp(-(t % 0.48) * 7);
+  for (let i = 0; i < 256; i++)
+    vF[i] = Math.max(0, (215 - i * 0.9) * (0.45 + 0.25 * Math.sin(i * 0.7 + t * 2.3) + 0.3 * k * Math.exp(-i / 30)));
+  for (let i = 0; i < 512; i++) vT[i] = 128 + Math.sin(i / 14 + t * 5) * (26 + 50 * k) + Math.sin(i / 5 + t * 9) * 12;
+  vK = k;
+}
+
+/** vPrev: Mozgó előnézet teljes képernyőn, amíg nem szól a zene. */
+let vPid = 0;
+function vPrev() {
+  cancelAnimationFrame(vPid);
+  if (calm) return;
+  const t0 = performance.now(),
+    g0 = cur0 * 8,
+    n = Math.max(8, lenOf(S.mode));
+  const lp = () => {
+    if (on || $('vo').hidden) {
+      $('vpi').hidden = true;
+      return;
+    }
+    vPid = requestAnimationFrame(lp);
+    if (vkRun || vRec || !$('vg').hidden) return;
+    const t = (performance.now() - t0) / 1000,
+      o = vG;
+    vBeat(t);
+    mdFake(t);
+    vPre = true;
+    vG = (g0 + t / st()) % n;
+    try {
+      viz($('vc'), S.vm);
+    } finally {
+      vPre = false;
+      vG = o;
+    }
+  };
+  $('vpi').hidden = false;
+  vPid = requestAnimationFrame(lp);
+}
+
+/* az összes látvány kis képe egyszerre; koppintásra az lesz a választott */
+let vgCb = null,
+  vgBack = null,
+  vgN = 0;
+/** vgOpen: A látványok képes listája; most: a mostani látvány, cb: mi történjen a választottal. */
+function vgOpen(most, cb) {
+  vgCb = cb;
+  vgBack = document.activeElement;
+  if (!$('vgl').children.length)
+    $('vgl').innerHTML = VM.map((n, i) => `<button data-vg="${i}"><canvas></canvas><span>${esc(n)}</span></button>`).join('');
+  $('vg').hidden = false;
+  /* teljes képernyőn csak a teljes képernyős elemen belül látszana */
+  if (document.fullscreenElement) $('vo').append($('vg'));
+  else $('topb').before($('vg'));
+  document.querySelectorAll('[data-vg]').forEach((b) => {
+    const z = b.dataset.vg == most;
+    b.classList.toggle('on', z);
+    b.setAttribute('aria-pressed', z);
+    if (z) {
+      b.scrollIntoView({ block: 'center' });
+      b.focus({ preventScroll: true });
+    }
+  });
+  const id = ++vgN;
+  let i = 0;
+  const egy = () => {
+    if (id != vgN || $('vg').hidden || i >= VM.length) return;
+    const b = $('vgl').children[i],
+      m = i++;
+    /* a MilkDrop-képek megmaradnak, a sajátok a színvilágot követik */
+    if (m < MDN || !b.dataset.ok) {
+      const cv = b.firstChild,
+        o = [vG, vK, vRec, vF.slice(), vT.slice()];
+      cv.vW = 180;
+      cv.vH = 240;
+      cv.vD = 1;
+      vBeat(0.1);
+      vG = 36;
+      vRec = m < MDN;
+      vAll = true;
+      try {
+        viz(cv, m);
+        if (m < MDN || !mdBad) b.dataset.ok = 1;
+      } finally {
+        vAll = false;
+        [vG, vK, vRec] = o;
+        vF.set(o[3]);
+        vT.set(o[4]);
+      }
+    }
+    setTimeout(egy, m < MDN ? 0 : 30);
+  };
+  setTimeout(egy, 60);
+}
+
+/** vgClose: A képes lista bezárása. */
+function vgClose() {
+  $('vg').hidden = true;
+  vgN++;
+  if (vgBack && vgBack.isConnected) vgBack.focus({ preventScroll: true });
+}
+$('vgx').onclick = vgClose;
+$('vgl').onclick = (e) => {
+  const b = e.target.closest('[data-vg]');
+  if (!b) return;
+  vgClose();
+  vgCb(+b.dataset.vg);
+};
+$('vg').addEventListener('keydown', (e) => {
+  if (e.key == 'Escape') vgClose();
+  e.stopPropagation();
+});
 
 /** vWake: A teljes képernyős gombok előhozása. */
 const vWake = () => {
@@ -418,7 +541,7 @@ const vmOpt = () =>
   );
 $('vzb').onclick = () => {
   $('vo').hidden = false;
-  $('vsel').value = S.vm;
+  vName();
   vWake();
   try {
     const p = $('vo').requestFullscreen && $('vo').requestFullscreen();
@@ -440,17 +563,18 @@ document.addEventListener('fullscreenchange', () => {
 $('vnext').onclick = () => {
   S.vm = (S.vm + 1) % VM.length;
   vWake();
-  $('vsel').value = S.vm;
+  vName();
   keep();
   if (!on) vRest();
 };
-$('vsel').innerHTML = vmOpt();
-$('vsel').onchange = (e) => {
-  S.vm = +e.target.value;
-  vWake();
-  keep();
-  if (!on) vRest();
-};
+$('vgb').onclick = () =>
+  vgOpen(S.vm, (m) => {
+    S.vm = m;
+    vName();
+    vWake();
+    keep();
+    if (!on) vRest();
+  });
 $('vplay').onclick = () => {
   pp();
   vWake();

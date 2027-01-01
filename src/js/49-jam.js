@@ -158,7 +158,7 @@ function jpHit(k) {
     pv.set();
     const m = jpN(+k.slice(1)),
       q = instOf('mel');
-    tone(ac, pv.T.mel, m, jpT('1/16'), 0.5, q == 'my' ? 'my:mel' : q, 0.5, false);
+    tone2('mel', ac, pv.T.mel, m, jpT('1/16'), 0.5, q == 'my' ? 'my:mel' : q, 0.5, false);
     recNote(m);
   }
 }

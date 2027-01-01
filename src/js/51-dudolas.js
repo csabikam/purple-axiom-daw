@@ -376,15 +376,15 @@ function hmSong() {
   genBest();
   pkGen();
   if (S.nt != 'mel') setNT('mel');
-  const g = hmGrid(hm.N, st() * hm.k);
+  const g = hmG();
   let sh = 0;
   if (S.strict) sh = hmShift(g.T);
   else {
-    const k = hmKey(g.T);
+    const k = hmKey(g.K || g.T);
     S.key = k;
   }
   const T = g.T.map((x) => ({ ...x, m: x.m + sh })),
-    C = hmChords(T),
+    C = g.P ? [bpChords(g, sh), ...hmChords(g.P.map((x) => ({ ...x, m: x.m + sh })))] : hmChords(T),
     G = cGrp().map((q) => q[0].id);
   G.forEach((id, i) => {
     const p =
@@ -399,7 +399,7 @@ function hmSong() {
     cPart = id;
     setChords((Q, E) =>
       Q.forEach((_, j) => {
-        Q[j] = p[j % 4];
+        Q[j] = p[j % p.length];
         E[j] = '';
       }),
     );
@@ -421,7 +421,7 @@ function hmSong() {
   hmClose();
   const a = melAt();
   play(a != null ? a : 0);
-  toast('Kész a dalod a dúdolt dallamból. A dallamnál szól.');
+  toast(g.P ? 'Kész a dalod a felvételedből.' : 'Kész a dalod a dúdolt dallamból. A dallamnál szól.');
 }
 /* csak a dallam cseréje a mostani dalban vagy a nulláról épített loopban */
 
@@ -432,14 +432,14 @@ function hmOnly() {
   const z = !!S.zero;
   if (z) nuLoop();
   if (S.nt != 'mel') setNT('mel');
-  const g = hmGrid(hm.N, st() * hm.k),
+  const g = hmG(),
     emp = z && !nuHas('acc') && !nuHas('bass');
   let sh = 0;
   if (emp) {
-    if (!S.strict) S.key = hmKey(g.T);
+    if (!S.strict) S.key = hmKey(g.K || g.T);
     else sh = hmShift(g.T);
-    const C = hmChords(g.T.map((x) => ({ ...x, m: x.m + sh })))[0];
-    S.chords = S.chords.map((_, i) => C[i % 4]);
+    const C = g.P ? bpChords(g, sh) : hmChords(g.T.map((x) => ({ ...x, m: x.m + sh })))[0];
+    S.chords = S.chords.map((_, i) => C[i % C.length]);
     S.cx = [];
   } else sh = hmShift(g.T);
   const R = hmRows(g.T, sh);
@@ -454,7 +454,7 @@ function hmOnly() {
   const a = !z && S.fo && S.sec ? melAt() : null;
   if (a != null) play(a);
   else if (!on) play(S.mode == 'song' ? curS() : 0);
-  toast('A dúdolt dallam bekerült. A Vissza gomb visszahozza az előzőt.');
+  toast((g.P ? 'A felvétel dallama' : 'A dúdolt dallam') + ' bekerült. A Vissza gomb visszahozza az előzőt.');
 }
 /* ablak: felvétel, elemzés, eredmény */
 
@@ -471,21 +471,31 @@ const hmSay = (t) => ($('hmm').textContent = t),
 function hmView() {
   const s = hm.st;
   $('hmr').hidden = s == 'ok' || s == 'work' || !!hm.no;
-  $('hmr').textContent = s == 'rec' ? 'KÉSZ' : s == 'ask' ? '…' : 'DÚDOLOK';
+  $('hmr').textContent = s == 'rec' ? 'KÉSZ' : s == 'ask' ? '…' : hm.p ? 'FELVÉTEL' : 'DÚDOLOK';
+  $('hm').querySelector('h2').textContent = hm.p ? 'Hangszerfelvétel' : 'Dúdold be';
+  $('hmk').hidden = !!s;
+  document.querySelectorAll('#hmk button').forEach((b) => {
+    const z = (b.dataset.hp == '1') == !!hm.p;
+    b.classList.toggle('on', z);
+    b.setAttribute('aria-pressed', z);
+  });
+  $('hml').hidden = !hm.p;
+  $('hma').textContent = hm.p ? 'Másik felvétel' : 'Újra dúdolom';
   $('hmr').classList.toggle('on', s == 'rec');
   $('hmfl').hidden = s == 'rec' || s == 'ask' || s == 'work' || s == 'ok';
   $('hmno').hidden = !hm.no || s == 'ok' || s == 'work';
   $('hmres').hidden = s != 'ok';
   $('hmc').hidden = s != 'rec';
   $('hmo').textContent = S.zero ? 'Beteszem a loopomba' : 'Csak a dallamot cserélem';
-  if (HMS[s] != null) hmSay(hm.no && !s ? 'Itt az app nem kapja meg a mikrofont. Két másik út van:' : HMS[s]);
+  if (HMS[s] != null)
+    hmSay(hm.no && !s ? 'Itt az app nem kapja meg a mikrofont. Két másik út van:' : hm.p && BPS[s] ? BPS[s] : HMS[s]);
 }
 
 /** hmOpen: A dúdoló ablak megnyitása. */
-function hmOpen() {
+function hmOpen(p) {
   if (rec) recSet(false);
   if (on) stop();
-  hm = { st: '', k: 1, no: hm.no };
+  hm = { st: '', k: 1, no: hm.no, p: !!p };
   $('hm').hidden = false;
   document.body.style.overflow = 'hidden';
   hmView();
@@ -607,7 +617,7 @@ async function hmRec() {
       qu = 0;
     } else qu += dt;
     hmDraw(lv, dt, tot / c.sampleRate);
-    if (tot / c.sampleRate >= HMX || (voi > 0.9 && qu > 2.2)) hmStop();
+    if (tot / c.sampleRate >= (hm.p ? BPX : HMX) || (!hm.p && voi > 0.9 && qu > 2.2)) hmStop();
   };
   s.connect(p);
   p.connect(c.destination);
@@ -655,6 +665,7 @@ async function hmRun(x, sr) {
   hm.st = 'work';
   hmView();
   await wait();
+  if (hm.p) return bpGo(x, sr, id);
   try {
     const d = hmDown(x, sr),
       N = await hmNotes(d, (p) => {
@@ -711,7 +722,7 @@ async function hmFile(f) {
     for (const v of x) pk = Math.max(pk, Math.abs(v));
     while (a < n && Math.abs(x[a]) < pk * 0.12) a++;
     a = Math.max(0, (a - b.sampleRate * 0.25) | 0);
-    const y = x.slice(a, a + HMX * b.sampleRate);
+    const y = x.slice(a, a + (hm.p ? BPX : HMX) * b.sampleRate);
     if (pk > 0) for (let i = 0; i < y.length; i++) y[i] *= 0.7 / pk;
     await hmRun(y, b.sampleRate);
   } catch (e) {
@@ -724,15 +735,15 @@ async function hmFile(f) {
 
 /** hmRes: A felismert dallam megmutatása. */
 function hmRes() {
-  const g = hmGrid(hm.N, st() * hm.k),
-    A = g.T.filter((x) => x.s < g.L),
+  const g = hmG(),
+    A = g.P || g.T.filter((x) => x.s < g.L),
     r = A.map((x) => x.m),
     lo = Math.min(...r),
     h = Math.max(6, Math.max(...r) - lo),
     B = g.L / 8;
   $('hmsv').innerHTML =
     `<svg viewBox="0 0 ${g.L} 24" preserveAspectRatio="none" role="img" aria-label="A felismert dallam">${Array.from({ length: B - 1 }, (_, i) => `<rect x="${(i + 1) * 8 - 0.03}" y="0" width=".06" height="24" opacity=".35"/>`).join('')}${A.map((x) => `<rect x="${x.s + 0.06}" y="${(21 - ((x.m - lo) / h) * 19).toFixed(1)}" width="${x.l - 0.12}" height="2.4"/>`).join('')}</svg>`;
-  hmSay(`${hm.N.length} hangot hallottam, ez ${B} ütem.${g.cut ? ' A végéből ' + g.cut + ' hang már nem fért bele.' : ''}`);
+  hmSay(`${(hm.A || hm.N).length} hangot hallottam, ez ${B} ütem.${g.cut ? ' A végéből ' + g.cut + ' hang már nem fért bele.' : ''}`);
   $('hmhi').disabled = hm.k >= 2;
   $('hmlo').disabled = hm.k <= 0.5;
 }
@@ -743,13 +754,13 @@ function hmPlay() {
   if (hmP) return hmHush();
   const c = audio(),
     g = c.createGain(),
-    T = hmGrid(hm.N, st() * hm.k),
+    T = hmG(),
     t0 = c.currentTime + 0.08,
-    A = T.T.filter((x) => x.s < T.L);
+    A = T.P || T.T.filter((x) => x.s < T.L);
   let up = 0;
-  while (med(A.map((x) => x.m)) + up < 60) up += 12;
-  while (med(A.map((x) => x.m)) + up > 78) up -= 12;
-  g.gain.value = 0.5;
+  while (!T.P && med(A.map((x) => x.m)) + up < 60) up += 12;
+  while (!T.P && med(A.map((x) => x.m)) + up > 78) up -= 12;
+  g.gain.value = T.P ? 0.22 : 0.5;
   g.connect(c.destination);
   for (const x of A) {
     const o = c.createOscillator(),
@@ -771,7 +782,8 @@ function hmPlay() {
   $('hmp').textContent = 'Állj';
 }
 document.addEventListener('click', (e) => {
-  if (e.target.closest('[data-hm]')) hmOpen();
+  const b = e.target.closest('[data-hm]');
+  if (b) hmOpen(b.dataset.hm == 'p');
 });
 $('hmx').onclick = hmClose;
 $('hmr').onclick = hmRec;

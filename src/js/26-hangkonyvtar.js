@@ -213,7 +213,7 @@ let sndKey = '';
 /** sndOpts: Egy sáv választható hangjai listaként. */
 const sndOpts = (t) =>
   vocOf(t)
-            ? '<option value="l:0">A saját hangod</option>'
+            ? `<option value="l:0">${vocOf(t).lp ? 'Betöltött loop' : 'A saját hangod'}</option>`
             : (layOf(t) || {}).k == 'drum'
               ? '<option value="l:0">A dobkészlet hangja</option>'
               : isPc(t)
@@ -250,12 +250,13 @@ function sndView() {
       .filter((x) => x.k == 'synth')
       .map((x) => x.id + x.name)
       .join() +
-    Object.keys(SMP).join();
+    Object.keys(SMP).join() +
+    Object.keys(S.l2 || {}).join();
   if (key != sndKey || !$('snd').children.length) {
     sndKey = key;
     $('snd').innerHTML = TR.map(
       ([t, n], i) =>
-        `<div class="sr"><label for="q${t}">${i + 1}. ${n}</label><select id="q${t}" data-t="${t}">${sndOpts(t)}</select><button data-ed="${t}">Szerkesztés</button></div>`,
+        `<div class="sr"><label for="q${t}">${i + 1}. ${n}</label><select id="q${t}" data-t="${t}">${sndOpts(t)}</select><button data-ed="${t}">Szerkesztés</button></div>${l2Row(t)}`,
     ).join('');
   }
   for (const [t] of TR) {
@@ -263,6 +264,7 @@ function sndView() {
     q.value = sndNow(t);
     if (q.selectedIndex < 0) q.value = '';
   }
+  l2View();
 }
 
 /** setSound: Hang cseréje egy sávon. */
@@ -311,16 +313,18 @@ function setSound(t, v) {
   else if (t == S.nt) peek(4);
 }
 $('snd').onchange = (e) => {
+  if (l2Ch(e.target)) return;
   const t = e.target.dataset.t;
   if (t) setSound(t, e.target.value);
 };
 $('snd').onclick = (e) => {
+  if (l2Cl(e.target)) return;
   if (e.target.dataset.ed) editSound(e.target.dataset.ed);
 };
 
 /** editSound: A sáv hangjának szerkesztőjére ugrik. */
 function editSound(t) {
-  if (vocOf(t)) return enOpen();
+  if (vocOf(t)) return vocEd(t);
   if (t == 'drum' || isPc(t) || (layOf(t) || {}).k == 'drum') return go('dobok');
   if ((t == 'bass' && !S.ubass) || (t == 'bass' && S.bg.on)) return go('basszus');
   edit(t);
