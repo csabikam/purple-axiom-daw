@@ -751,7 +751,7 @@ const sdPat = (v) => {
   }
 };
 let sdC = ['', null];
-const FMB = [2, 3, 4, 6];
+const FMB = [2, 3, 4, 6, HG0, HG0 + 2, HG0 + 3, HG0 + 5];
 
 /** sdTone: A Fülbemászó választott hangja. */
 function sdTone(o, m, t, d, v) {

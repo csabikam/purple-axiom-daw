@@ -21,7 +21,7 @@ A Kezdés lapon három út közül választasz: **Generálás** (kész dalt kér
 - **Dob, ütősök és basszus:** lépésszekvenszer halk ütésekkel, laza vagy hajtós időzítés, több készlet, külön basszusgép
 - **Hangok:** hullámtáblás szintetizátor, sok beépített hangszín, saját hangminták
 - **Keverés:** színpad (a hangszerek húzással helyezhetők el), hangszín szavakkal, mixer vízszintes és fentről lefelé nézettel, sávonkénti effektek, burkológörbék, mastering
-- **Műfajok:** progresszív house, melodikus techno, minimal, techno, house, trance, trap, drill, boom bap, lo-fi, afrobeat, jazz, neo-soul, reggaeton
+- **Műfajok:** progresszív house, melodikus techno, dub techno, minimal, techno, house, trance, trap, drill, boom bap, lo-fi, afrobeat, jazz, neo-soul, reggaeton
 - **Dal a nulláról:** üres loop, amelyet lépésenként töltesz meg (dob, basszus, akkordok, dallam és tetszőleges új hangszerek), a végén teljes dal lesz belőle
 - **Tanulj ebből:** egy betöltött dal tempójából, felépítéséből és hangzásából karakter készül az új dalokhoz; a felvétel a gépeden marad
 - **Dúdold be:** a mikrofonba dúdolt vagy felvételről betöltött dallamból hangok lesznek, és teljes dal épül köré; a hangod a készülékeden marad
@@ -29,7 +29,8 @@ A Kezdés lapon három út közül választasz: **Generálás** (kész dalt kér
 - **Fülbemászó:** egyszerre négy megjegyezhető dallam, 4, 8, 16 vagy 32 ütemben, 1–3 oktávon, választható hangszerrel és hangnemmel; az ütemek lakattal lezárhatók, és csak a többi generálódik újra; csúszkákkal alakítható, a ritmus bekopogható, az ötletek menthetők és MIDI-ben letölthetők, és egy gombbal dal lesz belőlük. A dallamkészítés arányait sikeres dalok riffjeinek és dallamoknak az összesített statisztikája alapján állítottam be, konkrét dallam nincs az appban
 - **Akkordkereső:** 4 vagy 8 akkord próbálgatása a választott skálában; ami tetszik, rögzíthető, dallam kérhető rá, és az ötlet menthető
 - **MIDI-könyvtár:** saját ZIP-csomagok és .mid fájlok betöltése; felismeri a hangnemet, a tempót, a műfajt és a típust, szűrhető, és a dalhoz igazítva hallgatható meg
-- **Igazi hangszerek:** zongora, elektromos zongora, vibrafon, marimba, kalimba, hárfa, vonósok és fuvola felvett hangmintákból, net nélkül is
+- **Igazi hangszerek:** tizenhat hangszer (zongora, elektromos zongora, orgona, vibrafon, marimba, kalimba, hárfa, citera, vonósok, csellók, pizzicato, fuvola, klarinét, szaxofon, trombita, szájharmonika) felvett hangmintákból, net nélkül is
+- **Hanggyár:** 200 szintihang, amelyet egy program kevert ki és válogatott mérés alapján 2880 jelölt közül
 - **Hangböngésző:** hangszínek, dobhangok, keresés, csillagozás
 - **Gyári csomag:** 296 saját ritmus, basszus, dallam és akkordmenet 12 műfajhoz, és 94 dobhang
 - **Keverés-ellenőrző:** megméri a dal legerősebb részét, közérthetően kiírja a hibákat, és egy gombbal kijavítja őket
@@ -45,6 +46,7 @@ A Kezdés lapon három út közül választasz: **Generálás** (kész dalt kér
 - **Leírásból:** néhány szóból (műfaj, hangulat, tempó) készül dal
 - **Átalakítás:** DJ-változat, csend a drop előtt, hosszabb dal
 - **Dalfájl és borító:** a dal egy fájlba menthető és visszatölthető, borítókép is készíthető hozzá
+- **Látvány:** hat saját rajz és tizennégy MilkDrop-látvány, mind a zenére mozog, teljes képernyőn és videóban is
 - **Zenélő videó:** MP4 a dal hangjával és a mozgó látvánnyal, álló, négyzet vagy fekvő alakban, a dal választott részéből
 - **Letöltés:** WAV, MP3, MIDI, sávonként is
 
@@ -62,9 +64,10 @@ Más nem kell hozzá, csak Node.js. Az `index.html` ennek az eredménye, ezért 
 
 - `src/felulet.html`: a felület
 - `src/stilus.css`: a stílusok
-- `src/js`: a program témák szerint, 67 fájlban. A sorszám a betöltési sorrend, és számít: a fájlok egyetlen közös programmá állnak össze, ezért nem önálló modulok.
+- `src/js`: a program témák szerint, 70 fájlban. A sorszám a betöltési sorrend, és számít: a fájlok egyetlen közös programmá állnak össze, ezért nem önálló modulok.
 - `src/hangmintak`: az igazi hangszerek felvételei, a `lista.json` tartalmazza a hangmagasságukat és a hangerejüket
 - `src/kulso`: mások kódja
+- `eszkozok`: a hanggyár, amely a 200 szintihangot készíti (`node build.mjs --proba`, majd `python eszkozok/hanggyar.py`)
 - `tests`: böngészős próbák
 
 Minden elnevezett funkció előtt magyar komment mondja meg, mit csinál. Keresd a `/** név: leírás */` sorokat.
@@ -94,6 +97,8 @@ Egy próba külön is futtatható, például `python tests/futtat.py alap`. Az `
 | Jam | `jpOpen`, `jpHit`, `pfx`, `lpGo`, `layVoice`, `scGo`, `scBar`, `scSave`, `cqMake`, `dbGo` |
 | Énekes sáv | `vocAna`, `vocShift`, `vocProc`, `enRec` |
 | Fülbemászó | `fmSeed`, `fmMake`, `fmLong`, `fmForms`, `fmPeak`, `fmAir`, `sdTone`, `sdPut`, `akLong`, `fmKeep`, `fmLock`, `fmJoin`, `fmIdeas`, `akMidi` |
+| Dub techno | `dubSong` |
+| MilkDrop-látványok | `mdInit`, `mdDraw`, `mdLive` |
 | Zenélő videó | `vdMake`, `vdDraw`, `vdSpec`, `vdCodec`, `mixRender` |
 | Igazi hangszerek | `riLoad`, `riZ`, `riTone`, `riNeed`, `riGen` |
 | Dúdold be | `hmRec`, `hmPitch`, `hmNotes`, `hmGrid`, `hmChords`, `hmSong` |
@@ -106,6 +111,7 @@ A dal teljes állapota az `S` változóban van. A `draw()` ebből rajzolja újra
 ## Külső elemek
 
 - [mp4-muxer](https://github.com/Vanilagy/mp4-muxer) (MIT) a videókhoz, a `src/kulso` mappában
+- [Butterchurn](https://github.com/jberg/butterchurn) és a butterchurn-presets csomag (MIT) a MilkDrop-látványokhoz. A minták alkotói: Martin, Zylot, Rovastar, Geiss, Eo.S., Phat, shifter, Krash és Mig; az eredeti nevek a `src/kulso/milkdrop.json` fájlban olvashatók
 - [lamejs](https://github.com/zhuker/lamejs) az MP3 készítéséhez, csak letöltéskor töltődik be
 - Google Fonts a betűtípusokhoz
 - Hangminták: [VCSL](https://github.com/sgossner/VCSL) és [VSCO 2 Community Edition](https://github.com/sgossner/VSCO-2-CE), Versilian Studios, CC0 1.0

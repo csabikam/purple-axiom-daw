@@ -12,6 +12,14 @@ const RIG = [
   ['ri_harfa', 'Hárfa (igazi)'],
   ['ri_vonos', 'Vonósok (igazi)'],
   ['ri_fuvola', 'Fuvola (igazi)'],
+  ['ri_szax', 'Szaxofon (igazi)'],
+  ['ri_tromb', 'Trombita (igazi)'],
+  ['ri_klari', 'Klarinét (igazi)'],
+  ['ri_harmo', 'Szájharmonika (igazi)'],
+  ['ri_orgon', 'Orgona (igazi)'],
+  ['ri_csell', 'Csellók (igazi)'],
+  ['ri_pizzi', 'Pizzicato (igazi)'],
+  ['ri_citer', 'Citera (igazi)'],
 ];
 /* hangerő, belépés, lecsengés a hang elengedése után, tartalék hang betöltésig */
 const RIP = {
@@ -23,6 +31,14 @@ const RIP = {
   harfa: [1.9, 0.001, 0.45, 'pluck'],
   vonos: [2.6, 0.05, 0.2, 'pad'],
   fuvola: [2.5, 0.025, 0.07, 'flute'],
+  szax: [2.5, 0.02, 0.07, 'flute'],
+  tromb: [2.3, 0.015, 0.06, 'synth'],
+  klari: [2.6, 0.025, 0.07, 'flute'],
+  harmo: [2.2, 0.02, 0.07, 'organ'],
+  orgon: [2.4, 0.01, 0.12, 'organ'],
+  csell: [2.6, 0.05, 0.2, 'pad'],
+  pizzi: [1.5, 0.001, 0.3, 'pluck'],
+  citer: [1.35, 0.001, 0.35, 'pluck'],
 };
 const RIB = {};
 /* egy hangszer felvételeinek kicsomagolása, csak amikor először kell */
@@ -136,17 +152,23 @@ const riNeed = (t) => {
 function riGen(k) {
   const Q = {
     jazz: [
-      ['ri_zong', 'ri_vibra', 'ri_epiano'],
+      ['ri_zong', 'ri_vibra', 'ri_epiano', 'ri_szax', 'ri_tromb', 'ri_klari'],
       ['ri_zong', 'ri_epiano'],
     ],
-    neo: [['ri_epiano', 'ri_zong'], ['ri_epiano']],
+    neo: [
+      ['ri_epiano', 'ri_zong', 'ri_szax'],
+      ['ri_epiano', 'ri_orgon'],
+    ],
     lofih: [
       ['ri_zong', 'ri_vibra', 'ri_epiano', 'ri_kalim'],
       ['ri_zong', 'ri_epiano'],
     ],
-    boom: [['ri_zong', 'ri_vibra', 'ri_harfa'], ['ri_zong']],
+    boom: [
+      ['ri_zong', 'ri_vibra', 'ri_harfa', 'ri_tromb', 'ri_pizzi'],
+      ['ri_zong', 'ri_csell'],
+    ],
     afrob: [['ri_marim', 'ri_kalim', 'ri_harfa'], null],
-    regg: [['ri_marim', 'ri_harfa'], null],
+    regg: [['ri_marim', 'ri_harfa', 'ri_pizzi'], null],
   }[k];
   if (!Q || Math.random() < 0.45) return;
   S.inst = pick(Q[0]);

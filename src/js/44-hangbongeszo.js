@@ -119,7 +119,7 @@ async function brHear(id) {
     const [c, i] = [+a, +b],
       y = bank(c, i),
       B = c == 0 || y.o1 < -0,
-      ch = c == 5,
+      ch = [5, HG0 + 1, HG0 + 4, HG0 + 7].includes(c),
       P = ch
         ? [[0, [0, 3, 7], 3]]
         : B
@@ -471,7 +471,7 @@ function brShow() {
             .join('')}</select></label>`;
   if ($('brt')) {
     if (old != null && [...$('brt').options].some((o) => o.value == old)) $('brt').value = old;
-    else if (!w) $('brt').value = brK == 's0' ? 'bass' : brK == 's5' ? 'acc' : S.et == 'bass' ? 'mel' : S.et;
+    else if (!w) $('brt').value = /^s(0|15)$/.test(brK) ? 'bass' : /^s(5|10|13|16)$/.test(brK) ? 'acc' : S.et == 'bass' ? 'mel' : S.et;
   }
   if ($('brgn'))
     $('brgn').onchange = (e) => {

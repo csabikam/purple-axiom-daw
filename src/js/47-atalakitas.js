@@ -226,6 +226,7 @@ $('atl').onclick = (e) => {
 };
 /* generálás leírásból: ismert szavakat keres, a többit figyelmen kívül hagyja */
 const TXG = [
+    [/\bdub\b|dub ?-?techno/, 'dub'],
     [/melodikus techno|melodic techno/, 'melt'],
     [/melodikus house/, 'melh'],
     [/progress?z?[ií]v/, 'prog'],

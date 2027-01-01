@@ -455,5 +455,585 @@
     ]
    }
   ]
+ ],
+ "szax": [
+  "Szaxofon",
+  [
+   {
+    "fajl": "szax_00.mp3",
+    "gyokhang": 45.96,
+    "hangero": 1.0,
+    "hurok": [
+     1.0,
+     2.94
+    ]
+   },
+   {
+    "fajl": "szax_01.mp3",
+    "gyokhang": 52.01,
+    "hangero": 1.0,
+    "hurok": [
+     1.0,
+     2.94
+    ]
+   },
+   {
+    "fajl": "szax_02.mp3",
+    "gyokhang": 57.92,
+    "hangero": 1.0,
+    "hurok": [
+     1.0,
+     2.94
+    ]
+   },
+   {
+    "fajl": "szax_03.mp3",
+    "gyokhang": 62.06,
+    "hangero": 1.0,
+    "hurok": [
+     1.0,
+     2.94
+    ]
+   },
+   {
+    "fajl": "szax_04.mp3",
+    "gyokhang": 65.91,
+    "hangero": 1.0,
+    "hurok": [
+     1.0,
+     2.94
+    ]
+   },
+   {
+    "fajl": "szax_05.mp3",
+    "gyokhang": 69.98,
+    "hangero": 1.0,
+    "hurok": [
+     1.0,
+     2.94
+    ]
+   },
+   {
+    "fajl": "szax_06.mp3",
+    "gyokhang": 74.06,
+    "hangero": 1.0,
+    "hurok": [
+     1.0,
+     2.94
+    ]
+   },
+   {
+    "fajl": "szax_07.mp3",
+    "gyokhang": 79.05,
+    "hangero": 1.0,
+    "hurok": [
+     1.0,
+     2.94
+    ]
+   },
+   {
+    "fajl": "szax_08.mp3",
+    "gyokhang": 84.11,
+    "hangero": 1.0,
+    "hurok": [
+     1.0,
+     2.94
+    ]
+   }
+  ]
+ ],
+ "tromb": [
+  "Trombita",
+  [
+   {
+    "fajl": "tromb_00.mp3",
+    "gyokhang": 52.88,
+    "hangero": 1.0,
+    "hurok": [
+     1.0,
+     2.74
+    ]
+   },
+   {
+    "fajl": "tromb_01.mp3",
+    "gyokhang": 57.01,
+    "hangero": 1.0,
+    "hurok": [
+     1.0,
+     2.74
+    ]
+   },
+   {
+    "fajl": "tromb_02.mp3",
+    "gyokhang": 60.0,
+    "hangero": 1.0,
+    "hurok": [
+     1.0,
+     2.74
+    ]
+   },
+   {
+    "fajl": "tromb_03.mp3",
+    "gyokhang": 64.99,
+    "hangero": 1.0,
+    "hurok": [
+     1.0,
+     2.74
+    ]
+   },
+   {
+    "fajl": "tromb_04.mp3",
+    "gyokhang": 70.0,
+    "hangero": 1.0,
+    "hurok": [
+     1.0,
+     2.74
+    ]
+   },
+   {
+    "fajl": "tromb_05.mp3",
+    "gyokhang": 74.06,
+    "hangero": 1.0,
+    "hurok": [
+     1.0,
+     2.74
+    ]
+   },
+   {
+    "fajl": "tromb_06.mp3",
+    "gyokhang": 77.05,
+    "hangero": 1.0,
+    "hurok": [
+     1.0,
+     2.74
+    ]
+   },
+   {
+    "fajl": "tromb_07.mp3",
+    "gyokhang": 81.01,
+    "hangero": 1.0,
+    "hurok": [
+     1.0,
+     2.74
+    ]
+   },
+   {
+    "fajl": "tromb_08.mp3",
+    "gyokhang": 83.99,
+    "hangero": 1.0,
+    "hurok": [
+     1.0,
+     2.74
+    ]
+   }
+  ]
+ ],
+ "klari": [
+  "Klarinét",
+  [
+   {
+    "fajl": "klari_00.mp3",
+    "gyokhang": 50.03,
+    "hangero": 1.0,
+    "hurok": [
+     1.0,
+     2.74
+    ]
+   },
+   {
+    "fajl": "klari_01.mp3",
+    "gyokhang": 53.01,
+    "hangero": 1.0,
+    "hurok": [
+     1.0,
+     2.74
+    ]
+   },
+   {
+    "fajl": "klari_02.mp3",
+    "gyokhang": 58.01,
+    "hangero": 1.0,
+    "hurok": [
+     1.0,
+     2.74
+    ]
+   },
+   {
+    "fajl": "klari_03.mp3",
+    "gyokhang": 62.02,
+    "hangero": 1.0,
+    "hurok": [
+     1.0,
+     2.74
+    ]
+   },
+   {
+    "fajl": "klari_04.mp3",
+    "gyokhang": 65.05,
+    "hangero": 1.0,
+    "hurok": [
+     1.0,
+     2.74
+    ]
+   },
+   {
+    "fajl": "klari_05.mp3",
+    "gyokhang": 70.02,
+    "hangero": 1.0,
+    "hurok": [
+     1.0,
+     2.74
+    ]
+   },
+   {
+    "fajl": "klari_06.mp3",
+    "gyokhang": 74.03,
+    "hangero": 1.0,
+    "hurok": [
+     1.0,
+     2.74
+    ]
+   },
+   {
+    "fajl": "klari_07.mp3",
+    "gyokhang": 82.03,
+    "hangero": 1.0,
+    "hurok": [
+     1.0,
+     2.74
+    ]
+   },
+   {
+    "fajl": "klari_08.mp3",
+    "gyokhang": 86.06,
+    "hangero": 1.0,
+    "hurok": [
+     1.0,
+     2.74
+    ]
+   }
+  ]
+ ],
+ "harmo": [
+  "Szájharmonika",
+  [
+   {
+    "fajl": "harmo_00.mp3",
+    "gyokhang": 59.98,
+    "hangero": 1.0,
+    "hurok": [
+     1.0,
+     2.54
+    ]
+   },
+   {
+    "fajl": "harmo_01.mp3",
+    "gyokhang": 67.01,
+    "hangero": 1.0,
+    "hurok": [
+     1.0,
+     2.54
+    ]
+   },
+   {
+    "fajl": "harmo_02.mp3",
+    "gyokhang": 72.01,
+    "hangero": 1.0,
+    "hurok": [
+     1.0,
+     2.54
+    ]
+   },
+   {
+    "fajl": "harmo_03.mp3",
+    "gyokhang": 75.99,
+    "hangero": 1.0,
+    "hurok": [
+     1.0,
+     2.54
+    ]
+   },
+   {
+    "fajl": "harmo_04.mp3",
+    "gyokhang": 79.0,
+    "hangero": 1.0,
+    "hurok": [
+     1.0,
+     2.54
+    ]
+   },
+   {
+    "fajl": "harmo_05.mp3",
+    "gyokhang": 83.97,
+    "hangero": 1.0,
+    "hurok": [
+     1.0,
+     2.54
+    ]
+   },
+   {
+    "fajl": "harmo_06.mp3",
+    "gyokhang": 91.01,
+    "hangero": 1.0,
+    "hurok": [
+     1.0,
+     2.54
+    ]
+   },
+   {
+    "fajl": "harmo_07.mp3",
+    "gyokhang": 96.03,
+    "hangero": 1.0,
+    "hurok": [
+     1.0,
+     2.54
+    ]
+   }
+  ]
+ ],
+ "orgon": [
+  "Orgona",
+  [
+   {
+    "fajl": "orgon_00.mp3",
+    "gyokhang": 48.0,
+    "hangero": 1.0,
+    "hurok": [
+     1.0,
+     2.74
+    ]
+   },
+   {
+    "fajl": "orgon_01.mp3",
+    "gyokhang": 54.05,
+    "hangero": 1.0,
+    "hurok": [
+     1.0,
+     2.74
+    ]
+   },
+   {
+    "fajl": "orgon_02.mp3",
+    "gyokhang": 60.03,
+    "hangero": 1.0,
+    "hurok": [
+     1.0,
+     2.74
+    ]
+   },
+   {
+    "fajl": "orgon_03.mp3",
+    "gyokhang": 66.0,
+    "hangero": 1.0,
+    "hurok": [
+     1.0,
+     2.74
+    ]
+   },
+   {
+    "fajl": "orgon_04.mp3",
+    "gyokhang": 71.96,
+    "hangero": 1.0,
+    "hurok": [
+     1.0,
+     2.74
+    ]
+   },
+   {
+    "fajl": "orgon_05.mp3",
+    "gyokhang": 77.99,
+    "hangero": 1.0,
+    "hurok": [
+     1.0,
+     2.74
+    ]
+   },
+   {
+    "fajl": "orgon_06.mp3",
+    "gyokhang": 83.97,
+    "hangero": 1.0,
+    "hurok": [
+     1.0,
+     2.74
+    ]
+   },
+   {
+    "fajl": "orgon_07.mp3",
+    "gyokhang": 89.96,
+    "hangero": 1.0,
+    "hurok": [
+     1.0,
+     2.74
+    ]
+   }
+  ]
+ ],
+ "csell": [
+  "Csellók",
+  [
+   {
+    "fajl": "csell_00.mp3",
+    "gyokhang": 36.03,
+    "hangero": 1.0,
+    "hurok": [
+     1.0,
+     3.34
+    ]
+   },
+   {
+    "fajl": "csell_01.mp3",
+    "gyokhang": 42.98,
+    "hangero": 1.0,
+    "hurok": [
+     1.0,
+     3.34
+    ]
+   },
+   {
+    "fajl": "csell_02.mp3",
+    "gyokhang": 50.2,
+    "hangero": 1.0,
+    "hurok": [
+     1.0,
+     3.34
+    ]
+   },
+   {
+    "fajl": "csell_03.mp3",
+    "gyokhang": 56.99,
+    "hangero": 1.0,
+    "hurok": [
+     1.0,
+     3.34
+    ]
+   },
+   {
+    "fajl": "csell_04.mp3",
+    "gyokhang": 64.03,
+    "hangero": 1.0,
+    "hurok": [
+     1.0,
+     3.34
+    ]
+   },
+   {
+    "fajl": "csell_05.mp3",
+    "gyokhang": 70.95,
+    "hangero": 1.0,
+    "hurok": [
+     1.0,
+     3.34
+    ]
+   },
+   {
+    "fajl": "csell_06.mp3",
+    "gyokhang": 77.07,
+    "hangero": 1.0,
+    "hurok": [
+     1.0,
+     3.34
+    ]
+   }
+  ]
+ ],
+ "pizzi": [
+  "Pizzicato",
+  [
+   {
+    "fajl": "pizzi_00.mp3",
+    "gyokhang": 36.1,
+    "hangero": 1.0,
+    "hurok": null
+   },
+   {
+    "fajl": "pizzi_01.mp3",
+    "gyokhang": 43.01,
+    "hangero": 1.0,
+    "hurok": null
+   },
+   {
+    "fajl": "pizzi_02.mp3",
+    "gyokhang": 49.92,
+    "hangero": 1.0,
+    "hurok": null
+   },
+   {
+    "fajl": "pizzi_03.mp3",
+    "gyokhang": 56.96,
+    "hangero": 1.0,
+    "hurok": null
+   },
+   {
+    "fajl": "pizzi_04.mp3",
+    "gyokhang": 62.0,
+    "hangero": 1.0,
+    "hurok": null
+   },
+   {
+    "fajl": "pizzi_05.mp3",
+    "gyokhang": 69.03,
+    "hangero": 1.0,
+    "hurok": null
+   },
+   {
+    "fajl": "pizzi_06.mp3",
+    "gyokhang": 76.01,
+    "hangero": 1.0,
+    "hurok": null
+   },
+   {
+    "fajl": "pizzi_07.mp3",
+    "gyokhang": 83.0,
+    "hangero": 1.22,
+    "hurok": null
+   }
+  ]
+ ],
+ "citer": [
+  "Citera",
+  [
+   {
+    "fajl": "citer_00.mp3",
+    "gyokhang": 47.0,
+    "hangero": 1.0,
+    "hurok": null
+   },
+   {
+    "fajl": "citer_01.mp3",
+    "gyokhang": 53.93,
+    "hangero": 1.0,
+    "hurok": null
+   },
+   {
+    "fajl": "citer_02.mp3",
+    "gyokhang": 61.37,
+    "hangero": 1.0,
+    "hurok": null
+   },
+   {
+    "fajl": "citer_03.mp3",
+    "gyokhang": 65.88,
+    "hangero": 1.0,
+    "hurok": null
+   },
+   {
+    "fajl": "citer_04.mp3",
+    "gyokhang": 71.01,
+    "hangero": 1.0,
+    "hurok": null
+   },
+   {
+    "fajl": "citer_05.mp3",
+    "gyokhang": 78.01,
+    "hangero": 1.0,
+    "hurok": null
+   },
+   {
+    "fajl": "citer_06.mp3",
+    "gyokhang": 82.96,
+    "hangero": 1.37,
+    "hurok": null
+   }
+  ]
  ]
 }

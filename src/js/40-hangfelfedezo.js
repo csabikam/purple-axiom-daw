@@ -30,7 +30,12 @@
     const w = +$('hwi').value / 100,
       t = S.et,
       acc = t == 'acc' || (S.xt.find((x) => x.id == t) || {}).role == 'ctr',
-      c = t == 'bass' ? pick([0, 0, 1]) : acc ? pick([8, 5, 5, 4]) : pick([8, 8, 3, 2, 4, 6]),
+      c =
+        t == 'bass'
+          ? pick([0, 0, 1, HG0 + 6, HG0 + 6])
+          : acc
+            ? pick([8, 5, 5, 4, HG0 + 1, HG0 + 4, HG0 + 4, HG0 + 7])
+            : pick([8, 8, 3, 2, 4, 6, HG0, HG0 + 2, HG0 + 3, HG0 + 5]),
       L = BK[c][2].length;
     let i = rnd(L);
     if (c == 8) i = acc ? 17 + rnd(8) : rnd(17);

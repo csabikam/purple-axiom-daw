@@ -36,6 +36,10 @@ function vdSpec(A, s, old) {
     vT[i] = Math.max(0, Math.min(255, 128 + x * 128));
     re[i] = x * (0.42 - 0.5 * Math.cos(q) + 0.08 * Math.cos(2 * q));
   }
+  for (let i = 0; i < 1024; i++) {
+    const k = s - 1023 + i;
+    mdB[i] = k >= 0 && k < K ? Math.max(0, Math.min(255, 128 + ((A.L[k] + A.R[k]) / 2) * 128)) : 128;
+  }
   fftR(re, im);
   for (let i = 0; i < 256; i++) {
     old[i] = old[i] * 0.64 + (Math.hypot(re[i], im[i]) / 512) * 0.36;
@@ -114,7 +118,7 @@ function vdCanvas(cv, D) {
 function vdView() {
   if (!$('vdo').offsetParent || vdStop) return;
   if (!$('vdm').options.length) {
-    $('vdm').innerHTML = VM.map((n, i) => `<option value="${i}">${n}</option>`).join('');
+    $('vdm').innerHTML = vmOpt();
     $('vdm').value = S.vm;
     if (S.nm) $('vdt').value = S.nm;
   }
@@ -130,7 +134,9 @@ function vdView() {
   const f = [vF.slice(), vT.slice()];
   for (let i = 0; i < 256; i++) vF[i] = Math.max(0, 215 - i * 0.9) * (0.7 + 0.3 * Math.sin(i * 0.7));
   vT.forEach((_, i) => (vT[i] = 128 + Math.sin(i / 14) * 60));
+  vAll = true;
   vdDraw(vdCanvas($('vdp'), 1), vdRange()[0] + 4, 0.6);
+  vAll = false;
   vF.set(f[0]);
   vT.set(f[1]);
 }
@@ -221,7 +227,7 @@ async function vdMake() {
       nagy = 720 / Math.min(w0, h0),
       w = Math.round(w0 * nagy),
       h = Math.round(h0 * nagy),
-      C = await vdCodec(w, h, VDB, A.sr);
+      C = await vdCodec(w, h, +$('vdm').value >= MDN ? VDB * 1.5 : VDB, A.sr);
     if (!C) throw 'codec';
     const N = Math.floor((n / A.sr) * fps),
       kick = vdKick(A, fps, N),

@@ -1,7 +1,8 @@
 /* vizualizátor */
-const VM = ['Spektrum', 'Hullám', 'Alagút', 'Csillagok', 'Naplemente', 'A dal hangjai'];
+const VM = ['Spektrum', 'Hullám', 'Alagút', 'Csillagok', 'Naplemente', 'A dal hangjai', ...MDP.map((x) => x.nev)];
 /* videókészítés közben igaz: ilyenkor a látvány a videó képkockáit rajzolja */
-let vRec = false;
+let vRec = false,
+  vAll = false;
 let vz0 = 0,
   vG = 0,
   vK = 0,
@@ -238,7 +239,8 @@ function viz(cv, m) {
     vizNotes(c, w, H, cv.id == 'vc' || vRec);
     return;
   }
-  if (m == 0 || (calm && !vRec && m > 1)) {
+  if (m >= MDN && !(calm && !vRec) && mdDraw(c, w, H, D, m, vAll || !(on || vkRun || vRec))) return;
+  if (m == 0 || m >= MDN || (calm && !vRec && m > 1)) {
     const n = w < 500 ? 32 : 56,
       g = w / n;
     for (let i = 0; i < n; i++) {
@@ -404,8 +406,19 @@ const vWake = () => {
   clearTimeout(vidle);
   vidle = setTimeout(() => $('vo').classList.add('idle'), 3200);
 };
+/** vmOpt: A látványok listája választóhoz. */
+const vmOpt = () =>
+  og(
+    'Saját látványok',
+    VM.slice(0, MDN).map((n, i) => [i, n]),
+  ) +
+  og(
+    'MilkDrop',
+    VM.slice(MDN).map((n, i) => [i + MDN, n]),
+  );
 $('vzb').onclick = () => {
   $('vo').hidden = false;
+  $('vsel').value = S.vm;
   vWake();
   try {
     const p = $('vo').requestFullscreen && $('vo').requestFullscreen();
@@ -427,7 +440,14 @@ document.addEventListener('fullscreenchange', () => {
 $('vnext').onclick = () => {
   S.vm = (S.vm + 1) % VM.length;
   vWake();
-  $('vnext').textContent = 'Látvány: ' + VM[S.vm];
+  $('vsel').value = S.vm;
+  keep();
+  if (!on) vRest();
+};
+$('vsel').innerHTML = vmOpt();
+$('vsel').onchange = (e) => {
+  S.vm = +e.target.value;
+  vWake();
   keep();
   if (!on) vRest();
 };

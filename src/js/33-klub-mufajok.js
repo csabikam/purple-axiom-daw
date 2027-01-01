@@ -307,6 +307,11 @@ function genSong0() {
     S.tk = 0;
     return beatSong(sub);
   }
+  if (!C0 && g0 == 'dub') {
+    S.chr = '';
+    S.tk = 0;
+    return dubSong();
+  }
   if (C0 && C0.hip) {
     S.chr = $('gch').value;
     S.tk = 0;

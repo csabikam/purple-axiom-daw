@@ -487,3 +487,11 @@ const CHR = {
     mix: { mel: 90, acc: 66, bass: 62 },
   },
 };
+
+/* a hanggyár hangjai is bekerülnek a generálás választékába */
+for (let j = 0; j < 25; j += 3) {
+  GS.mel.push([HG0, j], [HG0 + 3, j]);
+  GS.acc.push([HG0 + 1, j], [HG0 + 4, j]);
+  GS.arp.push([HG0, j + 1 > 24 ? 0 : j + 1]);
+  GS.ctr.push([HG0 + 4, j + 2 > 24 ? 1 : j + 2]);
+}

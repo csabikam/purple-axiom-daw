@@ -303,7 +303,7 @@ function nuView() {
         'Igazi hangszerek',
         RIG.map(([k, v]) => ['i:' + k, v]),
       ) +
-      BK.map((c, i) => (i < 2 ? '' : og(c[0], c[2].map((x, j) => [`c:${i}:${j}`, x[0]])))).join('');
+      BK.map((c, i) => (i < 2 || i == HG0 + 6 ? '' : og(c[0], c[2].map((x, j) => [`c:${i}:${j}`, x[0]])))).join('');
   $('nuxt').textContent = nuXt().length ? '' : 'ha szeretnél';
   $('nuzn').textContent = nuXt().length + 5 + '. Dal összerakása';
   $('nuz').classList.toggle('ok', !!S.sec);

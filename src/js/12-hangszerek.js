@@ -58,6 +58,8 @@ function synth(c, out, m, t, d, v, Y = S.sy, cap = 5) {
   } else F.connect(g);
   g.connect(tr);
   tr.connect(out);
+  /* a hullámok kicsit a hang előtt indulnak, addig némának kell lennie, különben kattan */
+  g.gain.value = 0;
   g.gain.setValueAtTime(0, t);
   if (d <= a) g.gain.linearRampToValueAtTime((v * d) / a, t + d);
   else {

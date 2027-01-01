@@ -17,11 +17,21 @@ const hangok = {};
 for (const [k, [nev, L]] of Object.entries(JSON.parse(szoveg('hangmintak', 'lista.json'))))
   hangok[k] = [nev, L.map((x) => [x.gyokhang, x.hangero, x.hurok, olvas(src('hangmintak', x.fajl)).toString('base64')])];
 
+// a MilkDrop-minták képletei kész függvényként kerülnek bele, mert a szövegből futtatást nem minden oldal engedi
+function latvany() {
+  const fn = (s) => `function(a){${s || ''} return a;}`,
+    resz = (x, pont) =>
+      `{baseVals:${JSON.stringify(x.baseVals)},init_eqs:${fn(x.init_eqs_str)},frame_eqs:${fn(x.frame_eqs_str)}${pont ? `,point_eqs:${x.point_eqs_str ? fn(x.point_eqs_str) : "''"}` : ''}}`,
+    minta = ({ nev, p }) =>
+      `{nev:${JSON.stringify(nev)},p:{baseVals:${JSON.stringify(p.baseVals)},shapes:[${(p.shapes || []).map((x) => resz(x)).join()}],waves:[${(p.waves || []).map((x) => resz(x, true)).join()}],init_eqs:${fn(p.init_eqs_str)},frame_eqs:${fn(p.frame_eqs_str)},pixel_eqs:${p.pixel_eqs_str ? fn(p.pixel_eqs_str) : "''"},warp:${JSON.stringify(p.warp)},comp:${JSON.stringify(p.comp)}}}`;
+  return `const MDP=[${JSON.parse(szoveg('kulso', 'milkdrop.json')).map(minta).join(',\n')}]`;
+}
+
 if (/<\/script/i.test(program)) throw new Error('A programban nem lehet </script> szöveg.');
 
 const oldal = szoveg('felulet.html')
   .replace('<!--STILUS-->', () => `<style>\n${szoveg('stilus.css')}</style>`)
-  .replace('<!--HANGOK-->', () => `<!-- Hangminták: VCSL és VSCO 2 Community Edition, Versilian Studios, CC0 1.0 -->\n<script>const RID=${JSON.stringify(hangok)}</script>\n<script>${szoveg('kulso', 'mp4-muxer.min.js')}</script>`)
+  .replace('<!--HANGOK-->', () => `<!-- Hangminták: VCSL és VSCO 2 Community Edition, Versilian Studios, CC0 1.0 -->\n<script>const RID=${JSON.stringify(hangok)}</script>\n<script>${szoveg('kulso', 'mp4-muxer.min.js')}</script>\n<script>${szoveg('kulso', 'butterchurn.min.js')}</script>\n<script>${latvany()}</script>`)
   .replace('<!--PROGRAM-->', () => `<script>\n{\n${program}}\n</script>`);
 
 if (process.argv.includes('--proba')) {
