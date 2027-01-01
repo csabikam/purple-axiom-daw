@@ -2,7 +2,7 @@ from kozos import *
 from playwright.sync_api import sync_playwright
 with sync_playwright() as p:
     b=p.chromium.launch(args=["--autoplay-policy=no-user-gesture-required"]);x=b.new_context(viewport={"width":390,"height":844});g=x.new_page();g.set_default_timeout(7000);g.on("pageerror",lambda e:print("ERR",e.stack[:700]));E=lambda x:g.evaluate('x=>__e(x)',x)
-    U="file://dallam/ui.html";g.goto(U,wait_until="domcontentloaded");g.wait_for_timeout(700);H=lambda:g.evaluate("document.documentElement.scrollHeight");g.screenshot(path='k1.png');print('magasság',H(),g.evaluate("document.documentElement.scrollWidth"))
+    U=KEZDO;g.goto(U,wait_until="domcontentloaded");g.wait_for_timeout(700);H=lambda:g.evaluate("document.documentElement.scrollHeight");g.screenshot(path='k1.png');print('magasság',H(),g.evaluate("document.documentElement.scrollWidth"))
     g.click('#GEN');g.wait_for_timeout(500);g.screenshot(path='k0.png');print('kezdő',g.evaluate("document.body.className"),[x for x in g.locator('#tabs a:visible').all_inner_texts()]);g.evaluate("document.getElementById('smore').click()");g.wait_for_timeout(2700);print('gen',E("on"),g.locator('#tst').is_visible(),H());sg=E("S.gid")
     g.click('[data-kezd=zero]');g.wait_for_timeout(100);print('váltásra nem változik',sg==E("S.gid"),E("on"),g.locator('#nub').inner_text(),g.locator('#nuc').is_visible());g.evaluate("scrollTo(0,0)");g.wait_for_timeout(100);g.screenshot(path='k2.png')
     g.click('#nub');g.wait_for_timeout(300);g.click('[data-nu=gen][data-t=drum]');g.click('[data-nu=gen][data-t=bass]');g.wait_for_timeout(200);z=E("S.beat.join()+S.bs.n");g.evaluate("scrollTo(0,0)");g.wait_for_timeout(2600);g.screenshot(path='k3.png')

@@ -25,13 +25,15 @@ const oldal = szoveg('felulet.html')
   .replace('<!--PROGRAM-->', () => `<script>\n{\n${program}}\n</script>`);
 
 if (process.argv.includes('--proba')) {
-  const p = oldal
-    .replace('let foll = true;', 'window.__e=x=>eval(x);let foll=true;')
+  // kezdo.html: az eredeti, egyszerű nézet; proba.html: minden panel nyitva
+  const kezdo = oldal.replace('let foll = true;', 'window.__e=x=>eval(x);let foll=true;');
+  const p = kezdo
     .replace('<script>', "<script>try{localStorage.getItem('axiom-nezet')??localStorage.setItem('axiom-nezet','0')}catch(e){}</script><script>")
     .replace(/<\/body>(?![^]*<\/body>)/, "<style>html body .kmp[hidden]{display:block!important}</style><script>document.querySelectorAll('details.ac').forEach(d=>d.open=true)</script></body>");
   mkdirSync(join(itt, 'ideiglenes'), { recursive: true });
+  ir(join(itt, 'ideiglenes', 'kezdo.html'), kezdo);
   ir(join(itt, 'ideiglenes', 'proba.html'), p);
-  console.log('ideiglenes/proba.html kész');
+  console.log('ideiglenes/proba.html és kezdo.html kész');
 } else {
   ir(join(itt, 'index.html'), oldal);
   console.log(`index.html kész: ${js.length} programrész, ${(oldal.length / 1e6).toFixed(2)} MB`);

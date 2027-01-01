@@ -4,3 +4,4 @@ from pathlib import Path
 GYOKER = Path(__file__).resolve().parent.parent
 APP = (GYOKER / "index.html").as_uri()
 PROBA = (GYOKER / "ideiglenes" / "proba.html").as_uri()
+KEZDO = (GYOKER / "ideiglenes" / "kezdo.html").as_uri()
