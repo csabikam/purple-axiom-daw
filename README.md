@@ -14,7 +14,7 @@ A dalok annak a böngészőnek a tárolójában maradnak, ahol elmentetted őket
 
 ## Mit tud
 
-A Kezdés lapon három út közül választasz: **Generálás** (kész dalt kérsz), **Nulláról** (te rakod össze) vagy **Jam** (rájátszol). Aki először nyitja meg, egyszerű nézetet kap, a „Mutasd az összes funkciót” gomb hozza elő a többit. Az appban a „Hogyan használd?” gomb feladatonként elmagyarázza, mit hol találsz.
+A Kezdés lapon három út közül választasz: **Generálás** (kész dalt kérsz), **Nulláról** (te rakod össze) vagy **Jam** (rájátszol). Mindháromnál ott vannak az Ötletek csempéi is. Aki először nyitja meg, egyszerű nézetet kap, a „Mutasd az összes funkciót” gomb hozza elő a többit. Az appban a „Hogyan használd?” gomb feladatonként elmagyarázza, mit hol találsz.
 
 - **Generálás:** 1, 2, 3, 4 vagy 6 perces dal intróval, kiállással, droppal; sávzárolás, három változat, korábbi dalok, négy dallamötlet, értékelésből tanuló ízlés
 - **Dallam:** hangrács, 25 skála, akkordszerkesztő, vízszintes és fentről lefelé nézet
@@ -25,6 +25,8 @@ A Kezdés lapon három út közül választasz: **Generálás** (kész dalt kér
 - **Dal a nulláról:** üres loop, amelyet lépésenként töltesz meg (dob, basszus, akkordok, dallam), a végén teljes dal lesz belőle
 - **Tanulj ebből:** egy betöltött dal tempójából, felépítéséből és hangzásából karakter készül az új dalokhoz; a felvétel a gépeden marad
 - **Dúdold be:** a mikrofonba dúdolt vagy felvételről betöltött dallamból hangok lesznek, és teljes dal épül köré; a hangod a készülékeden marad
+- **Énekes sáv:** énekfelvétel a dalra (mikrofonból vagy fájlból), hangolással és hangeffektekkel; a felvétel a készülékeden marad
+- **Fülbemászó:** egyszerre négy megjegyezhető dallam, 4, 8, 16 vagy 32 ütemben, 1–3 oktávon, választható hangszerrel és hangnemmel; csúszkákkal alakítható, a ritmus bekopogható, és egy gombbal dal lesz belőle. A dallamkészítés arányait sikeres dalok riffjeinek és dallamoknak az összesített statisztikája alapján állítottam be, konkrét dallam nincs az appban
 - **Akkordkereső:** 4 vagy 8 akkord próbálgatása a választott skálában; ami tetszik, rögzíthető, dallam kérhető rá, és az ötlet menthető
 - **MIDI-könyvtár:** saját ZIP-csomagok és .mid fájlok betöltése; felismeri a hangnemet, a tempót, a műfajt és a típust, szűrhető, és a dalhoz igazítva hallgatható meg
 - **Hangböngésző:** hangszínek, dobhangok, keresés, csillagozás
@@ -61,6 +63,8 @@ Minden az `index.html` fájlban van: felül a stílusok (CSS), középen a felü
 | Előre számolt hurkok | `makeLoop`, `loopOf`, `pump` |
 | Mastering és letöltés | `finish`, `mxRun`, `mxTips`, `limit`, `exportA`, `midiBytes`, `midiRead`, `pkLoad`, `brShow`, `gyDrum`, `gyBass`, `gyMel`, `gyAcc` |
 | Jam | `jpOpen`, `jpHit`, `pfx`, `lpGo`, `layVoice`, `scGo`, `scBar`, `scSave`, `cqMake`, `dbGo` |
+| Énekes sáv | `vocAna`, `vocShift`, `vocProc`, `enRec` |
+| Fülbemászó | `fmSeed`, `fmMake`, `fmLong`, `fmForms`, `fmPeak`, `fmAir`, `sdTone`, `sdPut`, `akLong` |
 | Dúdold be | `hmRec`, `hmPitch`, `hmNotes`, `hmGrid`, `hmChords`, `hmSong` |
 | MIDI-könyvtár | `lbName`, `lbKey`, `lbOk`, `lbHead`, `lbShift` |
 | Felület | `kmSet`, `utOpen`, `vmView`, `draw`, `trkView`, `songView`, `synView`, `basView` |
