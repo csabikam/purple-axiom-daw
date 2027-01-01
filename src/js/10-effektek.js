@@ -490,11 +490,20 @@ const mkbus = (c, pre) => {
     const a = ir.getChannelData(q);
     for (let i = 0; i < n; i++) a[i] = (Math.random() * 2 - 1) * (1 - i / n) ** 3;
   }
-  cv.buffer = ir;
+  /* a zengésbe menő jelből kimarad a mély és a sistergő magas; a visszhangból csak a mély */
+  const zl = c.createBiquadFilter(),
+    zh = c.createBiquadFilter(),
+    zd = c.createBiquadFilter();
+  zl.type = zd.type = 'highpass';
+  zh.type = 'lowpass';
+  zl.connect(zh);
+  zh.connect(cv);
+  let zc = null;
   fb.gain.value = 0.35;
   d.connect(fb);
   fb.connect(d);
-  d.connect(dw);
+  d.connect(zd);
+  zd.connect(dw);
   dw.connect(dk);
   cv.connect(rw);
   rw.connect(dk);
@@ -519,14 +528,18 @@ const mkbus = (c, pre) => {
     o.ag = c.createGain();
     T[t].connect(o.au);
     o.au.connect(o.ag);
-    o.ag.connect(o.lo);
+    o.ch = F('highpass', 10);
+    o.cp = F('peaking', 1000);
+    o.ag.connect(o.ch);
+    o.ch.connect(o.cp);
+    o.cp.connect(o.lo);
     o.lo.connect(o.mid);
     o.mid.connect(o.hi);
     ends[t] = [o.hi, o.vol];
     o.vol.connect(o.pan);
     o.pan.connect(t == 'drum' || vocOf(t) ? g : dk);
     o.vol.connect(o.rs);
-    o.rs.connect(cv);
+    o.rs.connect(zl);
     o.vol.connect(o.es);
     o.es.connect(d);
     an(o.vol, t);
@@ -702,6 +715,11 @@ const mkbus = (c, pre) => {
         o.hv = hv;
         o.gv = gv;
         for (const e of ['lo', 'mid', 'hi']) o[e].gain.value = q[e];
+        const [ch, cf, cg, cq] = clnP(t);
+        o.ch.frequency.value = ch;
+        o.cp.frequency.value = cf;
+        o.cp.gain.value = cg;
+        o.cp.Q.value = cq;
         if (o.pan.pan) o.pan.pan.value = q.pan / 100;
         o.rs.gain.value = q.rs / 100;
         o.es.gain.value = q.es / 100;
@@ -710,7 +728,15 @@ const mkbus = (c, pre) => {
       d.delayTime.value = Math.min(1.9, 90 / S.bpm / 2);
       dw.gain.value = S.echo / 160;
       for (const [a, v, e] of FO) a.gain.value = S.fo ? (e ? (-0.55 * S.echo) / 160 : v) : 0;
-      rw.gain.value = S.rev / 110;
+      const cl = !!S.cln;
+      rw.gain.value = (S.rev / 110) * (cl ? 0.8 : 1);
+      if (cl !== zc) {
+        zc = cl;
+        zl.frequency.value = cl ? 300 : 10;
+        zh.frequency.value = cl ? 9000 : 20000;
+        zd.frequency.value = cl ? 160 : 10;
+        cv.buffer = cl ? clnIr(c, EC(c)) : ir;
+      }
     },
     disconnect() {
       me.disconnect();

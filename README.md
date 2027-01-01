@@ -27,6 +27,7 @@ A Kezdés lapon három út közül választasz: **Generálás** (kész dalt kér
 - **Dúdold be:** a mikrofonba dúdolt vagy felvételről betöltött dallamból hangok lesznek, és teljes dal épül köré; a hangod a készülékeden marad
 - **Hangszerfelvétel:** legfeljebb fél perc zongora- vagy gitárfelvételből hangok, akkordok és dallam lesznek; dal épülhet belőlük, vagy minden hang külön sávra kerül. A felismerés a készüléken fut
 - **Loop a dal tempójára:** betöltött loop tempójának felismerése és nyújtása a dalhoz, változatlan hangmagassággal; kérésre követi a dal hangnemét
+- **Tiszta hangzás:** minden hangszer a fajtája szerint kap alaphangszínt, a zengésből és a visszhangból kimarad a mély; a mixerben kikapcsolható
 - **Második hang:** a mixerben bármelyik dallamhangszer alá tehető egy második hangszín, saját hangerővel és oktávval
 - **Kottaolvasás:** 11 lecke az első három hangtól a saját dallamod kottájáig, zongorabillentyűkkel, haladásjelzővel
 - **Énekes sáv:** énekfelvétel a dalra (mikrofonból vagy fájlból), hangolással és hangeffektekkel; a felvétel a készülékeden marad
@@ -73,7 +74,7 @@ Más nem kell hozzá, csak Node.js. Az `index.html` ennek az eredménye, ezért 
 
 - `src/felulet.html`: a felület
 - `src/stilus.css`: a stílusok
-- `src/js`: a program témák szerint, 74 fájlban. A sorszám a betöltési sorrend, és számít: a fájlok egyetlen közös programmá állnak össze, ezért nem önálló modulok.
+- `src/js`: a program témák szerint, 75 fájlban. A sorszám a betöltési sorrend, és számít: a fájlok egyetlen közös programmá állnak össze, ezért nem önálló modulok.
 - `src/hangmintak`: az igazi hangszerek felvételei, a `lista.json` tartalmazza a hangmagasságukat és a hangerejüket
 - `src/kulso`: mások kódja
 - `eszkozok`: a hanggyár, amely a 200 szintihangot készíti (`node build.mjs --proba`, majd `python eszkozok/hanggyar.py`)
@@ -112,6 +113,7 @@ Egy próba külön is futtatható, például `python tests/futtat.py alap`. Az `
 | Igazi hangszerek | `riLoad`, `riZ`, `riTone`, `riNeed`, `riGen` |
 | Hangszerfelvétel | `bpRun`, `bpNotes`, `hmG`, `bpChords`, `bpLay` |
 | Loop a dal tempójára | `lqAna`, `lqMap`, `lqDrum`, `lqTon`, `lqProc` |
+| Tiszta hangzás | `clnP`, `clnK`, `clnLo`, `clnIr` |
 | Második hang | `tone2`, `l2Set` |
 | Kottaolvasás | `koStaff`, `koNext`, `koHit` |
 | Dúdold be | `hmRec`, `hmPitch`, `hmNotes`, `hmGrid`, `hmChords`, `hmSong` |

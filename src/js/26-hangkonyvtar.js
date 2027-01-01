@@ -241,6 +241,7 @@ const sndOpts = (t) =>
 
 /** sndView: A mixer hangválasztóinak frissítése. */
 function sndView() {
+  clnView();
   const key =
     S.xt
       .filter((x) => x.role == 'lay')

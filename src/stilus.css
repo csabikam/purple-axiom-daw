@@ -4048,3 +4048,8 @@ input[type="text"] {
 .kor small {
   display: block;
 }
+.clnb {
+  display: block;
+  width: 100%;
+  margin: 8px 0 6px;
+}
