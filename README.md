@@ -57,6 +57,10 @@ A Kezdés lapon három út közül választasz: **Generálás** (kész dalt kér
 
 A Claude-ban futó változat a betöltött MIDI-csomagokat, az ötleteket és a tanult karaktereket a saját fiókodhoz is elmenti. A webes változatban ezek a böngészőben maradnak.
 
+## Purple Axiom Pulse
+
+A `pulse` mappában van a DAW testvére, egy ritmusjáték. Free jam módjában kidobolt ritmusok átvihetők a DAW-ba. Leírása: [pulse/README.md](pulse/README.md), neten: https://csabikam.github.io/purple-axiom-daw/pulse/
+
 ## A kód felépítése
 
 A forrás a `src` mappában van, ebből egy parancs készíti el az egyetlen fájlból álló appot:

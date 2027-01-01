@@ -1,0 +1,2947 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Purple Axiom Pulse</title>
+    <meta
+      name="claude:search"
+      content="A four-lane rhythm game in the style of falling-note music games. Tapping on the beat builds up the layers of a track. A drums-only mode leaves the player to perform kick, snare, hi-hat and tom. Long notes are held, and a practice mode loops a part. Free jam records your own drum loop. It has nine built-in tracks from 76 to 174 BPM, including reggae, hip-hop, synthwave, disco, techno, trap and drum and bass, loads your own audio file, and has three difficulties and timing calibration. Dark retro look with purple, pink and a skyline that grows with the music."
+    />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Tektur:wght@600;800&display=swap"
+    />
+    <style>
+      :root {
+        --bg: #160826;
+        --panel: #23103cf2;
+        --line: #56357f;
+        --ink: #fbf1ff;
+        --dim: #cdb5e6;
+        --hot: #ff4f9a;
+        --vio: #a06bff;
+        --aqua: #4fd8e8;
+        --sun: #ffc46b;
+      }
+      * {
+        box-sizing: border-box;
+        min-width: 0;
+      }
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        margin: 0;
+        color-scheme: dark;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          500 16px/1.45 'Chakra Petch',
+          system-ui,
+          sans-serif;
+        overflow: hidden;
+        user-select: none;
+        -webkit-user-select: none;
+      }
+      h1,
+      h2,
+      .num {
+        font-family: Tektur, 'Chakra Petch', system-ui, sans-serif;
+        font-weight: 800;
+        line-height: 1.05;
+        margin: 0;
+      }
+      button,
+      label.file {
+        font: inherit;
+        color: inherit;
+        cursor: pointer;
+        min-height: 44px;
+        border: 1px solid var(--line);
+        background: #321a54;
+        border-radius: 10px;
+        padding: 8px 14px;
+        touch-action: manipulation;
+      }
+      :focus-visible {
+        outline: 3px solid var(--sun);
+        outline-offset: 2px;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <style>
+      #c {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        touch-action: none;
+      }
+      #hud {
+        position: fixed;
+        inset: 0 0 auto;
+        padding: 12px 16px;
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: start;
+        gap: 8px;
+        pointer-events: none;
+      }
+      #score {
+        font-size: 26px;
+      }
+      #mult {
+        color: var(--sun);
+        font-weight: 700;
+      }
+      #combo {
+        font-size: 34px;
+        text-align: center;
+      }
+      #combo small {
+        display: block;
+        font:
+          500 14px 'Chakra Petch',
+          system-ui;
+      }
+      #pause {
+        justify-self: end;
+        pointer-events: auto;
+      }
+      #prog {
+        position: fixed;
+        inset: 0 0 auto;
+        height: 4px;
+        background: var(--hot);
+        transform-origin: 0 0;
+        transform: scaleX(0);
+      }
+      .over {
+        position: fixed;
+        inset: 0;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        padding: 22px 16px;
+      }
+      .over.mid {
+        justify-content: center;
+        background: #160826b8;
+      }
+      .over h1 {
+        font-size: clamp(32px, 8vw, 50px);
+        text-align: center;
+        text-shadow: 0 3px 0 #5a1f78;
+      }
+      .over header p {
+        margin: 6px 0 0;
+        text-align: center;
+        text-shadow: 0 1px 6px #160826;
+      }
+      .card {
+        width: 100%;
+        max-width: 460px;
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 14px;
+        display: grid;
+        gap: 12px;
+      }
+      .card h2 {
+        font-size: 28px;
+      }
+      .card p {
+        margin: 0;
+      }
+    </style>
+    <canvas id="c" aria-label="Playfield: four lanes with falling notes"></canvas>
+    <div id="prog"></div>
+    <div id="hud" hidden>
+      <div>
+        <div id="score" class="num">0</div>
+        <div id="mult">1×</div>
+        <div id="pr"></div>
+      </div>
+      <div id="combo" class="num"></div>
+      <button id="pause">Pause</button>
+    </div>
+
+    <style>
+      #tracks {
+        display: grid;
+        gap: 6px;
+        max-height: clamp(150px, 27vh, 300px);
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        border-radius: 10px;
+        scrollbar-color: #a06bff #23103c;
+      }
+      #tracks button,
+      label.file {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-items: center;
+        gap: 0 10px;
+        text-align: left;
+        width: 100%;
+        min-height: 52px;
+      }
+      #tracks small,
+      label.file small {
+        color: var(--dim);
+        font-size: 14px;
+        grid-column: 1;
+      }
+      #tracks b,
+      label.file b {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      #tracks em {
+        font-style: normal;
+        grid-area: 1/2/3/3;
+        font-size: 14px;
+        color: var(--sun);
+        text-align: right;
+      }
+      label.file {
+        border-style: dashed;
+      }
+      label.file:focus-within {
+        outline: 3px solid var(--sun);
+      }
+      #file {
+        position: absolute;
+        opacity: 0;
+        width: 1px;
+        height: 1px;
+      }
+      [aria-pressed='true'] {
+        background: #6b2f9e !important;
+        border-color: var(--hot) !important;
+      }
+      .row {
+        display: flex;
+        gap: 6px;
+      }
+      .row > * {
+        flex: 1;
+      }
+      .go {
+        background: var(--hot);
+        border-color: var(--hot);
+        color: #260419;
+        font-weight: 700;
+        font-size: 20px;
+        min-height: 56px;
+      }
+      #msg {
+        color: var(--sun);
+      }
+    </style>
+    <section class="over" id="menu">
+      <header>
+        <h1>Purple Axiom Pulse</h1>
+        <p id="tag">Hit the beat and build the track yourself.</p>
+      </header>
+      <div class="card">
+        <div class="row" id="modes"></div>
+        <div id="tracks"></div>
+        <label class="file" for="file"
+          ><b id="fname">Load your own music</b><small id="finfo">MP3 or WAV, the level builds itself</small
+          ><input type="file" id="file" accept="audio/*"
+        /></label>
+        <p id="msg" role="status" hidden></p>
+        <div class="row" id="diffs"></div>
+        <button class="go" id="play">Play</button>
+        <div class="row"><button id="openprac">Practice</button><button id="openset">Timing</button></div>
+      </div>
+    </section>
+
+    <section class="over mid" id="paused" hidden>
+      <div class="card">
+        <h2>Paused</h2>
+        <button class="go" id="resume">Resume</button>
+        <div class="row"><button id="again1">Restart</button><button id="quit1">Quit</button></div>
+      </div>
+    </section>
+
+    <style>
+      #stats {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 6px;
+        text-align: center;
+      }
+      #stats b {
+        display: block;
+        font-size: 22px;
+      }
+      #stats span {
+        font-size: 13px;
+        color: var(--dim);
+      }
+      #big {
+        font-size: 46px;
+      }
+      .lay {
+        display: grid;
+        grid-template-columns: 86px 1fr 48px;
+        gap: 10px;
+        align-items: center;
+      }
+      .lay i {
+        height: 12px;
+        border-radius: 6px;
+        background: #160826;
+        overflow: hidden;
+      }
+      .lay i::before {
+        content: '';
+        display: block;
+        height: 100%;
+        width: var(--w);
+        background: var(--c);
+      }
+      .lay span:last-child {
+        text-align: right;
+      }
+      input[type='range'] {
+        width: 100%;
+        height: 44px;
+        accent-color: var(--hot);
+      }
+    </style>
+    <section class="over mid" id="result" hidden>
+      <div class="card">
+        <h2 id="rt"></h2>
+        <div id="big" class="num"></div>
+        <p id="best"></p>
+        <div id="stats"></div>
+        <div id="lays"></div>
+        <button class="go" id="again2">Play again</button><button id="drill">Practice the hardest part</button
+        ><button id="quit2">Change track</button>
+      </div>
+    </section>
+
+    <style>
+      select {
+        font: inherit;
+        color: inherit;
+        background: #321a54;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        min-height: 48px;
+        width: 100%;
+        padding: 8px 12px;
+      }
+      .chk {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        min-height: 44px;
+      }
+      .chk input {
+        width: 22px;
+        height: 22px;
+        accent-color: var(--hot);
+        flex: none;
+      }
+      #pr {
+        font-size: 14px;
+      }
+    </style>
+    <section class="over mid" id="practice" hidden>
+      <div class="card">
+        <h2>Practice</h2>
+        <p id="pname"></p>
+        <label for="psec">Part to repeat</label
+        ><select id="psec"></select>
+        <label for="prate">Speed: <b id="pratev"></b></label><input type="range" id="prate" min="50" max="100" step="10" />
+        <label class="chk" for="pauto"><input type="checkbox" id="pauto" /><span>Speed up by 10% when I reach 90% accuracy</span></label>
+        <p id="pmsg" role="status"></p>
+        <button class="go" id="pstart">Start practice</button><button id="pback">Back</button>
+      </div>
+    </section>
+
+    <style>
+      #jam {
+        justify-content: flex-end;
+        padding: 10px 10px 14px;
+      }
+      #jam .card {
+        max-width: 560px;
+        padding: 12px;
+        gap: 10px;
+      }
+      #jam .row button {
+        padding: 8px 6px;
+      }
+      #jam .row.seg button {
+        min-height: 44px;
+      }
+      #roll {
+        display: grid;
+        gap: 3px;
+        position: relative;
+        touch-action: pan-y;
+      }
+      #roll div {
+        display: grid;
+        grid-template-columns: 58px minmax(0, 1fr) 44px;
+        align-items: center;
+        height: 30px;
+      }
+      #roll span {
+        font-size: 14px;
+        color: var(--c);
+      }
+      #roll i {
+        position: relative;
+        height: 26px;
+        border-radius: 5px;
+        background: #160826 repeating-linear-gradient(90deg, #8a5bc4 0 1px, #0000 1px var(--q));
+      }
+      #roll b {
+        position: absolute;
+        top: 4px;
+        width: 7px;
+        height: 18px;
+        margin-left: -3px;
+        border-radius: 3px;
+        background: var(--c);
+      }
+      #roll button {
+        min-height: 30px;
+        height: 30px;
+        padding: 0;
+        border: 0;
+        background: none;
+        color: var(--dim);
+        font-size: 14px;
+      }
+      #jhead {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 58px;
+        right: 44px;
+        pointer-events: none;
+      }
+      #jhead::before {
+        content: '';
+        position: absolute;
+        left: var(--x, 0%);
+        top: 0;
+        bottom: 0;
+        width: 2px;
+        background: #fff;
+      }
+      #pads {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 8px;
+      }
+      #pads button {
+        min-height: clamp(96px, 17vh, 150px);
+        padding: 4px;
+        border: 3px solid var(--c);
+        background: color-mix(in srgb, var(--c) 22%, #160826);
+        font-weight: 700;
+        touch-action: none;
+      }
+      #pads button.hit {
+        background: var(--c);
+        color: #160826;
+      }
+      #jam details > div {
+        display: grid;
+        gap: 4px 12px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: end;
+      }
+      #jam summary {
+        min-height: 36px;
+        display: flex;
+        align-items: center;
+        cursor: pointer;
+        color: var(--sun);
+      }
+      #jam details input {
+        height: 36px;
+      }
+      #jam details label {
+        font-size: 15px;
+      }
+      #jmsg {
+        min-height: 22px;
+        font-size: 15px;
+      }
+      #jcode {
+        width: 100%;
+        font: 16px monospace;
+        background: #160826;
+        color: var(--ink);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        user-select: text;
+        -webkit-user-select: text;
+      }
+    </style>
+    <section class="over" id="jam" hidden>
+      <div class="card">
+        <div class="row">
+          <button id="jback">Back</button><button id="jgo" class="go" style="min-height: 44px; font-size: 17px">Start</button
+          ><button id="jrec" aria-pressed="true">Record</button><button id="jundo">Undo</button>
+        </div>
+        <details id="jset">
+          <summary id="jsum"></summary>
+          <div>
+            <label>Style<select id="jtr"></select></label
+            ><label
+              >Play along with<select id="jbk">
+                <option value="0">Click</option>
+                <option value="1">Bass</option>
+                <option value="2">Bass and chords</option>
+                <option value="3">Nothing</option>
+              </select></label
+            >
+            <label>Tempo: <b id="jbpmv"></b><input type="range" id="jbpm" min="60" max="180" /></label
+            ><label>Swing: <b id="jswv"></b><input type="range" id="jsw" min="0" max="100" step="5" /></label>
+            <label>Tighten to grid: <b id="jtiv"></b><input type="range" id="jti" min="0" max="100" step="5" /></label
+            ><button id="jclr">Clear all</button>
+          </div>
+        </details>
+        <div id="roll"></div>
+        <p id="jmsg" role="status"></p>
+        <textarea id="jcode" rows="2" readonly hidden aria-label="Rhythm code for the DAW"></textarea>
+        <div class="row seg"><span class="row" id="jbars" style="flex: 1.3"></span><button id="jcopy">Copy for DAW</button></div>
+        <div id="pads"></div>
+      </div>
+    </section>
+
+    <section class="over mid" id="settings" hidden>
+      <div class="card">
+        <h2>Timing and speed</h2>
+        <label for="off">Delay: <b id="offv"></b></label><input type="range" id="off" min="-150" max="400" step="5" />
+        <p id="calt">Bluetooth headphones can delay the sound. Start the test and tap along with the clicks.</p>
+        <button id="cal">Start timing test</button>
+        <label for="spd">Note speed: <b id="spdv"></b></label><input type="range" id="spd" min="1" max="5" step="1" />
+        <button class="go" id="closeset">Done</button>
+      </div>
+    </section>
+
+    <script>
+      /*CORE-BEGIN*/
+      // ---------- Sávok, dalok, pályagenerálás ----------
+      const LANES = [
+        { n: 'Drums', c: '#ff4f9a' },
+        { n: 'Bass', c: '#a06bff' },
+        { n: 'Chords', c: '#4fd8e8' },
+        { n: 'Melody', c: '#ffc46b' },
+      ];
+      const DIFFS = [
+        { n: 'Easy', gap: 0.34, same: 0.34, dbl: 0 },
+        { n: 'Medium', gap: 0.2, same: 0.2, dbl: 0.25 },
+        { n: 'Hard', gap: 0.1, same: 0.2, dbl: 0.6 },
+      ];
+
+      // A beépített dalok leírása. A minták 16 lépéses ütemek; ha egy dobmintában 15 fölötti lépés is van, az kétütemes.
+      // prog: akkordok félhangban | bi: melyik akkordhang szóljon a basszusban (10-től egy oktávval feljebb) | sw: swing
+      // bt/sn: basszus és pergő hangszíne | cl/cc/ll: akkord hossza, fényessége, dallam hossza | duck: mennyire nyomja le a kick a zenét
+      // sec: [összes ütem, basszus, akkord, dallam belépése, kiállás eleje, kiállás vége]
+      const S48 = [48, 2, 4, 12, 24, 32],
+        S32 = [32, 2, 4, 8, 16, 20],
+        S64 = [64, 4, 8, 16, 32, 40],
+        EV = [0, 2, 4, 6, 8, 10, 12, 14],
+        OFF = [2, 6, 10, 14],
+        FOUR = [0, 4, 8, 12];
+      const SONGS = [
+        {
+          id: 'reggae',
+          n: 'Island Static',
+          s: 'Reggae',
+          bpm: 76,
+          root: 40,
+          sw: 0.28,
+          sec: S32,
+          prog: [
+            [0, 3, 7],
+            [5, 8, 12],
+            [0, 3, 7],
+            [-2, 2, 5],
+          ],
+          kick: [0, 8],
+          snare: [4, 12],
+          hat: EV,
+          tom: [7, 15],
+          bass: [0, 3, 6, 8, 11, 14],
+          bi: [0, 0, 2, 1, 2, 0],
+          stab: OFF,
+          lead: [0, 3, 4, 10, 12],
+          mel: [2, 1, 0, 1, 2],
+          wave: 'square',
+          bt: 'round',
+          sn: 'rim',
+          cl: 0.13,
+          cc: 3200,
+          ll: 0.4,
+          duck: 0.85,
+        },
+        {
+          id: 'boombap',
+          n: 'Corner Tape',
+          s: 'Boom bap hip-hop',
+          bpm: 90,
+          root: 41,
+          sw: 0.3,
+          sec: S32,
+          prog: [
+            [0, 3, 7, 10],
+            [5, 8, 12, 15],
+            [-4, 0, 3, 7],
+            [-2, 2, 5, 8],
+          ],
+          kick: [0, 7, 10, 16, 19, 26],
+          snare: [4, 12],
+          hat: EV,
+          tom: [14],
+          bass: [0, 3, 7, 10],
+          bi: [0, 0, 2, 0],
+          stab: [0, 7, 10],
+          lead: [2, 5, 8, 13],
+          mel: [2, 3, 1, 0, 2],
+          wave: 'triangle',
+          bt: 'round',
+          sn: 'snare',
+          cl: 0.5,
+          cc: 2200,
+          ll: 0.35,
+          duck: 0.75,
+        },
+        {
+          id: 'synth',
+          n: 'Neon Mile',
+          s: 'Synthwave',
+          bpm: 104,
+          root: 45,
+          sec: S48,
+          prog: [
+            [0, 3, 7],
+            [-4, 0, 3],
+            [3, 7, 10],
+            [-2, 2, 5],
+          ],
+          kick: [0, 8],
+          snare: [4, 12],
+          hat: EV,
+          tom: [13, 15],
+          bass: EV,
+          bi: [0, 0, 10, 0, 0, 0, 10, 0],
+          stab: [0, 6, 12],
+          lead: [0, 3, 6, 8, 10, 14],
+          mel: [0, 1, 2, 3, 2, 1, 0],
+          wave: 'sawtooth',
+          sn: 'snare',
+          cl: 0.45,
+          cc: 2400,
+          ll: 0.35,
+          duck: 0.5,
+        },
+        {
+          id: 'disco',
+          n: 'Mirrorball',
+          s: 'Disco house',
+          bpm: 116,
+          root: 43,
+          sec: S48,
+          prog: [
+            [0, 3, 7, 10],
+            [5, 9, 12, 15],
+            [-2, 2, 5, 9],
+            [3, 7, 10, 14],
+          ],
+          kick: FOUR,
+          snare: [4, 12],
+          hat: OFF,
+          tom: [7, 15],
+          bass: EV,
+          bi: [0, 10, 0, 10, 0, 10, 0, 10],
+          stab: [2, 5, 8, 11],
+          lead: [0, 3, 6, 7, 10, 12],
+          mel: [3, 2, 1, 2, 0, 1, 2],
+          wave: 'sawtooth',
+          sn: 'snare',
+          cl: 0.16,
+          cc: 3600,
+        },
+        {
+          id: 'minimal',
+          n: 'Midnight Current',
+          s: 'Minimal',
+          bpm: 122,
+          root: 38,
+          sec: S48,
+          prog: [
+            [0, 3, 7],
+            [0, 3, 7],
+            [1, 5, 8],
+            [0, 3, 7],
+          ],
+          kick: FOUR,
+          snare: [4, 12],
+          hat: OFF,
+          tom: [6, 9, 15],
+          bass: [0, 3, 6, 9, 14],
+          stab: [4, 7, 12],
+          lead: [2, 5, 10, 13, 15],
+          mel: [0, 2, 0, 1, 3],
+          wave: 'square',
+        },
+        {
+          id: 'axioma',
+          n: 'Axiom',
+          s: 'Melodic techno',
+          bpm: 124,
+          root: 41,
+          sec: S48,
+          prog: [
+            [0, 3, 7],
+            [-4, 0, 3],
+            [3, 7, 10],
+            [-2, 2, 5],
+          ],
+          kick: FOUR,
+          snare: [4, 12],
+          hat: OFF,
+          tom: [3, 11],
+          bass: [2, 3, 6, 10, 11, 14],
+          stab: [0, 3, 6, 11],
+          lead: [0, 3, 6, 8, 11, 14],
+          mel: [2, 1, 0, 2, 3, 1],
+          wave: 'sawtooth',
+        },
+        {
+          id: 'bibor',
+          n: 'Crimson Run',
+          s: 'Progressive house',
+          bpm: 128,
+          root: 45,
+          sec: S48,
+          prog: [
+            [-4, 0, 3],
+            [3, 7, 10],
+            [0, 3, 7],
+            [-2, 2, 5],
+          ],
+          kick: FOUR,
+          snare: [4, 12],
+          hat: OFF,
+          tom: [7, 10],
+          bass: OFF,
+          stab: [0, 3, 6, 8, 11, 14],
+          lead: [0, 2, 4, 7, 8, 10, 12, 15],
+          mel: [0, 1, 2, 3, 2, 1, 3, 2],
+          wave: 'sawtooth',
+        },
+        {
+          id: 'trap',
+          n: 'Violet Ice',
+          s: 'Trap',
+          bpm: 140,
+          root: 38,
+          sec: S48,
+          prog: [
+            [0, 3, 7],
+            [0, 3, 7],
+            [-4, 0, 3],
+            [1, 5, 8],
+          ],
+          kick: [0, 6, 16, 22, 26],
+          snare: [8],
+          hat: [...EV, 13, 15, ...EV.map((x) => x + 16), 23, 27],
+          tom: [11, 14],
+          bass: [0, 6, 10],
+          bi: [0, 0, 0],
+          stab: [0, 8],
+          lead: [0, 3, 6, 10, 12],
+          mel: [2, 0, 1, 3, 1, 2],
+          wave: 'triangle',
+          bt: '808',
+          sn: 'snare',
+          cl: 0.6,
+          cc: 1800,
+          ll: 0.45,
+          duck: 0.7,
+        },
+        {
+          id: 'dnb',
+          n: 'Redshift',
+          s: 'Drum and bass',
+          bpm: 174,
+          root: 41,
+          sec: S64,
+          prog: [
+            [0, 3, 7],
+            [-4, 0, 3],
+            [-2, 2, 5],
+            [3, 7, 10],
+          ],
+          kick: [0, 10],
+          snare: [4, 12],
+          hat: EV,
+          tom: [7, 15],
+          bass: [0, 3, 6, 10, 14],
+          bi: [0, 0, 10, 0, 2],
+          stab: [0, 6],
+          lead: [0, 4, 6, 8, 12, 14],
+          mel: [2, 1, 3, 0, 2, 1, 0],
+          wave: 'sawtooth',
+          bt: 'reese',
+          sn: 'snare',
+          cl: 0.4,
+          cc: 2400,
+          ll: 0.3,
+          duck: 0.55,
+        },
+      ];
+      /** pat: Kétütemes mintából kiválasztja az adott ütem lépéseit. */
+      const pat = (a, b) => (a.some((x) => x > 15) ? a.filter((x) => x >> 4 == b % 2).map((x) => x & 15) : a);
+      /** inBr: A kiállásban van-e az ütem. */
+      const inBr = (S, b) => b >= S.sec[4] && b < S.sec[5];
+      /** active: Megmondja, szól-e egy sáv az adott ütemben. */
+      const active = (S, lane, b) => (lane < 2 && inBr(S, b) ? false : b >= (lane ? S.sec[lane] : 0));
+      /** energy: Egy ütem ereje 0 és 1 között, a látványhoz. */
+      const energy = (S, b) => (inBr(S, b) ? 0.25 : b >= S.sec[5] ? 1 : b < S.sec[2] ? 0.35 : b < S.sec[3] ? 0.55 : 0.75);
+      /** stepT: Egy lépés ideje másodpercben; a swing a páratlan tizenhatodokat késlelteti. */
+      const stepT = (S, b, s) => ((b * 16 + s + (s % 2 ? S.sw || 0 : 0)) * 15) / S.bpm;
+
+      /** compose: Kiszámolja egy dal összes hangját (ev) és az ezekből választható játékhangokat (cands). */
+      function compose(S) {
+        const st = 15 / S.bpm,
+          BARS = S.sec[0],
+          ev = [],
+          cands = [],
+          hash = (a, b) => (((Math.sin(a * 12.9 + b * 78.2) * 43758.5) % 1) + 1) % 1;
+        // Tartható hang: az ütem második felében egy basszus vagy dallam, illetve egy akkord; a kiállásban a hosszú szőnyeghang
+        const hold = (bar, s, lane, k) => {
+          if (k == 'pad') return 12 * st;
+          const on =
+            lane == 1
+              ? bar % 8 == 5 && s == S.bass.find((x) => x > 7)
+              : lane == 2
+                ? bar % 4 == 1 && s == S.stab[0] && k == 'chord' && !inBr(S, bar) && !(S.cl < 0.2)
+                : lane == 3 && bar % 4 == 3 && s == S.lead.find((x) => x > 7);
+          const h = Math.min(15 - s, 8) * st;
+          return on && h > 0.42 ? h : 0;
+        };
+        const add = (bar, s, lane, k, d = {}, w = 1) => {
+          const t = stepT(S, bar, s),
+            h = lane ? hold(bar, s, lane, k) : 0;
+          ev.push({ t, lane, k, st, ...d });
+          if (w)
+            cands.push({
+              t,
+              lane,
+              bar,
+              h,
+              w:
+                w +
+                (h ? 1.2 : 0) +
+                (s % 4 == 0 ? 0.5 : s % 2 == 0 ? 0.25 : 0) +
+                (Math.floor(bar / 2) % 4 == lane ? 0.7 : 0) +
+                hash(s + (bar % 2) * 16, lane) * 0.5,
+            });
+        };
+        for (let b = 0; b < BARS; b++) {
+          const ch = S.prog[Math.floor(b / 2) % 4],
+            br = inBr(S, b),
+            kk = pat(S.kick, b);
+          if (active(S, 0, b)) {
+            for (const s of kk) add(b, s, 0, 'kick', {}, 0.55);
+            if (b % 8 == 7) for (const s of [10, 14, 15]) add(b, s, 0, 'clap', {}, 0.9);
+            if (b >= 4 || S.kick != FOUR) for (const s of pat(S.snare, b)) add(b, s, 0, 'clap', {}, kk.includes(s) ? 0 : 0.7);
+            if (b >= 2) for (const s of pat(S.hat, b)) add(b, s, 0, 'hat', { v: s % 4 == 2 ? 0.5 : 0.3 }, 0);
+            if (b >= S.sec[5] && S.kick == FOUR) for (let s = 1; s < 16; s += 2) add(b, s, 0, 'hat', { v: 0.18 }, 0);
+          }
+          if (b == S.sec[5] - 1) for (let s = 0; s < 16; s += s < 8 ? 2 : 1) add(b, s, 0, 'clap', { v: 0.3 + s / 24 }, s % 4 == 0 ? 1 : 0);
+          if (active(S, 1, b))
+            S.bass.forEach((s, i) => {
+              const k = S.bi ? S.bi[i] : s == 14 ? 10 : 0;
+              add(b, s, 1, 'bass', { n: S.root + ch[k % 10] + (k > 9 ? 12 : 0) });
+            });
+          if (active(S, 2, b)) {
+            if (br) {
+              if (b % 2 == 0) add(b, 0, 2, 'pad', { n: ch.map((x) => S.root + 12 + x), len: st * 31 }, 1.4);
+              add(b, 8, 2, 'chord', { n: ch.map((x) => S.root + 24 + x), v: 0.5 });
+            } else for (const s of S.stab) add(b, s, 2, 'chord', { n: ch.map((x) => S.root + 24 + x) });
+          }
+          if (active(S, 3, b))
+            S.lead.forEach((s, i) => {
+              if (br && i % 2) return;
+              const m = S.mel[(i + (b % 2)) % S.mel.length];
+              add(b, s, 3, 'lead', { n: S.root + 36 + (m < 3 ? ch[m] : ch[0] + 12) });
+            });
+        }
+        ev.sort((a, b) => a.t - b.t);
+        return { ev, cands, dur: BARS * 16 * st, bpm: S.bpm, off: 0, en: (t) => energy(S, Math.max(0, Math.floor(t / st / 16))) };
+      }
+      // Dobos mód: a zene (basszus, akkord, dallam) magától szól, a négy sáv pedig négy dob
+      const DRUMS = ['Kick', 'Snare', 'Hi-hat', 'Tom'],
+        DKEY = ['kick', 'clap', 'hat', 'tom'];
+      /** composeDrums: A dobos mód dala: a zene magától szól, a négy sáv négy dob. */
+      function composeDrums(S, base) {
+        const st = 15 / S.bpm,
+          BARS = S.sec[0],
+          four = S.kick == FOUR,
+          ev = base.ev.filter((e) => e.lane).map((e) => ({ ...e })),
+          cands = [];
+        // a zene már az első ütemtől szóljon: a 8. ütemtől vett basszus és akkordok töltik ki az elejét
+        for (const e of base.ev) {
+          const t = e.t - 128 * st;
+          if ((e.lane == 1 && t > -0.01 && t < S.sec[1] * 16 * st - 0.01) || (e.lane == 2 && t > -0.01 && t < S.sec[2] * 16 * st - 0.01))
+            ev.push({ ...e, t: Math.max(0, t) });
+        }
+        const add = (b, s, lane, w, v = 1) => {
+          const t = stepT(S, b, s);
+          ev.push({ t, lane, k: DKEY[lane], st, v, bus: 0, dr: 1 });
+          cands.push({ t, lane, bar: b, w: w + (b % 2 ? 0.1 : 0) });
+        };
+        for (let b = 0; b < BARS; b++) {
+          const br = inBr(S, b),
+            fill = b % 4 == 3,
+            alt = b % 8 >= 4;
+          if (b == S.sec[5] - 1) {
+            for (let s = 0; s < 16; s += s < 8 ? 4 : 2) add(b, s, 1, 3, 0.4 + s / 26);
+            continue;
+          }
+          if (br) {
+            for (const s of [0, 8]) add(b, s, 2, 2.6, 0.7);
+            for (const s of S.tom) add(b, s, 3, 2);
+            add(b, 12, b % 2 ? 3 : 1, 2.5, 0.6);
+            continue;
+          }
+          for (const s of pat(S.kick, b)) if (!(fill && s >= 8)) add(b, s, 0, four ? (s % 8 ? 1 : 3) : s ? 2.1 : 3);
+          for (const s of pat(S.snare, b)) if (!(fill && s > 8)) add(b, s, 1, 3.2);
+          for (const s of pat(S.hat, b))
+            if (!(fill && s >= 8)) add(b, s, 2, s % 8 == 6 ? 2 : s % 4 == 2 ? 1.5 : 0.8, s % 4 == 2 ? 0.8 : 0.5);
+          if (alt && !fill && four) add(b, 8, 2, 3.3, 0.8);
+          if (fill) for (const s of [8, 10, 12, 14]) add(b, s, 3, s % 4 ? 2.4 : 3.5);
+          else if (b >= 4) for (const s of S.tom) add(b, s, 3, b % 2 ? 2.2 : 1.2, 0.7);
+        }
+        ev.sort((a, b) => a.t - b.t);
+        return { ...base, ev, cands, drum: 1 };
+      }
+      /** drumCands: Saját zenénél a frekvenciasávokból következtet a dobokra: mély = kick, közép és magas együtt = snare, csak magas = hi-hat, alsó közép = tom. */
+      function drumCands(c) {
+        const m = new Map();
+        for (const x of c) {
+          const k = Math.round(x.t / 0.03);
+          let o = m.get(k);
+          if (!o) m.set(k, (o = { t: x.t, bar: x.bar, b: [0, 0, 0, 0] }));
+          o.b[x.lane] = x.w;
+        }
+        const out = [];
+        for (const { t, bar, b } of m.values()) {
+          const add = (lane, w) => out.push({ t, lane, bar, w });
+          if (b[0]) add(0, b[0] + 0.6);
+          if (b[2] && b[3]) add(1, (b[2] + b[3]) / 2 + 0.5);
+          else if (b[3]) add(2, b[3]);
+          if (b[1] && !b[0]) add(3, b[1]);
+        }
+        return out;
+      }
+      /** chart: A jelöltekből kézzel is lejátszható pályát válogat a nehézség szerint, tartott hangokkal. */
+      function chart(cands, di, drum, sec = 1.94) {
+        const D = { ...DIFFS[di], cap: Math.max(2, Math.round(((drum ? [4, 7, 11] : [3, 6, 10])[di] * sec) / 1.94)) },
+          cnt = {},
+          slots = new Map(),
+          out = [],
+          near = (t) => {
+            const k = Math.floor(t / 0.5);
+            return [k - 1, k, k + 1].flatMap((x) => slots.get(x) || []);
+          };
+        for (const c of [...cands].sort((a, b) => b.w - a.w || a.t - b.t)) {
+          if ((cnt[c.bar] || 0) >= D.cap) continue;
+          const nb = near(c.t),
+            tw = nb.filter((o) => Math.abs(o.t - c.t) < 0.02);
+          if (tw.length > 1 || (tw.length == 1 && (tw[0].lane == c.lane || Math.abs(Math.sin(c.t * 91.7)) > D.dbl))) continue;
+          if (
+            nb.some((o) => {
+              const d = Math.abs(o.t - c.t);
+              return d >= 0.02 && d < (o.lane == c.lane ? D.same : D.gap) - 0.005;
+            })
+          )
+            continue;
+          const o = { t: c.t, lane: c.lane, s: 0, h: c.h || 0, bar: c.bar };
+          out.push(o);
+          cnt[c.bar] = (cnt[c.bar] || 0) + 1;
+          const k = Math.floor(c.t / 0.5);
+          slots.has(k) ? slots.get(k).push(o) : slots.set(k, [o]);
+        }
+        out.sort((a, b) => a.t - b.t || a.lane - b.lane);
+        // Tartott hangok: legfeljebb kétütemenként egy. Alatta Easy fokozaton nincs más, a többin egyszerre egy koppintás jöhet
+        let end = -1,
+          hl = -1,
+          lb = -9,
+          lt = -1;
+        const res = [];
+        for (const n of out) {
+          if (n.t < end + 0.2 && (n.lane == hl || di == 0)) continue;
+          if (n.t < end && Math.abs(n.t - lt) < 0.02) continue;
+          if (n.h && n.t > end && n.bar - lb >= 2) {
+            n.d = n.h;
+            end = n.t + n.d;
+            hl = n.lane;
+            lb = n.bar;
+            if (di == 0 && res.length && Math.abs(res.at(-1).t - n.t) < 0.02) res.pop();
+          }
+          lt = n.t;
+          res.push(n);
+        }
+        return res;
+      }
+      /** stretch: Lassítás változatlan hangmagassággal (WSOLA): oda illeszti a darabokat, ahol a hullámforma a legjobban passzol. */
+      async function stretch(chs, rate, tick = () => {}) {
+        const N = 2048,
+          H = 1024,
+          SR = 480,
+          len = chs[0].length,
+          M = Math.ceil(len / rate),
+          out = chs.map(() => new Float32Array(M + N)),
+          win = new Float32Array(N),
+          a = chs[0],
+          b = chs[1] || a;
+        for (let i = 0; i < N; i++) win[i] = 0.5 - 0.5 * Math.cos((2 * Math.PI * i) / N);
+        let p = 0;
+        for (let k = 0; k * H < M; k++) {
+          const nom = Math.round(k * H * rate);
+          let best = nom,
+            bs = -1e9;
+          if (k)
+            for (let d = -SR; d <= SR; d += 8) {
+              const c = nom + d;
+              if (c < 0) continue;
+              let x = 0,
+                e = 1e-6;
+              for (let i = 0; i < N; i += 16) {
+                const u = (a[c + i] || 0) + (b[c + i] || 0),
+                  q = p + H + i,
+                  v = (a[q] || 0) + (b[q] || 0);
+                x += u * v;
+                e += u * u;
+              }
+              const sc = x / Math.sqrt(e);
+              if (sc > bs) {
+                bs = sc;
+                best = c;
+              }
+            }
+          p = best;
+          chs.forEach((c, j) => {
+            const o = out[j];
+            for (let i = 0; i < N; i++) o[k * H + i] += (c[p + i] || 0) * (k || i >= H ? win[i] : 1);
+          });
+          if (k % 600 == 0) {
+            tick((k * H) / M);
+            await new Promise((r) => setTimeout(r));
+          }
+        }
+        return out.map((o) => o.subarray(0, M));
+      }
+      /** sections: A dal szakaszai a gyakorló módhoz: név, kezdet, vég másodpercben. */
+      function sections(S) {
+        if (S.sec) {
+          const q = S.sec,
+            b = 240 / S.bpm;
+          return [
+            ['Intro', 0, q[3]],
+            ['Main', q[3], q[4]],
+            ['Break', q[4], q[5]],
+            ['Drop', q[5], q[0]],
+          ].map(([n, x, y]) => [n, x * b, y * b]);
+        }
+        const L = S.steady === false ? 30 : (Math.max(1, Math.round(30 / (240 / S.bpm))) * 240) / S.bpm,
+          o = [];
+        let x = 0,
+          y = (S.steady === false ? 0 : S.off) + L;
+        for (; y < S.dur - L * 0.4; y += L) {
+          o.push(['Part ' + (o.length + 1), x, y]);
+          x = y;
+        }
+        o.push(['Part ' + (o.length + 1), x, S.dur]);
+        return o;
+      }
+
+      // ---------- Saját zene elemzése ----------
+      /** fft: Gyors Fourier-transzformáció, helyben számol. */
+      function fft(re, im) {
+        const n = re.length;
+        for (let i = 1, j = 0; i < n; i++) {
+          let b = n >> 1;
+          for (; j & b; b >>= 1) j ^= b;
+          j ^= b;
+          if (i < j) {
+            let t = re[i];
+            re[i] = re[j];
+            re[j] = t;
+            t = im[i];
+            im[i] = im[j];
+            im[j] = t;
+          }
+        }
+        for (let L = 2; L <= n; L <<= 1) {
+          const a = (-2 * Math.PI) / L,
+            wr = Math.cos(a),
+            wi = Math.sin(a),
+            h = L >> 1;
+          for (let i = 0; i < n; i += L) {
+            let cr = 1,
+              ci = 0;
+            for (let k = i; k < i + h; k++) {
+              const q = k + h,
+                xr = re[q] * cr - im[q] * ci,
+                xi = re[q] * ci + im[q] * cr;
+              re[q] = re[k] - xr;
+              im[q] = im[k] - xi;
+              re[k] += xr;
+              im[k] += xi;
+              const t = cr * wr - ci * wi;
+              ci = cr * wi + ci * wr;
+              cr = t;
+            }
+          }
+        }
+      }
+      /** smooth: Mozgóátlag. */
+      function smooth(a, r) {
+        const n = a.length,
+          o = new Float32Array(n);
+        let s = 0;
+        for (let i = -r; i < n; i++) {
+          if (i + r < n) s += a[i + r];
+          if (i - r - 1 >= 0) s -= a[i - r - 1];
+          if (i >= 0) o[i] = s / (Math.min(n - 1, i + r) - Math.max(0, i - r) + 1);
+        }
+        return o;
+      }
+      /** analyze: Saját zene elemzése: hangindulások négy frekvenciasávban, tempó, kitartott hangok. */
+      async function analyze(x, sr, tick = () => {}) {
+        const N = 1024,
+          H = 256,
+          F = Math.max(1, Math.floor((x.length - N) / H)),
+          fps = sr / H,
+          lim = [150, 600, 2500, sr / 2].map((f) => Math.round((f / sr) * N)),
+          win = new Float32Array(N);
+        for (let i = 0; i < N; i++) win[i] = 0.5 - 0.5 * Math.cos((2 * Math.PI * i) / N);
+        const fl = LANES.map(() => new Float32Array(F)),
+          eb = LANES.map(() => new Float32Array(F)),
+          rms = new Float32Array(F),
+          prev = new Float32Array(N / 2),
+          re = new Float32Array(N),
+          im = new Float32Array(N);
+        for (let f = 0; f < F; f++) {
+          let p = 0;
+          for (let i = 0; i < N; i++) {
+            const v = x[f * H + i];
+            p += v * v;
+            re[i] = v * win[i];
+            im[i] = 0;
+          }
+          rms[f] = Math.sqrt(p / N);
+          fft(re, im);
+          for (let k = 1, b = 0; k < N / 2; k++) {
+            if (k >= lim[b] && b < 3) b++;
+            const m = Math.log(1 + 2 * Math.hypot(re[k], im[k])),
+              d = m - prev[k];
+            if (d > 0 && f) fl[b][f] += d;
+            prev[k] = m;
+            eb[b][f] += m;
+          }
+          if (f % 1500 == 0) {
+            tick(f / F);
+            await new Promise((r) => setTimeout(r));
+          }
+        }
+        const nb = fl.map((a) => {
+          const lo = smooth(a, Math.round(fps * 0.6));
+          let g = 0;
+          for (const v of a) g += v / F;
+          return a.map((v, i) => v / (lo[i] + g * 0.35 + 1e-6));
+        });
+        let env = new Float32Array(F);
+        for (let i = 0; i < F; i++)
+          env[i] =
+            Math.max(0, nb[0][i] * 2 - 1.5) +
+            Math.max(0, nb[1][i] - 1) * 0.6 +
+            Math.max(0, nb[2][i] - 1) * 0.6 +
+            Math.max(0, nb[3][i] - 1) * 0.5;
+        env = smooth(env, 1);
+        let mean = 0;
+        for (const v of env) mean += v / F;
+        const ac = (l) => {
+          let s = 0;
+          for (let i = 0; i + l < F; i++) s += env[i] * env[i + l];
+          return s / Math.max(1, F - l);
+        };
+        let bb = 125,
+          bs = -1;
+        for (let l = Math.floor((fps * 60) / 180); l <= Math.ceil((fps * 60) / 80); l++) {
+          const bpm = (fps * 60) / l,
+            s = (ac(l) + 0.5 * ac(2 * l) + 0.5 * ac(4 * l)) * Math.exp(-(Math.log2(bpm / 125) ** 2) * 1.2);
+          if (s > bs) {
+            bs = s;
+            bb = bpm;
+          }
+        }
+        let T = 0,
+          ph = 0,
+          sc = -1;
+        const comb = (per, p) => {
+          let s = 0,
+            n = 0;
+          for (let y = p; y < F - 1; y += per) {
+            const i = y | 0;
+            s += env[i] + (env[i + 1] - env[i]) * (y - i);
+            n++;
+          }
+          return s / n;
+        };
+        for (let bpm = bb * 0.965; bpm <= bb * 1.035; bpm += 0.03) {
+          const per = (fps * 60) / bpm;
+          for (let p = 0; p < per; p += 1.5) {
+            const s = comb(per, p);
+            if (s > sc) {
+              sc = s;
+              T = per;
+              ph = p;
+            }
+          }
+        }
+        const c0 = ph;
+        for (let p = Math.max(0, c0 - 2); p < c0 + 2; p += 0.25) {
+          const s = comb(T, p);
+          if (s > sc) {
+            sc = s;
+            ph = p;
+          }
+        }
+        // egész BPM-hez közeli érték esetén a kerek tempó pontosabb
+        const rb = Math.round((fps * 60) / T),
+          rp = (fps * 60) / rb;
+        if (Math.abs((fps * 60) / T - rb) < 0.08)
+          for (let p = 0; p < rp; p += 0.5) {
+            const s = comb(rp, p);
+            if (s > sc * 0.97) {
+              sc = Math.max(sc, s);
+              T = rp;
+              ph = p;
+            }
+          }
+        const steady = sc > mean * 2.2,
+          ft = (f) => (f * H + N / 2) / sr,
+          cands = [],
+          dur = x.length / sr;
+        /** sus: Kitartott hangerőgörbe a tartott hangokhoz. */
+        const sus = (b, c) => {
+          if (!b) return 0;
+          let pk = 0,
+            i = c + 6;
+          for (let j = c; j < i; j++) pk = Math.max(pk, eb[b][j] || 0);
+          while (i < F && i - c < 2.4 * fps && eb[b][i] > pk * 0.72 && nb[b][i] < 2.2) i++;
+          let d = (i - c) / fps;
+          const u = T / 2 / fps;
+          if (steady) d = Math.floor(d / u) * u;
+          return d >= 0.5 ? d : 0;
+        };
+        const gate = (i) => rms[Math.min(F - 1, i)] > 0.004;
+        if (steady) {
+          for (let s = 0, y = ph; y < F - 2; y += T / 4, s++) {
+            const c = Math.round(y);
+            if (!gate(c + 2)) continue;
+            for (let b = 0; b < 4; b++) {
+              let m = 0;
+              for (let d = -3; d <= 3; d++) m = Math.max(m, nb[b][c + d] || 0);
+              if (m > 1.7)
+                cands.push({
+                  t: ft(y),
+                  lane: b,
+                  h: sus(b, c),
+                  bar: Math.floor(s / 16),
+                  w: Math.min(m, 5) * 0.3 + (s % 4 == 0 ? 0.7 : s % 2 == 0 ? 0.35 : 0) + (Math.floor(s / 32) % 4 == b ? 0.5 : 0),
+                });
+            }
+          }
+        } else
+          for (let b = 0; b < 4; b++)
+            for (let i = 4; i < F - 4; i++) {
+              const v = nb[b][i];
+              if (v < 2 || !gate(i + 2)) continue;
+              let pk = true;
+              for (let d = -4; d <= 4; d++) if (nb[b][i + d] > v) pk = false;
+              if (pk) {
+                const t = ft(i);
+                cands.push({
+                  t,
+                  lane: b,
+                  h: sus(b, i),
+                  bar: Math.floor(t / 2),
+                  w: Math.min(v, 6) * 0.3 + (Math.floor(t / 4) % 4 == b ? 0.5 : 0),
+                });
+              }
+            }
+        const e = smooth(rms, Math.round(fps * 1.5));
+        let mx = 1e-6;
+        for (const v of e) mx = Math.max(mx, v);
+        return {
+          cands,
+          dur,
+          bpm: (fps * 60) / T,
+          off: ft(ph),
+          steady,
+          en: (t) => Math.min(1, (e[Math.max(0, Math.min(F - 1, Math.round(t * fps)))] / mx) ** 1.5),
+        };
+      }
+      /*CORE-END*/
+    </script>
+    <script>
+      {
+        const $ = (i) => document.getElementById(i),
+          cv = $('c'),
+          g = cv.getContext('2d'),
+          calm = matchMedia('(prefers-reduced-motion:reduce)').matches,
+          fine = matchMedia('(pointer:fine)').matches;
+        const KEYS = ['d', 'f', 'j', 'k'],
+          clamp = (v, a, b) => Math.max(a, Math.min(b, v)),
+          fmt = (n) => Math.round(n).toLocaleString('en-US'),
+          len = (s) => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+        // ---------- Megjegyzett beállítások ----------
+        let mem = { tr: 'axioma', di: 0, dm: 0, off: 0, spd: 3, best: {} };
+        try {
+          Object.assign(mem, JSON.parse(localStorage.getItem('pulse') || '{}'));
+        } catch {}
+        /** save: A beállítások és rekordok mentése a böngészőbe. */
+        const save = () => {
+          try {
+            localStorage.setItem('pulse', JSON.stringify(mem));
+          } catch {}
+        };
+        const list = SONGS.map((S) => {
+          const a = { ...S, ...compose(S) };
+          a.dr = composeDrums(S, a);
+          return a;
+        });
+        let own = null;
+        if (!list.some((s) => s.id == mem.tr)) mem.tr = 'axioma';
+        /** cur: A kiválasztott dal, a játékmódnak megfelelő változatban. */
+        const cur = () => {
+          const a = mem.tr == 'own' && own ? own : list.find((s) => s.id == mem.tr) || list[0];
+          return mem.dm ? a.dr : a;
+        };
+        /** lname: Egy sáv kiírt neve. */
+        const lname = (i) => (song.drum ? DRUMS[i] : song.buf ? BAND[i] : LANES[i].n),
+          bkey = (id) => id + mem.di + (mem.dm ? 'd' : '');
+
+        // ---------- Hang ----------
+        let ac = null,
+          noise = null,
+          wet = null;
+        /** audio: A hangrendszer elindítása vagy felébresztése. */
+        function audio() {
+          if (!ac) {
+            ac = new (window.AudioContext || window.webkitAudioContext)({ latencyHint: 'interactive' });
+            noise = ac.createBuffer(1, ac.sampleRate, ac.sampleRate);
+            const d = noise.getChannelData(0);
+            for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+            const L = (ac.sampleRate * 1.8) | 0;
+            wet = ac.createBuffer(2, L, ac.sampleRate);
+            for (let c = 0; c < 2; c++) {
+              const r = wet.getChannelData(c);
+              for (let i = 0; i < L; i++) r[i] = (Math.random() * 2 - 1) * (1 - i / L) ** 3;
+            }
+            ac.onstatechange = () => {
+              if (ac.state == 'interrupted' && mode == 'play') pause();
+            };
+          }
+          return ac.resume();
+        }
+        /** hz: Hangmagasság számból rezgésszám. */
+        const hz = (n) => 440 * 2 ** ((n - 69) / 12);
+        /** gainN: Új hangerő-szabályzó, rögtön bekötve. */
+        const gainN = (v, to) => {
+          const n = ac.createGain();
+          n.gain.value = v;
+          n.connect(to);
+          return n;
+        };
+        /** dec: Gyorsan lecsengő hangerőgörbe. */
+        function dec(p, t, v, d) {
+          p.setValueAtTime(0.0001, t);
+          p.linearRampToValueAtTime(v, t + 0.004);
+          p.exponentialRampToValueAtTime(0.0001, t + d);
+        }
+        const env = dec;
+        function sus(p, t, v, d) {
+          p.setValueAtTime(0.0001, t);
+          p.linearRampToValueAtTime(v, t + 0.012);
+          p.linearRampToValueAtTime(v * 0.7, t + Math.max(0.02, d - 0.07));
+          p.linearRampToValueAtTime(0.0001, t + d);
+        }
+        /** rig: Egy menet hanglánca: minden sávnak külön busza van, ennek hangereje követi a játékost. */
+        function rig(song) {
+          const comp = ac.createDynamicsCompressor();
+          comp.threshold.value = -12;
+          comp.ratio.value = 5;
+          comp.release.value = 0.15;
+          if (song.buf) comp.connect(ac.destination);
+          else {
+            // lágy limiter, hogy a beépített dalok csúcsai ne torzítsanak
+            const sh = ac.createWaveShaper(),
+              c = new Float32Array(2049);
+            for (let i = 0; i < 2049; i++) c[i] = Math.tanh((i / 1024 - 1) * 2.2) * 0.95;
+            sh.curve = c;
+            comp.connect(gainN(0.45, sh));
+            sh.connect(ac.destination);
+          }
+          const out = gainN(0.8, comp),
+            R = { out, comp };
+          if (song.buf) {
+            // saját zene: négy hangszínszűrő, 0 dB-nél érintetlen
+            const q = [
+              ['lowshelf', 160],
+              ['peaking', 340],
+              ['peaking', 1300],
+              ['highshelf', 3200],
+            ].map(([type, f], i) => {
+              const b = ac.createBiquadFilter();
+              b.type = type;
+              b.frequency.value = f;
+              if (type == 'peaking') b.Q.value = 0.6;
+              b.gain.value = song.drum ? 0 : -14;
+              return b;
+            });
+            q.reduce((a, b) => (a.connect(b), b));
+            q[3].connect(out);
+            R.src = ac.createBufferSource();
+            R.src.buffer = song.sbuf || song.buf;
+            R.src.connect(q[0]);
+            R.bus = [{ f: out }];
+            R.duck = ac.createGain().gain;
+            R.set = (i, l) => q[i].gain.setTargetAtTime(-16 * (1 - l) ** 1.3, ac.currentTime, 0.08);
+          } else {
+            const rev = ac.createConvolver();
+            rev.buffer = wet;
+            rev.connect(gainN(0.35, out));
+            const duck = gainN(1, out);
+            R.duck = duck.gain;
+            R.bus = LANES.map((_, i) => {
+              const f = ac.createBiquadFilter();
+              f.type = 'lowpass';
+              f.frequency.value = 900;
+              const b = gainN(0.2, i ? duck : out);
+              f.connect(b);
+              if (i > 1) b.connect(rev);
+              if (i == 3) {
+                const dl = ac.createDelay(1),
+                  fb = ac.createGain();
+                dl.delayTime.value = (60 / song.bpm) * 0.75;
+                fb.gain.value = 0.35;
+                b.connect(dl);
+                dl.connect(fb);
+                fb.connect(dl);
+                dl.connect(gainN(0.3, duck));
+              }
+              return { f, b };
+            });
+            R.set = (i, l) => {
+              const t = ac.currentTime,
+                b = R.bus[i],
+                lo = i ? 0.1 : 0.35;
+              b.b.gain.setTargetAtTime(lo + (1 - lo) * l, t, 0.05);
+              b.f.frequency.setTargetAtTime(500 * 36 ** l, t, 0.08);
+            };
+          }
+          if (song.drum) {
+            if (!song.buf) for (let i = 0; i < 4; i++) R.set(i, i ? 0.85 : 1);
+            R.set = () => {};
+          }
+          return R;
+        }
+        /** osc: Egy oszcillátor elindítása adott ideig. */
+        function osc(type, f, t, d, to, det = 0) {
+          const o = ac.createOscillator();
+          o.type = type;
+          o.frequency.setValueAtTime(f, t);
+          o.detune.value = det;
+          o.connect(to);
+          o.start(t);
+          o.stop(t + d + 0.03);
+          return o;
+        }
+        /** burst: Szűrt zajlöket cinhez, tapshoz, pergőhöz. */
+        function burst(type, f, t, v, d, to) {
+          const s = ac.createBufferSource(),
+            b = ac.createBiquadFilter(),
+            a = gainN(0, to);
+          s.buffer = noise;
+          b.type = type;
+          b.frequency.value = f;
+          s.connect(b);
+          b.connect(a);
+          env(a.gain, t, v, d);
+          s.start(t, Math.random() * 0.5);
+          s.stop(t + d + 0.03);
+        }
+        /** voice: Egy hang megszólaltatása: dob, basszus, akkord, szőnyeg vagy dallam. */
+        function voice(e, t, R, S) {
+          const to = R.bus[e.bus ?? e.lane].f,
+            v = e.v ?? 1;
+          if (e.k == 'kick') {
+            const a = gainN(0, to);
+            env(a.gain, t, 0.95 * v, 0.32);
+            const o = osc('sine', 160, t, 0.32, a);
+            o.frequency.exponentialRampToValueAtTime(46, t + 0.09);
+            R.duck.cancelScheduledValues(t);
+            R.duck.setValueAtTime(S.duck || 0.35, t);
+            R.duck.linearRampToValueAtTime(1, t + 0.26);
+          } else if (e.k == 'clap') {
+            if (S.sn == 'rim') {
+              const a = gainN(0, to);
+              env(a.gain, t, 0.5 * v, 0.05);
+              osc('triangle', 1650, t, 0.05, a);
+              osc('square', 480, t, 0.05, a);
+              burst('bandpass', 2600, t, 0.35 * v, 0.05, to);
+            } else if (S.sn == 'snare') {
+              const a = gainN(0, to);
+              env(a.gain, t, 0.45 * v, 0.12);
+              osc('triangle', 210, t, 0.12, a).frequency.exponentialRampToValueAtTime(150, t + 0.08);
+              burst('highpass', 1400, t, 0.5 * v, 0.19, to);
+            } else burst('bandpass', 1700, t, 0.6 * v, 0.16, to);
+          } else if (e.k == 'tom') {
+            const a = gainN(0, to);
+            env(a.gain, t, 0.75 * v, 0.24);
+            osc('sine', 230, t, 0.24, a).frequency.exponentialRampToValueAtTime(95, t + 0.16);
+          } else if (e.k == 'hat') burst('highpass', 8000, t, 0.45 * v, 0.06, to);
+          else if (e.k == 'bass' && S.bt) {
+            // kerek (reggae, hip-hop), 808 (trap) és reese (drum and bass) basszus
+            const a = gainN(0, to),
+              f = ac.createBiquadFilter(),
+              d = e.hold || { round: 0.38, 808: 0.75, reese: 0.3 }[S.bt],
+              env = e.hold ? sus : dec;
+            f.type = 'lowpass';
+            f.frequency.value = S.bt == 'reese' ? 750 : 520;
+            f.connect(a);
+            env(a.gain, t, S.bt == 'reese' ? 0.42 : 0.62, d);
+            if (S.bt == 'reese') {
+              osc('sawtooth', hz(e.n), t, d, f, -18);
+              osc('sawtooth', hz(e.n), t, d, f, 18);
+              osc('sine', hz(e.n), t, d, a);
+            } else {
+              const o = osc('sine', hz(e.n) * (S.bt == '808' ? 1.8 : 1), t, d, a);
+              if (S.bt == '808') o.frequency.exponentialRampToValueAtTime(hz(e.n), t + 0.05);
+              osc(S.bt == '808' ? 'square' : 'triangle', hz(e.n), t, d, f);
+            }
+          } else {
+            const ns = [].concat(e.n),
+              f = ac.createBiquadFilter(),
+              a = gainN(0, to),
+              B = e.k == 'bass',
+              P = e.k == 'pad',
+              env = e.hold ? sus : dec,
+              d = e.hold && !P ? e.hold : B ? 0.2 : P ? e.len : e.k == 'chord' ? S.cl || 0.32 : S.ll || 0.26;
+            f.type = 'lowpass';
+            f.Q.value = B ? 7 : 3;
+            f.connect(a);
+            const top = B ? 900 : P ? 1500 : e.k == 'chord' ? S.cc || 2600 : 4200;
+            if (P) {
+              f.frequency.setValueAtTime(300, t);
+              f.frequency.linearRampToValueAtTime(top * 1.6, t + d);
+              a.gain.setValueAtTime(0, t);
+              a.gain.linearRampToValueAtTime(0.13, t + 0.4);
+              a.gain.linearRampToValueAtTime(0, t + d);
+            } else {
+              f.frequency.setValueAtTime(top, t);
+              f.frequency.exponentialRampToValueAtTime(e.hold ? top * 0.45 : B ? 110 : 500, t + d);
+              env(a.gain, t, (B ? 0.5 : e.k == 'chord' ? 0.17 : 0.24) * v, d);
+            }
+            for (const n of ns) {
+              osc(B ? 'sawtooth' : S.wave, hz(n), t, d, f, -7);
+              if (!B) osc(S.wave == 'triangle' ? 'sine' : 'sawtooth', hz(n), t, d, f, 8);
+            }
+            if (B) osc('sine', hz(ns[0]), t, d, a);
+          }
+        }
+
+        // ---------- Játékállapot ----------
+        let mode = 'menu',
+          song,
+          notes = [],
+          lv = [0, 0, 0, 0],
+          shown = [0, 0, 0, 0],
+          R = null,
+          t0 = 0,
+          evI = 0,
+          head = 0,
+          score = 0,
+          combo = 0,
+          maxC = 0,
+          cnt,
+          timer = 0,
+          demo0 = performance.now(),
+          fx = [],
+          press = [0, 0, 0, 0],
+          word = null,
+          sm = null,
+          held = [null, null, null, null],
+          ptr = new Map();
+        // Gyakorló mód: sec -1 = teljes dal; auto: 90% fölött gyorsít
+        let prac = { on: false, sec: -1, rate: 0.7, auto: true, n: 0, last: 0 },
+          hard = 0,
+          cache = {};
+        const LEAD = 2.6;
+        /** approach: Hány másodperc alatt ér le egy hangjegy. */
+        const approach = () => [2.4, 2, 1.65, 1.3, 1.05][mem.spd - 1];
+        /** clock: Az audioóra, a rendszerórával simítva, mert egyes telefonokon lépcsős. */
+        function clock() {
+          const p = performance.now() / 1000,
+            c = ac.currentTime;
+          if (ac.state != 'running') {
+            sm = null;
+            return c;
+          }
+          if (!sm) sm = { d: c - p };
+          const e = c - p - sm.d;
+          sm.d += Math.abs(e) > 0.06 ? e : e * 0.05;
+          return p + sm.d;
+        }
+        /** now: Hol tart most a dal, a hang késését levonva. */
+        const now = () => clock() - t0 - (ac.outputLatency || 0) - mem.off / 1000;
+        /** practice: Kivágja és lelassítja a gyakorolt szakaszt; a pálya ugyanaz marad, csak az ideje nyúlik. */
+        async function practice(base, all) {
+          const k = prac.rate,
+            se = prac.sec < 0 ? null : sections(base)[prac.sec],
+            a = se ? se[1] : 0,
+            b = se ? se[2] : base.dur,
+            f = (x) => (x - a) / k,
+            inn = (x) => x.t >= a - 0.01 && x.t < b - 0.04;
+          const P = { ...base, bpm: base.bpm * k, off: f(base.off), dur: (b - a) / k, en: (t) => base.en(t * k + a) };
+          if (base.ev)
+            P.ev = base.ev.filter(inn).map((e) => ({ ...e, t: Math.max(0, f(e.t)), len: e.len && Math.min(e.len, b - e.t) / k }));
+          if (base.buf) {
+            P.at = a;
+            P.cut = b - a;
+            if (k < 1) {
+              const key = prac.sec + '|' + k.toFixed(2);
+              if (cache.key != key || cache.of != base.buf) {
+                const sr = base.buf.sampleRate,
+                  chs = Array.from({ length: Math.min(2, base.buf.numberOfChannels) }, (_, i) =>
+                    base.buf.getChannelData(i).subarray((a * sr) | 0, (b * sr) | 0),
+                  ),
+                  o = await stretch(chs, k, (x) => ($('pmsg').textContent = 'Slowing down the music: ' + Math.round(x * 100) + '%'));
+                const nb = ac.createBuffer(o.length, o[0].length, sr);
+                o.forEach((c, i) => nb.copyToChannel(c, i));
+                cache = { key, of: base.buf, buf: nb };
+              }
+              P.sbuf = cache.buf;
+              P.at = 0;
+              P.cut = P.dur;
+            }
+          }
+          return [P, all.filter(inn).map((n) => ({ ...n, t: Math.max(0, f(n.t)), d: n.d && Math.min(n.d, b - n.t - 0.1) / k }))];
+        }
+        /** demo: A menü mögött magától játszó pálya. */
+        function demo() {
+          held = [null, null, null, null];
+          song = cur();
+          notes = chart(song.cands, mem.di, song.drum, song.steady === false ? 2 : 240 / song.bpm);
+          head = 0;
+          lv = [0.1, 0.1, 0.1, 0.1];
+          demo0 = performance.now() - (song.buf ? 0 : ((16 * 60) / song.bpm) * 4 * 1000);
+          fx = [];
+          word = null;
+          const t = calm ? 40 : (performance.now() - demo0) / 1000;
+          while (notes[head] && notes[head].t < t) notes[head++].s = 1;
+          if (calm) lv = [0.9, 0.7, 0.8, 0.55];
+        }
+        /** kill: A zene leállítása és a hanglánc lebontása. */
+        function kill() {
+          clearInterval(timer);
+          if (R) {
+            const r = R;
+            R = null;
+            try {
+              r.src?.stop();
+            } catch {}
+            r.out.gain.setTargetAtTime(0, ac.currentTime, 0.03);
+            setTimeout(() => {
+              r.out.disconnect();
+              r.comp.disconnect();
+            }, 250);
+          }
+        }
+        /** show: Egy ablak megjelenítése, a többi elrejtése. */
+        function show(id) {
+          for (const s of ['menu', 'paused', 'result', 'settings', 'practice', 'jam']) $(s).hidden = s != id;
+          $('hud').hidden = mode != 'play';
+          if (mode != 'play') $('prog').style.transform = 'scaleX(0)';
+        }
+        let starting = false;
+        /** start: Egy menet indítása, gyakorlásnál is. */
+        async function start() {
+          if (starting) return;
+          starting = true;
+          try {
+            await audio();
+          } catch {}
+          kill();
+          const base = cur(),
+            all = chart(base.cands, mem.di, base.drum, base.steady === false ? 2 : 240 / base.bpm);
+          try {
+            if (prac.on) {
+              const [P, N] = await practice(base, all);
+              song = P;
+              notes = N;
+            } else {
+              song = base;
+              notes = all;
+            }
+          } catch {
+            song = base;
+            notes = [];
+          }
+          starting = false;
+          $('pmsg').textContent = '';
+          held = [null, null, null, null];
+          if (!notes.length) {
+            mode = 'menu';
+            show('menu');
+            say('Not enough beats found in this track to build a level. Try another one.');
+            return;
+          }
+          lv = song.buf ? [0.25, 0.25, 0.25, 0.25] : [0.2, 0.05, 0.05, 0.05];
+          head = evI = score = combo = maxC = 0;
+          cnt = [0, 0, 0];
+          fx = [];
+          word = null;
+          sm = null;
+          // Nagy késleltetésnél (Bluetooth) a koppintásra adott hang elkésne, ilyenkor az app szólaltatja meg a dobokat
+          live = !!song.drum && mem.off <= 90;
+          if (song.drum && song.ev) {
+            const k = (t, l) => Math.round(t * 1000) * 4 + l,
+              set = new Set(notes.map((n) => k(n.t, n.lane)));
+            for (const e of song.ev) e.mine = !!e.dr && set.has(k(e.t, e.lane));
+          }
+          // A tartott hangok a zenében is hosszan szóljanak; az alattuk lévő rövid hangok elnémulnak
+          if (song.ev && !song.drum) {
+            for (const e of song.ev) {
+              e.hold = 0;
+              e.mute = false;
+            }
+            for (const n of notes)
+              if (n.d)
+                for (const e of song.ev)
+                  if (e.lane == n.lane && e.k != 'pad') {
+                    if (Math.abs(e.t - n.t) < 0.003) e.hold = n.d;
+                    else if (e.t > n.t && e.t < n.t + n.d - 0.01) e.mute = true;
+                  }
+          }
+          R = rig(song);
+          t0 = ac.currentTime + (prac.on && prac.n ? 1.9 : LEAD);
+          LANES.forEach((_, i) => R.set(i, lv[i]));
+          if (song.buf) prac.on ? R.src.start(t0, song.at, song.cut) : R.src.start(t0);
+          else {
+            timer = setInterval(pump, 25);
+          }
+          mode = 'play';
+          show('');
+          hud();
+        }
+        /** pump: Kicsivel előre beütemezi a következő hangokat. */
+        function pump() {
+          if (!R || mode != 'play') return;
+          const lim = ac.currentTime - t0 + 0.2;
+          while (evI < song.ev.length && song.ev[evI].t < lim) {
+            const o = song.ev[evI++];
+            if ((o.mine && live) || o.mute) continue;
+            const e = o.dr ? { ...o, v: o.v * (o.mine ? lv[o.lane] : 0.45) } : o;
+            voice(e, Math.max(ac.currentTime, t0 + e.t), R, song);
+          }
+        }
+        let cd = 0,
+          live = false;
+        /** pause: Szünet. */
+        function pause() {
+          if (mode != 'play' && mode != 'count') return;
+          clearInterval(cd);
+          held = held.map((n) => {
+            if (n) cnt[0]++;
+            return null;
+          });
+          mode = 'pause';
+          ac.suspend();
+          show('paused');
+          $('resume').focus();
+        }
+        /** resume: Folytatás hármas visszaszámlálással. */
+        function resume() {
+          mode = 'count';
+          show('');
+          let n = 3;
+          word = { s: '3', t: 1e9, c: '#fff' };
+          ac.resume().then(() => ac.suspend()); // iOS: a koppintáson belül kell feloldani
+          clearInterval(cd);
+          cd = setInterval(() => {
+            if (--n) {
+              word.s = '' + n;
+              return;
+            }
+            clearInterval(cd);
+            word = null;
+            ac.resume().then(() => {
+              sm = null;
+              mode = 'play';
+              show('');
+            });
+          }, 650);
+        }
+        /** level: Egy réteg szintjének emelése vagy csökkentése. */
+        function level(i, d) {
+          lv[i] = clamp(lv[i] + d, 0, 1);
+          if (R) R.set(i, lv[i]);
+        }
+        /** miss: Kihagyott hangjegy. */
+        function miss(n) {
+          n.s = 2;
+          cnt[2] += n.d ? 2 : 1;
+          combo = 0;
+          level(n.lane, -0.14);
+          word = { s: 'Missed', t: performance.now(), c: '#cdb5e6' };
+          hud();
+        }
+        /** hit: Eltalált hangjegy: pontszám, sorozat, réteg. */
+        function hit(n, d) {
+          const p = Math.abs(d) < 0.05;
+          n.s = 1;
+          cnt[p ? 0 : 1]++;
+          combo++;
+          maxC = Math.max(maxC, combo);
+          score += (p ? 300 : 150) * mult();
+          level(n.lane, p ? 0.1 : 0.065);
+          word = { s: p ? 'Perfect' : d < 0 ? 'A bit early' : 'A bit late', t: performance.now(), c: p ? '#fff' : '#ffc46b' };
+          spark(n.lane, p);
+          if (n.d) held[n.lane] = n;
+          hud();
+        }
+        /** holdOk: Végigtartott hang. */
+        function holdOk(l) {
+          const n = held[l];
+          held[l] = null;
+          cnt[0]++;
+          combo++;
+          maxC = Math.max(maxC, combo);
+          score += 300 * mult();
+          level(l, 0.08);
+          spark(l, 1);
+          word = { s: 'Held', t: performance.now(), c: '#fff' };
+          if ((mem.hs || 0) < 4) {
+            mem.hs = (mem.hs || 0) + 1;
+            save();
+          }
+          hud();
+        }
+        /** lift: Felengedés: ha túl korai, a réteg visszaesik. */
+        function lift(l, stamp) {
+          const n = held[l];
+          if (!n || mode != 'play') return;
+          const t = now() - clamp((performance.now() - stamp) / 1000, 0, 0.1);
+          if (t > n.t + n.d - 0.2) return holdOk(l);
+          held[l] = null;
+          n.bad = 1;
+          cnt[2]++;
+          combo = 0;
+          level(l, -0.12);
+          word = { s: 'Let go early', t: performance.now(), c: '#ffc46b' };
+          hud();
+        }
+        /** mult: A pontszorzó a sorozat hosszából. */
+        const mult = () => Math.min(4, 1 + Math.floor(combo / 10));
+        /** hud: A pontszám és a sorozat kiírása. */
+        function hud() {
+          $('score').textContent = fmt(score);
+          $('mult').textContent = mult() + '× multiplier';
+          $('pr').textContent = prac.on ? 'Practice, ' + Math.round(prac.rate * 100) + '% speed' : '';
+          $('combo').innerHTML = combo > 4 ? combo + '<small>combo</small>' : '';
+        }
+        /** spark: Szikrák egy találatnál. */
+        function spark(l, p) {
+          fx.push({
+            l,
+            t: performance.now(),
+            p: Array.from({ length: calm ? 0 : p ? 12 : 6 }, () => [Math.random() * 6.3, 0.4 + Math.random()]),
+          });
+        }
+        /** tap: Koppintás egy sávon: megkeresi a legközelebbi hangjegyet. */
+        function tap(l, stamp) {
+          if (held[l] && mode == 'play') return;
+          press[l] = performance.now();
+          if (mode != 'play') return;
+          if (live) voice({ k: DKEY[l], bus: 0 }, ac.currentTime, R, song);
+          const t = now() - clamp((performance.now() - stamp) / 1000, 0, 0.1);
+          let b = null;
+          for (let i = head; i < notes.length && notes[i].t < t + 0.2; i++) {
+            const n = notes[i];
+            if (n.s || n.lane != l) continue;
+            if (!b || Math.abs(n.t - t) < Math.abs(b.t - t)) b = n;
+          }
+          if (b && Math.abs(b.t - t) < 0.12) hit(b, t - b.t);
+          else if (!b) level(l, -0.05);
+        }
+        /** finish: A menet vége: eredmény, vagy gyakorlásnál új kör. */
+        function finish() {
+          const tot = notes.length + notes.filter((n) => n.d).length,
+            acc = (cnt[0] + cnt[1] * 0.5) / tot;
+          kill();
+          if (prac.on) {
+            // gyakorlásnál a szakasz újraindul, jó eredménynél gyorsabban
+            mode = 'wait';
+            prac.n++;
+            prac.last = acc;
+            prac.up = prac.auto && acc >= 0.9 && prac.rate < 1;
+            if (prac.up) prac.rate = Math.min(1, Math.round(prac.rate * 10 + 1) / 10);
+            start();
+            return;
+          }
+          const se = sections(song).map(([, a, b]) => notes.filter((n) => n.t >= a && n.t < b && (n.s == 2 || n.bad)).length);
+          hard = se.indexOf(Math.max(...se));
+          $('drill').hidden = cnt[2] < 4;
+          mode = 'result';
+          const key = bkey(song.id),
+            old = mem.best[key] || 0,
+            mix = lv.reduce((a, b) => a + b) / 4;
+          $('rt').textContent = song.drum
+            ? acc > 0.85
+              ? 'You are the drummer!'
+              : acc > 0.55
+                ? 'Solid groove'
+                : 'Keep practicing that beat'
+            : mix > 0.8
+              ? 'You built the full mix!'
+              : mix > 0.5
+                ? 'Almost there'
+                : 'Some layers are still missing';
+          $('big').textContent = fmt(score);
+          $('best').textContent = song.id == 'own' ? song.n : score > old ? 'New best on this level' : 'Best: ' + fmt(old);
+          if (song.id != 'own' && score > old) {
+            mem.best[key] = score;
+            save();
+          }
+          $('stats').innerHTML = [
+            [Math.round(acc * 100) + '%', 'accuracy'],
+            [cnt[0], 'perfect'],
+            [cnt[2], 'missed'],
+            [maxC, 'max combo'],
+          ]
+            .map(([a, b]) => `<div><b class="num">${a}</b><span>${b}</span></div>`)
+            .join('');
+          $('lays').innerHTML = LANES.map(
+            (l, i) =>
+              `<div class="lay"><span>${lname(i)}</span><i style="--w:${lv[i] * 100}%;--c:${l.c}"></i><span>${Math.round(lv[i] * 100)}%</span></div>`,
+          ).join('');
+          show('result');
+          $('again2').focus();
+        }
+        const BAND = ['Low', 'Low mid', 'High mid', 'High'];
+        /** quit: Vissza a menübe. */
+        function quit() {
+          clearInterval(cd);
+          kill();
+          prac.on = false;
+          mode = 'menu';
+          ac?.resume();
+          word = null;
+          menu();
+          demo();
+          show('menu');
+        }
+
+        // ---------- Rajz ----------
+        let W = 1,
+          H = 1,
+          hy,
+          by,
+          half,
+          bg = null,
+          tow = [];
+        /** size: A vászon méretezése, a háttér és a háztömbök elkészítése. */
+        function size() {
+          const d = Math.min(2, devicePixelRatio || 1);
+          W = innerWidth;
+          H = innerHeight;
+          cv.width = W * d;
+          cv.height = H * d;
+          g.setTransform(d, 0, 0, d, 0, 0);
+          hy = H * 0.36;
+          by = H * 0.83;
+          half = Math.min(W * 0.48, 290);
+          bg = document.createElement('canvas');
+          bg.width = cv.width;
+          bg.height = cv.height;
+          const b = bg.getContext('2d');
+          b.scale(d, d);
+          let s = b.createLinearGradient(0, 0, 0, hy);
+          s.addColorStop(0, '#160826');
+          s.addColorStop(0.6, '#4a1766');
+          s.addColorStop(1, '#a52a7c');
+          b.fillStyle = s;
+          b.fillRect(0, 0, W, hy);
+          b.fillStyle = '#f6dcff';
+          for (let i = 0; i < 70; i++) {
+            const r = (((Math.sin(i * 99.1) * 1e4) % 1) + 1) % 1,
+              q = (((Math.sin(i * 41.7) * 1e4) % 1) + 1) % 1;
+            b.globalAlpha = 0.25 + r * 0.6;
+            b.fillRect(q * W, r * hy * 0.6, 1.6, 1.6);
+          }
+          b.globalAlpha = 1;
+          s = b.createLinearGradient(0, hy, 0, H);
+          s.addColorStop(0, '#5a1f78');
+          s.addColorStop(0.25, '#2a1048');
+          s.addColorStop(1, '#160826');
+          b.fillStyle = s;
+          b.fillRect(0, hy, W, H - hy);
+          // négy háztömb, sávonként egy: a magasságuk a réteg szintje
+          const span = Math.min(W, 1100),
+            x0 = (W - span) / 2;
+          tow = [0.13, 0.33, 0.67, 0.87].map((c, l) => {
+            const w = span * 0.19,
+              n = 4;
+            return Array.from({ length: n }, (_, i) => ({
+              x: x0 + c * span - w / 2 + (i * w) / n,
+              w: w / n - 2,
+              h:
+                hy *
+                [
+                  [0.42, 0.66, 0.5, 0.3],
+                  [0.3, 0.5, 0.72, 0.44],
+                  [0.4, 0.74, 0.54, 0.34],
+                  [0.28, 0.46, 0.62, 0.48],
+                ][l][i],
+            }));
+          });
+        }
+        /** proj: Távolságból méretarány, ettől térhatású a pálya. */
+        const proj = (z) => 1 / (1 + Math.max(-0.16, z) * 4.5),
+          Y = (p) => hy + (by - hy) * p,
+          X = (u, p) => W / 2 + (((u - 2) * half) / 2) * p;
+        /** quad: Egy pályára fektetett négyszög rajzolása. */
+        function quad(u0, u1, p0, p1, c) {
+          g.fillStyle = c;
+          g.beginPath();
+          g.moveTo(X(u0, p0), Y(p0));
+          g.lineTo(X(u1, p0), Y(p0));
+          g.lineTo(X(u1, p1), Y(p1));
+          g.lineTo(X(u0, p1), Y(p1));
+          g.fill();
+        }
+        /** draw: Egy képkocka kirajzolása, és a kihagyott hangok észrevétele. */
+        function draw() {
+          requestAnimationFrame(draw);
+          const P = performance.now();
+          let t;
+          if (mode == 'play' || mode == 'pause' || mode == 'count' || mode == 'wait') t = now();
+          else t = calm ? 40 : (P - demo0) / 1000;
+          if (mode == 'jam') t = jt();
+          const game = mode == 'play' || mode == 'pause' || mode == 'count' || mode == 'wait';
+          if (mode == 'play') {
+            while (head < notes.length && (notes[head].s || notes[head].t < t - 0.13)) {
+              if (!notes[head].s) miss(notes[head]);
+              head++;
+            }
+            for (let i = head; i < notes.length && notes[i].t < t - 0.13; i++) if (!notes[i].s) miss(notes[i]);
+            $('prog').style.transform = `scaleX(${clamp(t / song.dur, 0, 1)})`;
+            for (let l = 0; l < 4; l++) {
+              const n = held[l];
+              if (!n) continue;
+              press[l] = P;
+              if (t >= n.t + n.d - 0.04) holdOk(l);
+            }
+            if (t > song.dur + (prac.on ? 0.3 : 1)) {
+              finish();
+              return;
+            }
+          } else if (!game && !calm && mode != 'jam') {
+            while (head < notes.length && notes[head].t <= t) {
+              const n = notes[head++];
+              n.s = 1;
+              press[n.lane] = P;
+              if (n.d) held[n.lane] = n;
+              if (mode == 'menu') {
+                spark(n.lane, 1);
+                lv[n.lane] = Math.min(1, lv[n.lane] + 0.05);
+              }
+            }
+            held = held.map((n, l) => (n && t < n.t + n.d ? ((press[l] = P), n) : null));
+            if (t > song.dur) demo();
+          }
+          if (mode == 'jam') jamFrame(t);
+          const beat = 60 / song.bpm,
+            ph = ((((t - song.off) / beat) % 1) + 1) % 1,
+            en = song.en(t),
+            pulse = calm ? 0 : (1 - ph) ** 3 * en,
+            ap = approach();
+          for (let i = 0; i < 4; i++) shown[i] += (lv[i] - shown[i]) * 0.12;
+          g.globalAlpha = 1;
+          g.drawImage(bg, 0, 0, W, H);
+          // hangszórónap: gyűrűi az ütemre tágulnak
+          const sr = Math.min(W * 0.3, hy * 0.62),
+            sy = hy;
+          g.save();
+          g.beginPath();
+          g.rect(0, 0, W, hy);
+          g.clip();
+          [
+            ['#ff7f8e', 1],
+            ['#ffc46b', 0.84],
+            ['#ff4f9a', 0.64],
+            ['#8a2f9c', 0.4],
+            ['#ffc46b', 0.15],
+          ].forEach(([c, k], i) => {
+            g.fillStyle = c;
+            g.beginPath();
+            g.arc(W / 2, sy, sr * k * (1 + pulse * (0.03 + i * 0.03)), 0, 7);
+            g.fill();
+          });
+          g.restore();
+          tow.forEach((bs, l) =>
+            bs.forEach((b, i) => {
+              const rows = Math.max(4, Math.round(b.h / 9)),
+                rh = b.h / rows,
+                lit = Math.round(rows * clamp(shown[l] * (1 + pulse * 0.12 * (i % 2 ? 1 : -1)), 0, 1)),
+                top = b.h * 0.12 + b.h * 0.88 * shown[l];
+              g.fillStyle = '#1c0a33';
+              g.globalAlpha = 0.35;
+              g.fillRect(b.x, hy - b.h, b.w, b.h);
+              g.globalAlpha = 1;
+              g.fillRect(b.x, hy - top, b.w, top);
+              g.fillStyle = LANES[l].c;
+              for (let r = 0; r < lit; r++) {
+                g.globalAlpha = 0.55 + (0.45 * r) / rows;
+                g.fillRect(b.x + 2, hy - (r + 1) * rh + 2, b.w - 4, rh - 3);
+              }
+              g.globalAlpha = 1;
+            }),
+          );
+          g.fillStyle = '#ffb0dc';
+          g.fillRect(0, hy - 1, W, 2);
+          // pálya
+          const pe = Math.max(1.2, (H - hy) / (by - hy) + 0.02);
+          quad(0, 4, 0.02, pe, '#12061fe0');
+          for (let i = 0; i < 4; i++) {
+            const a = clamp(1 - (P - press[i]) / 180, 0, 1);
+            g.globalAlpha = 0.07 + 0.1 * shown[i] + a * 0.35;
+            quad(i, i + 1, 0.05, pe, LANES[i].c);
+          }
+          g.globalAlpha = 1;
+          if (song.steady !== false) {
+            const b0 = Math.ceil((t - song.off) / beat - 1);
+            for (let b = b0; b < b0 + 12; b++) {
+              const z = (b * beat + song.off - t) / ap;
+              if (z > 1.3 || z < -0.1) continue;
+              const p = proj(z);
+              g.globalAlpha = b % 4 ? 0.2 : 0.55;
+              quad(0, 4, p, p + 0.006 + 0.008 * p, '#d9a8ff');
+            }
+            g.globalAlpha = 1;
+          }
+          g.strokeStyle = '#8a5bc4';
+          g.lineWidth = 1.5;
+          for (let i = 0; i <= 4; i++) {
+            g.beginPath();
+            g.moveTo(X(i, 0.03), Y(0.03));
+            g.lineTo(X(i, pe), Y(pe));
+            g.stroke();
+          }
+          // célvonal
+          for (let i = 0; i < 4; i++) {
+            const a = clamp(1 - (P - press[i]) / 180, 0, 1),
+              x = X(i + 0.5, 1),
+              w = (half / 2) * 0.84;
+            g.fillStyle = '#12061f';
+            g.strokeStyle = LANES[i].c;
+            g.lineWidth = 3;
+            g.beginPath();
+            g.roundRect(x - w / 2, by - 14, w, 28, 14);
+            g.fill();
+            g.globalAlpha = 0.25 + a * 0.75;
+            g.fillStyle = LANES[i].c;
+            if (a > 0) g.fill();
+            g.globalAlpha = 1;
+            g.stroke();
+            if (mode != 'menu') {
+              g.fillStyle = '#fbf1ff';
+              g.textAlign = 'center';
+              g.font = '700 15px "Chakra Petch",sans-serif';
+              g.fillText(lname(i), x, by + 44, half / 2 - 6);
+              if (fine) {
+                g.fillStyle = '#cdb5e6';
+                g.fillText(KEYS[i].toUpperCase(), x, by + 64);
+              }
+            }
+          }
+          // hangjegyek, hátulról előre; előbb a tartott hangok szalagjai
+          let e = head;
+          while (e < notes.length && notes[e].t < t + ap * 1.25) e++;
+          /** tail: Egy tartott hang szalagja. */
+          const tail = (n, on) => {
+            const z0 = on ? 0 : (n.t - t) / ap,
+              z1 = Math.min(1.25, (n.t + n.d - t) / ap);
+            if (z1 <= z0 || z1 < -0.1) return;
+            const p0 = proj(z0),
+              p1 = proj(z1),
+              u = n.lane + 0.5,
+              c = LANES[n.lane].c;
+            g.globalAlpha = n.s == 2 || n.bad ? 0.15 : on ? 0.85 : 0.5;
+            quad(u - 0.27, u + 0.27, p1, p0, c);
+            g.globalAlpha *= 0.8;
+            quad(u - 0.06, u + 0.06, p1, p0, '#fff');
+            g.globalAlpha = 1;
+            if (!on && !n.s && game && (mem.hs || 0) < 4 && z0 < 0.6) {
+              g.fillStyle = '#fff';
+              g.textAlign = 'center';
+              g.font = `700 ${10 + 12 * p0}px "Chakra Petch",sans-serif`;
+              g.fillText('Hold', X(u, p0), Y(p0) + 32 * p0 + 10);
+            }
+          };
+          for (let i = e - 1; i >= Math.max(0, head - 4); i--) if (notes[i].d && notes[i].s != 1) tail(notes[i], false);
+          for (const n of held) if (n) tail(n, true);
+          for (let i = e - 1; i >= Math.max(0, head - 4); i--) {
+            const n = notes[i];
+            if (n.s == 1) continue;
+            const z = (n.t - t) / ap;
+            if (z < -0.16) continue;
+            const p = proj(z),
+              x = X(n.lane + 0.5, p),
+              y = Y(p),
+              w = (half / 2) * 0.84 * p,
+              h = 26 * p;
+            g.globalAlpha = n.s == 2 ? 0.25 : clamp((1.25 - z) * 5, 0, 1);
+            g.fillStyle = '#0b0314';
+            g.beginPath();
+            g.roundRect(x - w / 2, y - h / 2 + 5 * p, w, h, h / 2);
+            g.fill();
+            g.fillStyle = LANES[n.lane].c;
+            g.beginPath();
+            g.roundRect(x - w / 2, y - h / 2, w, h, h / 2);
+            g.fill();
+            g.fillStyle = '#ffffffc8';
+            g.beginPath();
+            g.roundRect(x - w * 0.38, y - h * 0.32, w * 0.76, h * 0.24, h * 0.12);
+            g.fill();
+          }
+          g.globalAlpha = 1;
+          fx = fx.filter((f) => P - f.t < 420);
+          for (const f of fx) {
+            const k = (P - f.t) / 420,
+              x = X(f.l + 0.5, 1);
+            g.globalAlpha = 1 - k;
+            g.strokeStyle = g.fillStyle = LANES[f.l].c;
+            g.lineWidth = 4 * (1 - k);
+            g.beginPath();
+            g.ellipse(x, by, half * 0.2 + k * half * 0.2, 14 + k * 26, 0, 0, 7);
+            g.stroke();
+            for (const [a, v] of f.p)
+              g.fillRect(
+                x + Math.cos(a) * v * 80 * k - 3,
+                by + Math.sin(a) * v * 70 * k - 50 * k * (1 - k) - 3,
+                6 * (1 - k) + 1,
+                6 * (1 - k) + 1,
+              );
+          }
+          g.globalAlpha = 1;
+          if (word && game) {
+            const a = word.t > P ? 1 : clamp(1 - (P - word.t - 250) / 250, 0, 1);
+            g.globalAlpha = a;
+            g.textAlign = 'center';
+            g.font = `800 ${word.t > P ? 72 : 28}px Tektur,sans-serif`;
+            g.lineWidth = 6;
+            g.strokeStyle = '#160826';
+            g.strokeText(word.s, W / 2, hy + (by - hy) * 0.2);
+            g.fillStyle = word.c;
+            g.fillText(word.s, W / 2, hy + (by - hy) * 0.2);
+            g.globalAlpha = 1;
+          }
+          if (mode == 'play' && t < 0 && head == 0) {
+            g.textAlign = 'center';
+            g.font = '800 28px Tektur,sans-serif';
+            g.fillStyle = '#fff';
+            g.fillText(
+              !prac.on || !prac.n
+                ? 'Get ready'
+                : prac.up
+                  ? 'Nice! Now ' + Math.round(prac.rate * 100) + '% speed'
+                  : Math.round(prac.last * 100) + '%. Once more',
+              W / 2,
+              hy + (by - hy) * 0.2,
+            );
+          }
+        }
+
+        // ---------- Free jam: szabad dobolás körbe-körbe ----------
+        // hits: {l: sáv, p: hely a körben negyedekben, ahogy játszottad, g: melyik körben vetted fel, b: melyik körtől szóljon vissza}
+        let J = Object.assign({ tr: 'boombap', bpm: 90, bars: 2, sw: 40, ti: 80, bk: 1, hits: [] }, mem.jam || {}),
+          jon = false,
+          jrec = true,
+          jt0 = 0,
+          jq = 0,
+          jS = null,
+          jN = 0,
+          devs = [];
+        /** spb: Egy negyed hossza másodpercben. */
+        const spb = () => 60 / J.bpm,
+          jL = () => J.bars * 4,
+          jsave = () => {
+            mem.jam = J;
+            save();
+          };
+        /** jt: Hol tart a jam, másodpercben. */
+        const jt = () => (jon ? clock() - jt0 - (ac.outputLatency || 0) - mem.off / 1000 : 0);
+        /** cellAt: A rács egy cellájának helye; a swing ugyanúgy számol, mint a DAW. */
+        const cellAt = (z) => {
+          const o = (z >> 1) % 2 ? (J.sw / 100) * 0.165 : 0;
+          return z * 0.25 + (z % 2 ? o / 2 : o);
+        };
+        /** cellOf: A legközelebbi rácscella. */
+        function cellOf(p) {
+          let b = 0,
+            d = 9;
+          const k = Math.round(p * 4);
+          for (let z = Math.max(0, k - 1); z <= k + 1; z++) {
+            const e = Math.abs(cellAt(z) - p);
+            if (e < d) {
+              d = e;
+              b = z;
+            }
+          }
+          return b;
+        }
+        /** playAt: Egy ütés helye a rácsra húzás után. */
+        const playAt = (h) => h.p + ((cellAt(cellOf(h.p)) - h.p) * J.ti) / 100;
+        /** jsong: A jam kísérete a választott stílusból. */
+        function jsong() {
+          const S = SONGS.find((s) => s.id == J.tr) || SONGS[0];
+          jS = { ...S, bpm: J.bpm, drum: 1, ev: [], off: 0, dur: 1e9, en: () => 0.9 };
+          song = jS;
+        }
+        /** roll: A felvett ütések rajza soronként. */
+        function roll() {
+          const L = jL();
+          $('roll').innerHTML =
+            DRUMS.map(
+              (n, l) =>
+                `<div style="--c:${LANES[l].c};--q:${100 / L}%"><span>${n}</span><i>${J.hits
+                  .filter((h) => h.l == l)
+                  .map((h) => `<b style="left:${((playAt(h) % L) / L) * 100}%"></b>`)
+                  .join('')}</i><button data-l="${l}" aria-label="Clear ${n}">Clear</button></div>`,
+            ).join('') + '<div id="jhead" style="display:block;height:auto"></div>';
+          $('jundo').disabled = !J.hits.length;
+          for (let l = 0; l < 4; l++) lv[l] = Math.min(1, J.hits.filter((h) => h.l == l).length / (J.bars * [4, 2, 6, 2][l]));
+        }
+        /** jview: A jam ablak frissítése. */
+        function jview() {
+          $('jtr').innerHTML = SONGS.map((s) => `<option value="${s.id}">${s.s}</option>`).join('');
+          $('jtr').value = J.tr;
+          $('jbk').value = J.bk;
+          for (const [i, k, u] of [
+            ['jbpm', 'bpm', ' BPM'],
+            ['jsw', 'sw', '%'],
+            ['jti', 'ti', '%'],
+          ]) {
+            $(i).value = J[k];
+            $(i + 'v').textContent = J[k] + u;
+          }
+          $('jsum').textContent = SONGS.find((s) => s.id == J.tr).s + ', ' + J.bpm + ' BPM. Change sound and tempo';
+          $('jbars').innerHTML = [1, 2, 4]
+            .map(
+              (n) => `<button data-n="${n}" aria-pressed="${J.bars == n}" aria-label="${n} bar loop">${n}${n == 1 ? ' bar' : ''}</button>`,
+            )
+            .join('');
+          $('jgo').textContent = jon ? 'Stop' : 'Start';
+          $('jrec').setAttribute('aria-pressed', jrec);
+          roll();
+        }
+        /** jsay: Üzenet a jam ablakban. */
+        const jsay = (s) => ($('jmsg').textContent = s);
+        /** openJam: A jam ablak megnyitása. */
+        function openJam() {
+          mode = 'jam';
+          notes = [];
+          head = 0;
+          held = [null, null, null, null];
+          fx = [];
+          word = null;
+          jsong();
+          show('jam');
+          jview();
+          jsay(J.hits.length ? 'Your last beat is still here.' : 'Press Start, then add one drum at a time.');
+        }
+        /** jstart: A jam indítása négy kattanással. */
+        async function jstart() {
+          try {
+            await audio();
+          } catch {}
+          if (mode != 'jam') return;
+          kill();
+          jsong();
+          R = rig(jS);
+          sm = null;
+          jN = Math.max(0, ...J.hits.map((h) => h.g + 1));
+          devs = [];
+          J.hits.forEach((h) => (h.b = 0));
+          jt0 = ac.currentTime + 0.12 + 4 * spb();
+          jq = -4;
+          jon = true;
+          timer = setInterval(jpump, 25);
+          jsay('Four clicks, then play.');
+          jview();
+        }
+        /** jstop: A jam leállítása és mentése. */
+        function jstop() {
+          jon = false;
+          kill();
+          if (J.hits.length) jsay('');
+          jsave();
+          jview();
+        }
+        /** click: Metronómkattanás. */
+        function click(t, hi) {
+          const a = gainN(0, R.out);
+          dec(a.gain, t, hi ? 0.4 : 0.25, 0.05);
+          osc('square', hi ? 1500 : 1000, t, 0.05, a);
+        }
+        /** jpump: A jam ütemezője: metronóm, kíséret és a már felvett ütések. */
+        function jpump() {
+          if (!R || !jon) return;
+          const to = (ac.currentTime + 0.16 - jt0) / spb(),
+            from = jq;
+          if (to <= from) return;
+          jq = to;
+          const at = (b) => Math.max(ac.currentTime, jt0 + b * spb()),
+            L = jL();
+          for (let z = Math.floor(from * 4) - 2; z <= to * 4; z++) {
+            const bar = Math.floor(z / 16),
+              s = z - bar * 16,
+              b = bar * 4 + cellAt(s);
+            if (b < from || b >= to) continue;
+            if (s % 4 == 0 && (b < 0 || J.bk == 0)) click(at(b), s == 0);
+            if (b < 0 || J.bk == 0 || J.bk == 3) continue;
+            const ch = jS.prog[Math.floor(bar / 2) % 4],
+              st = spb() / 4,
+              i = jS.bass.indexOf(s);
+            if (i >= 0) {
+              const k = jS.bi ? jS.bi[i] : 0;
+              voice({ k: 'bass', lane: 1, st, n: jS.root + ch[k % 10] + (k > 9 ? 12 : 0) }, at(b), R, jS);
+            }
+            if (J.bk == 2 && jS.stab.includes(s)) voice({ k: 'chord', lane: 2, st, n: ch.map((x) => jS.root + 24 + x) }, at(b), R, jS);
+          }
+          for (const h of J.hits) {
+            const p = playAt(h);
+            for (let k = Math.ceil((from - p) / L); p + k * L < to; k++)
+              if (k >= Math.max(0, h.b)) voice({ k: DKEY[h.l], bus: 0, v: 0.9 }, at(p + k * L), R, jS);
+          }
+        }
+        /** jtap: Ütés egy párnán: megszólal, és felvételkor bekerül a körbe. */
+        function jtap(l, stamp) {
+          press[l] = performance.now();
+          lv[l] = Math.min(1, lv[l] + 0.12);
+          const el = $('pads').children[l];
+          el.classList.add('hit');
+          setTimeout(() => el.classList.remove('hit'), 90);
+          if (!jon) {
+            audio()
+              .then(() => {
+                if (mode != 'jam') return;
+                if (!R) {
+                  jsong();
+                  R = rig(jS);
+                }
+                voice({ k: DKEY[l], bus: 0 }, ac.currentTime, R, jS);
+              })
+              .catch(() => {});
+            return;
+          }
+          const now = jt() - clamp((performance.now() - stamp) / 1000, 0, 0.1);
+          voice({ k: DKEY[l], bus: 0 }, ac.currentTime, R, jS);
+          let b = now / spb();
+          if (!jrec || b < -0.3) return;
+          const L = jL();
+          let k = Math.floor(b / L);
+          const p = b - k * L;
+          const pz = cellOf(p);
+          devs.push((p - cellAt(pz)) * spb() * 1000);
+          if (devs.length > 24) devs.shift();
+          if (J.hits.some((h) => h.l == l && Math.min(Math.abs(h.p - p), L - Math.abs(h.p - p)) < 0.11)) return;
+          const h = { l, p, g: jN + Math.max(0, k) };
+          h.b = k + 1;
+          J.hits.push(h);
+          roll();
+          if (devs.length >= 8) {
+            const m = devs.reduce((a, x) => a + x) / devs.length;
+            jsay(
+              Math.abs(m) < 12
+                ? 'Right on the beat.'
+                : `You play about ${Math.round(Math.abs(m))} ms ${m < 0 ? 'early' : 'late'} on average.`,
+            );
+          }
+        }
+        /** jamFrame: A lejátszófej és a visszaszámlálás frissítése. */
+        function jamFrame(t) {
+          if (!jon) return;
+          const L = jL(),
+            b = t / spb();
+          $('jhead')?.style.setProperty('--x', (b < 0 ? 0 : ((b % L) / L) * 100) + '%');
+          if (b < 0) jsay('Count-in: ' + Math.min(4, Math.floor(b) + 5));
+          else if ($('jmsg').textContent.startsWith('Count-in'))
+            jsay(jrec ? 'Recording. Every loop adds to the beat.' : 'Playing. Recording is off.');
+        }
+        /** jcode: A DAW-nak szánt kód; egy cellába eső két cin-ütés pörgés lesz. */
+        function jcode() {
+          const n = J.bars * 16,
+            Rw = DRUMS.map(() => Array(n).fill(0));
+          for (const h of J.hits) {
+            const z = cellOf(h.p) % n;
+            Rw[h.l][z] = Rw[h.l][z] && h.l == 2 ? 3 : 1;
+          }
+          return ['PULSE1', J.bpm, J.sw, J.bars, ...Rw.map((a) => a.join(''))].join(';');
+        }
+        /** jtempo: Élő tempóváltás: a kör ugyanott folytatódik. */
+        function jtempo(v) {
+          if (jon) {
+            const b = (ac.currentTime - jt0) / spb();
+            J.bpm = v;
+            jt0 = ac.currentTime - b * spb();
+          } else J.bpm = v;
+        }
+        $('pads').innerHTML = DRUMS.map(
+          (n, l) => `<button style="--c:${LANES[l].c}" data-l="${l}">${n}${fine ? '<br>' + KEYS[l].toUpperCase() : ''}</button>`,
+        ).join('');
+        $('pads').addEventListener('pointerdown', (e) => {
+          const b = e.target.closest('button');
+          if (b) {
+            e.preventDefault();
+            jtap(+b.dataset.l, e.timeStamp);
+          }
+        });
+        $('pads').addEventListener('contextmenu', (e) => e.preventDefault());
+        $('jgo').onclick = () => (jon ? jstop() : jstart());
+        $('jback').onclick = () => {
+          if (jon) jstop();
+          kill();
+          mode = 'menu';
+          menu();
+          demo();
+          show('menu');
+        };
+        $('jrec').onclick = () => {
+          jrec = !jrec;
+          jview();
+          jsay(jrec ? 'Recording is on.' : 'Recording is off. You can play along freely.');
+        };
+        $('jundo').onclick = () => {
+          const g = Math.max(...J.hits.map((h) => h.g));
+          J.hits = J.hits.filter((h) => h.g != g);
+          jsave();
+          roll();
+          jsay('Removed the hits from your last loop.');
+        };
+        $('roll').onclick = (e) => {
+          const l = e.target.dataset.l;
+          if (l != null) {
+            J.hits = J.hits.filter((h) => h.l != l);
+            jsave();
+            roll();
+            jsay(DRUMS[l] + ' cleared.');
+          }
+        };
+        $('jclr').onclick = () => {
+          J.hits = [];
+          jsave();
+          roll();
+          jsay('All drums cleared.');
+        };
+        $('jbars').onclick = (e) => {
+          const n = +e.target.dataset.n;
+          if (!n || n == J.bars) return;
+          const o = J.bars;
+          if (n < o) J.hits = J.hits.filter((h) => h.p < n * 4);
+          else {
+            const H = [...J.hits];
+            for (let k = 1; k < n / o; k++) J.hits.push(...H.map((h) => ({ ...h, p: h.p + k * o * 4 })));
+          }
+          J.bars = n;
+          J.hits.forEach((h) => (h.b = 0));
+          jsave();
+          jview();
+        };
+        $('jbpm').oninput = (e) => {
+          jtempo(+e.target.value);
+          jview();
+          jsave();
+        };
+        $('jsw').oninput = (e) => {
+          J.sw = +e.target.value;
+          jview();
+          jsave();
+        };
+        $('jti').oninput = (e) => {
+          J.ti = +e.target.value;
+          jview();
+          jsave();
+        };
+        $('jbk').onchange = (e) => {
+          J.bk = +e.target.value;
+          jsave();
+        };
+        $('jtr').onchange = (e) => {
+          J.tr = e.target.value;
+          const S = SONGS.find((s) => s.id == J.tr);
+          J.sw = S.sw ? 40 : 0;
+          jtempo(S.bpm);
+          const was = jon;
+          if (was) {
+            clearInterval(timer);
+            const old = R;
+            R = null;
+            old.out.gain.setTargetAtTime(0, ac.currentTime, 0.03);
+            setTimeout(() => {
+              old.out.disconnect();
+              old.comp.disconnect();
+            }, 300);
+          }
+          jsong();
+          if (was) {
+            R = rig(jS);
+            timer = setInterval(jpump, 25);
+          } else if (R) kill();
+          jview();
+          jsave();
+        };
+        $('jcopy').onclick = async () => {
+          if (!J.hits.length) return jsay('Record a beat first.');
+          const c = jcode();
+          $('jcode').value = c;
+          try {
+            await navigator.clipboard.writeText(c);
+            $('jcode').hidden = true;
+            jsay('Copied. In the DAW open Nulláról and paste it under “Ritmus a Pulse-ból”.');
+          } catch {
+            $('jcode').hidden = false;
+            $('jcode').focus();
+            $('jcode').select();
+            jsay('Select and copy this code, then paste it in the DAW.');
+          }
+        };
+
+        // ---------- Menü és vezérlés ----------
+        /** say: Üzenet a menüben. */
+        function say(s) {
+          $('msg').hidden = !s;
+          $('msg').textContent = s || '';
+        }
+        /** menu: A menü kirajzolása. */
+        function menu() {
+          $('tracks').innerHTML = list
+            .map(
+              (s) =>
+                `<button data-id="${s.id}" aria-pressed="${mem.tr == s.id}"><b>${s.n}</b><small>${s.s}, ${s.bpm} BPM, ${len(s.dur)}</small><em>${mem.best[bkey(s.id)] ? 'Best<br>' + fmt(mem.best[bkey(s.id)]) : ''}</em></button>`,
+            )
+            .join('');
+          $('modes').innerHTML = ['Build', 'Drums', 'Free jam']
+            .map((n, i) => `<button data-m="${i}" aria-pressed="${mem.dm == i}">${n}</button>`)
+            .join('');
+          $('tag').textContent = mem.dm ? 'The music plays. You are the drummer.' : 'Hit the beat and build the track yourself.';
+          $('diffs').innerHTML = DIFFS.map((d, i) => `<button data-d="${i}" aria-pressed="${mem.di == i}">${d.n}</button>`).join('');
+          const f = document.querySelector('label.file');
+          f.style.background = mem.tr == 'own' ? '#6b2f9e' : '';
+        }
+        $('tracks').onclick = (e) => {
+          const b = e.target.closest('button');
+          if (b) {
+            mem.tr = b.dataset.id;
+            save();
+            say('');
+            menu();
+            demo();
+          }
+        };
+        $('modes').onclick = (e) => {
+          const b = e.target.closest('button');
+          if (b) {
+            if (b.dataset.m == 2) return openJam();
+            mem.dm = +b.dataset.m;
+            save();
+            say('');
+            menu();
+            demo();
+          }
+        };
+        $('diffs').onclick = (e) => {
+          const b = e.target.closest('button');
+          if (b) {
+            mem.di = +b.dataset.d;
+            save();
+            menu();
+            demo();
+          }
+        };
+        /** load: Saját hangfájl betöltése és elemzése. */
+        async function load(f) {
+          if (!f || mode != 'menu') return;
+          mode = 'load';
+          $('play').disabled = true;
+          say('Reading your music…');
+          try {
+            audio().catch(() => {});
+            const buf = await ac.decodeAudioData(await f.arrayBuffer());
+            if (buf.duration > 900) throw { m: 'This is over 15 minutes long. Choose a shorter track.' };
+            if (buf.duration < 10) throw { m: 'This is under 10 seconds long. Choose a longer track.' };
+            const oc = new OfflineAudioContext(1, Math.ceil(buf.duration * 22050), 22050),
+              s = oc.createBufferSource();
+            s.buffer = buf;
+            s.connect(oc.destination);
+            s.start();
+            const x = (await oc.startRendering()).getChannelData(0),
+              a = await analyze(x, 22050, (k) => say('Building level: ' + Math.round(k * 100) + '%'));
+            if (a.cands.length < 20) throw { m: 'Not enough beats found in this track to build a level. Try another one.' };
+            own = { id: 'own', n: f.name.replace(/\.[^.]+$/, ''), buf, ...a };
+            own.dr = { ...own, cands: drumCands(a.cands), drum: 1 };
+            mem.tr = 'own';
+            $('fname').textContent = own.n;
+            $('finfo').textContent =
+              (a.steady ? 'About ' + Math.round(a.bpm) + ' BPM, ' : 'Variable tempo, ') + len(a.dur) + '. Tap to choose another file';
+            say(a.steady ? '' : 'The tempo isn’t steady, so the level may be less accurate.');
+          } catch (e) {
+            say(e.m || 'Couldn’t open this file. Try an MP3 or WAV.');
+          }
+          mode = 'menu';
+          $('play').disabled = false;
+          menu();
+          demo();
+        }
+        $('file').onchange = (e) => {
+          load(e.target.files[0]);
+          e.target.value = '';
+        };
+        addEventListener('dragover', (e) => e.preventDefault());
+        addEventListener('drop', (e) => {
+          e.preventDefault();
+          load(e.dataTransfer.files[0]);
+        });
+        $('play').onclick = $('again2').onclick = () => {
+          prac.on = false;
+          start();
+        };
+        $('again1').onclick = start;
+        $('pause').onclick = pause;
+        $('resume').onclick = resume;
+        $('quit1').onclick = $('quit2').onclick = quit;
+        cv.addEventListener('pointerdown', (e) => {
+          e.preventDefault();
+          const l = clamp(Math.floor((e.clientX - (W / 2 - half)) / (half / 2)), 0, 3);
+          ptr.set(e.pointerId, l);
+          tap(l, e.timeStamp);
+        });
+        for (const k of ['pointerup', 'pointercancel'])
+          addEventListener(k, (e) => {
+            const l = ptr.get(e.pointerId);
+            if (l === undefined) return;
+            ptr.delete(e.pointerId);
+            if (![...ptr.values()].includes(l)) lift(l, e.timeStamp);
+          });
+        addEventListener('keyup', (e) => {
+          const l = KEYS.indexOf(e.key.toLowerCase());
+          if (l >= 0) lift(l, e.timeStamp);
+        });
+        /** openPrac: A gyakorló ablak megnyitása. */
+        function openPrac(sec) {
+          const b = cur();
+          prac.on = false;
+          prac.sec = sec;
+          prac.n = 0;
+          $('pname').textContent = b.n + ', ' + DIFFS[mem.di].n + (b.drum ? ', drums only' : '');
+          $('psec').innerHTML =
+            '<option value="-1">Whole track</option>' +
+            sections(b)
+              .map(([n, x, y], i) => `<option value="${i}">${n}, ${len(x)} to ${len(y)}</option>`)
+              .join('');
+          $('psec').value = sec;
+          $('prate').value = prac.rate * 100;
+          $('pratev').textContent = Math.round(prac.rate * 100) + '%';
+          $('pauto').checked = prac.auto;
+          $('pmsg').textContent = '';
+          mode = 'menu';
+          menu();
+          demo();
+          show('practice');
+        }
+        $('openprac').onclick = () => openPrac(prac.sec < sections(cur()).length ? prac.sec : -1);
+        $('drill').onclick = () => openPrac(hard);
+        $('psec').onchange = (e) => (prac.sec = +e.target.value);
+        $('prate').oninput = (e) => {
+          prac.rate = +e.target.value / 100;
+          $('pratev').textContent = e.target.value + '%';
+        };
+        $('pauto').onchange = (e) => (prac.auto = e.target.checked);
+        $('pstart').onclick = () => {
+          prac.on = true;
+          prac.n = 0;
+          start();
+        };
+        $('pback').onclick = () => {
+          if (!starting) show('menu');
+        };
+        cv.addEventListener('contextmenu', (e) => e.preventDefault());
+        addEventListener('keydown', (e) => {
+          if (mode == 'jam') {
+            const l = KEYS.indexOf(e.key.toLowerCase());
+            if (l >= 0 && !e.repeat) {
+              e.preventDefault();
+              jtap(l, e.timeStamp);
+            } else if (e.key == ' ' && !/BUTTON|SELECT|SUMMARY/.test(e.target.tagName)) {
+              e.preventDefault();
+              $('jgo').click();
+            }
+            return;
+          }
+          if (e.key == 'Escape') {
+            if (mode == 'play' || mode == 'count') pause();
+            else if (mode == 'pause') resume();
+            return;
+          }
+          const l = KEYS.indexOf(e.key.toLowerCase());
+          if (l >= 0 && !e.repeat && mode == 'play') {
+            e.preventDefault();
+            tap(l, e.timeStamp);
+          }
+        });
+        document.addEventListener('visibilitychange', () => {
+          if (document.hidden) {
+            if (jon) jstop();
+            pause();
+          }
+        });
+        addEventListener('blur', () => {
+          if (mode == 'play') pause();
+        });
+
+        // Késleltetésmérés: a koppintások és a kattanások közti eltérés mediánja
+        let calT = 0,
+          calS = 0,
+          calN = 0,
+          taps = null;
+        /** setv: Az időzítés csúszkáinak frissítése. */
+        function setv() {
+          $('off').value = mem.off;
+          $('offv').textContent = mem.off + ' ms';
+          $('spd').value = mem.spd;
+          $('spdv').textContent = mem.spd;
+        }
+        /** stopCal: A késleltetésmérés leállítása. */
+        function stopCal() {
+          clearInterval(calT);
+          taps = null;
+          $('cal').textContent = 'Start timing test';
+        }
+        $('openset').onclick = () => {
+          setv();
+          show('settings');
+        };
+        $('closeset').onclick = () => {
+          stopCal();
+          save();
+          show('menu');
+        };
+        $('off').oninput = (e) => {
+          mem.off = +e.target.value;
+          setv();
+          save();
+        };
+        $('spd').oninput = (e) => {
+          mem.spd = +e.target.value;
+          setv();
+          save();
+        };
+        $('cal').addEventListener('click', async () => {
+          if (taps) return;
+          await audio();
+          taps = [];
+          calS = ac.currentTime + 0.4;
+          calN = 0;
+          sm = null;
+          $('cal').textContent = 'Tap here on each click';
+          $('calt').textContent = '10 taps to go';
+          calT = setInterval(() => {
+            while (calS + calN * 0.6 < ac.currentTime + 0.2) {
+              const a = gainN(0, ac.destination),
+                t = calS + calN++ * 0.6;
+              env(a.gain, t, 0.5, 0.06);
+              osc('square', 1100, t, 0.06, a);
+            }
+          }, 50);
+        });
+        /** calTap: Egy koppintás a mérésben; a végén a középső eltérés lesz a késleltetés. */
+        function calTap(stamp) {
+          const t = clock() - calS - (ac.outputLatency || 0) - clamp((performance.now() - stamp) / 1000, 0, 0.1);
+          if (t < -0.1) return;
+          let d = ((t % 0.6) + 0.6) % 0.6;
+          if (d > 0.42) d -= 0.6;
+          taps.push(d * 1000);
+          const r = 10 - taps.length;
+          $('calt').textContent = r > 0 ? `Taps to go: ${r}` : '';
+          if (r <= 0) {
+            const s = taps.slice(2).sort((a, b) => a - b);
+            mem.off = clamp(Math.round(s[4] / 5) * 5, -150, 400);
+            save();
+            setv();
+            stopCal();
+            $('calt').textContent = 'Done. Measured delay: ' + mem.off + ' ms.';
+          }
+        }
+        $('cal').addEventListener('pointerdown', (e) => {
+          if (taps) calTap(e.timeStamp);
+        });
+        $('cal').addEventListener('keydown', (e) => {
+          if (taps && !e.repeat && (e.key == ' ' || e.key == 'Enter')) {
+            e.preventDefault();
+            calTap(e.timeStamp);
+          }
+        });
+
+        addEventListener('resize', size);
+        size();
+        menu();
+        demo();
+        show('menu');
+        document.querySelector('#tracks [aria-pressed=true]')?.scrollIntoView({ block: 'center' });
+        requestAnimationFrame(draw);
+      }
+    </script>
+  </body>
+</html>
