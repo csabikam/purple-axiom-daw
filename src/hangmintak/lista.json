@@ -1,0 +1,459 @@
+{
+ "zong": [
+  "Zongora",
+  [
+   {
+    "fajl": "zong_00.mp3",
+    "gyokhang": 39.95,
+    "hangero": 1,
+    "hurok": null
+   },
+   {
+    "fajl": "zong_01.mp3",
+    "gyokhang": 46.11,
+    "hangero": 1,
+    "hurok": null
+   },
+   {
+    "fajl": "zong_02.mp3",
+    "gyokhang": 52,
+    "hangero": 1,
+    "hurok": null
+   },
+   {
+    "fajl": "zong_03.mp3",
+    "gyokhang": 57.88,
+    "hangero": 1,
+    "hurok": null
+   },
+   {
+    "fajl": "zong_04.mp3",
+    "gyokhang": 61.97,
+    "hangero": 1,
+    "hurok": null
+   },
+   {
+    "fajl": "zong_05.mp3",
+    "gyokhang": 65.97,
+    "hangero": 1,
+    "hurok": null
+   },
+   {
+    "fajl": "zong_06.mp3",
+    "gyokhang": 69.97,
+    "hangero": 1,
+    "hurok": null
+   },
+   {
+    "fajl": "zong_07.mp3",
+    "gyokhang": 73.99,
+    "hangero": 1,
+    "hurok": null
+   },
+   {
+    "fajl": "zong_08.mp3",
+    "gyokhang": 79.97,
+    "hangero": 1,
+    "hurok": null
+   },
+   {
+    "fajl": "zong_09.mp3",
+    "gyokhang": 86.02,
+    "hangero": 1,
+    "hurok": null
+   },
+   {
+    "fajl": "zong_10.mp3",
+    "gyokhang": 93.98,
+    "hangero": 1.2,
+    "hurok": null
+   }
+  ]
+ ],
+ "epiano": [
+  "Elektromos zongora",
+  [
+   {
+    "fajl": "epiano_00.mp3",
+    "gyokhang": 35.99,
+    "hangero": 1,
+    "hurok": null
+   },
+   {
+    "fajl": "epiano_01.mp3",
+    "gyokhang": 43.98,
+    "hangero": 1,
+    "hurok": null
+   },
+   {
+    "fajl": "epiano_02.mp3",
+    "gyokhang": 51.99,
+    "hangero": 1,
+    "hurok": null
+   },
+   {
+    "fajl": "epiano_03.mp3",
+    "gyokhang": 59.99,
+    "hangero": 1,
+    "hurok": null
+   },
+   {
+    "fajl": "epiano_04.mp3",
+    "gyokhang": 67.99,
+    "hangero": 1,
+    "hurok": null
+   },
+   {
+    "fajl": "epiano_05.mp3",
+    "gyokhang": 75.99,
+    "hangero": 1,
+    "hurok": null
+   },
+   {
+    "fajl": "epiano_06.mp3",
+    "gyokhang": 83.99,
+    "hangero": 1,
+    "hurok": null
+   }
+  ]
+ ],
+ "vibra": [
+  "Vibrafon",
+  [
+   {
+    "fajl": "vibra_00.mp3",
+    "gyokhang": 53.01,
+    "hangero": 1,
+    "hurok": null
+   },
+   {
+    "fajl": "vibra_01.mp3",
+    "gyokhang": 60,
+    "hangero": 1,
+    "hurok": null
+   },
+   {
+    "fajl": "vibra_02.mp3",
+    "gyokhang": 67,
+    "hangero": 1,
+    "hurok": null
+   },
+   {
+    "fajl": "vibra_03.mp3",
+    "gyokhang": 74,
+    "hangero": 1,
+    "hurok": null
+   },
+   {
+    "fajl": "vibra_04.mp3",
+    "gyokhang": 81,
+    "hangero": 1,
+    "hurok": null
+   },
+   {
+    "fajl": "vibra_05.mp3",
+    "gyokhang": 88,
+    "hangero": 1,
+    "hurok": null
+   }
+  ]
+ ],
+ "marim": [
+  "Marimba",
+  [
+   {
+    "fajl": "marim_00.mp3",
+    "gyokhang": 48.02,
+    "hangero": 1,
+    "hurok": null
+   },
+   {
+    "fajl": "marim_01.mp3",
+    "gyokhang": 55,
+    "hangero": 1,
+    "hurok": null
+   },
+   {
+    "fajl": "marim_02.mp3",
+    "gyokhang": 65,
+    "hangero": 1,
+    "hurok": null
+   },
+   {
+    "fajl": "marim_03.mp3",
+    "gyokhang": 72.05,
+    "hangero": 1,
+    "hurok": null
+   },
+   {
+    "fajl": "marim_04.mp3",
+    "gyokhang": 78.98,
+    "hangero": 1,
+    "hurok": null
+   },
+   {
+    "fajl": "marim_05.mp3",
+    "gyokhang": 88.98,
+    "hangero": 1,
+    "hurok": null
+   },
+   {
+    "fajl": "marim_06.mp3",
+    "gyokhang": 95.98,
+    "hangero": 1,
+    "hurok": null
+   }
+  ]
+ ],
+ "kalim": [
+  "Kalimba",
+  [
+   {
+    "fajl": "kalim_00.mp3",
+    "gyokhang": 58.92,
+    "hangero": 1.25,
+    "hurok": null
+   },
+   {
+    "fajl": "kalim_01.mp3",
+    "gyokhang": 66.17,
+    "hangero": 1,
+    "hurok": null
+   },
+   {
+    "fajl": "kalim_02.mp3",
+    "gyokhang": 73.2,
+    "hangero": 1,
+    "hurok": null
+   },
+   {
+    "fajl": "kalim_03.mp3",
+    "gyokhang": 78.36,
+    "hangero": 1,
+    "hurok": null
+   },
+   {
+    "fajl": "kalim_04.mp3",
+    "gyokhang": 83.52,
+    "hangero": 1.94,
+    "hurok": null
+   }
+  ]
+ ],
+ "harfa": [
+  "Hárfa",
+  [
+   {
+    "fajl": "harfa_00.mp3",
+    "gyokhang": 37.88,
+    "hangero": 1,
+    "hurok": null
+   },
+   {
+    "fajl": "harfa_01.mp3",
+    "gyokhang": 44.94,
+    "hangero": 1,
+    "hurok": null
+   },
+   {
+    "fajl": "harfa_02.mp3",
+    "gyokhang": 51.94,
+    "hangero": 1,
+    "hurok": null
+   },
+   {
+    "fajl": "harfa_03.mp3",
+    "gyokhang": 58.86,
+    "hangero": 1,
+    "hurok": null
+   },
+   {
+    "fajl": "harfa_04.mp3",
+    "gyokhang": 64.99,
+    "hangero": 1,
+    "hurok": null
+   },
+   {
+    "fajl": "harfa_05.mp3",
+    "gyokhang": 71.89,
+    "hangero": 1,
+    "hurok": null
+   },
+   {
+    "fajl": "harfa_06.mp3",
+    "gyokhang": 78.96,
+    "hangero": 1,
+    "hurok": null
+   },
+   {
+    "fajl": "harfa_07.mp3",
+    "gyokhang": 85.93,
+    "hangero": 1,
+    "hurok": null
+   }
+  ]
+ ],
+ "vonos": [
+  "Vonósok",
+  [
+   {
+    "fajl": "vonos_00.mp3",
+    "gyokhang": 36.03,
+    "hangero": 1,
+    "hurok": [
+     1,
+     3.54
+    ]
+   },
+   {
+    "fajl": "vonos_01.mp3",
+    "gyokhang": 42.98,
+    "hangero": 1,
+    "hurok": [
+     1,
+     3.54
+    ]
+   },
+   {
+    "fajl": "vonos_02.mp3",
+    "gyokhang": 50.2,
+    "hangero": 1,
+    "hurok": [
+     1,
+     3.54
+    ]
+   },
+   {
+    "fajl": "vonos_03.mp3",
+    "gyokhang": 55,
+    "hangero": 1,
+    "hurok": [
+     1,
+     3.54
+    ]
+   },
+   {
+    "fajl": "vonos_04.mp3",
+    "gyokhang": 61.99,
+    "hangero": 1,
+    "hurok": [
+     1,
+     3.54
+    ]
+   },
+   {
+    "fajl": "vonos_05.mp3",
+    "gyokhang": 68.94,
+    "hangero": 1,
+    "hurok": [
+     1,
+     3.54
+    ]
+   },
+   {
+    "fajl": "vonos_06.mp3",
+    "gyokhang": 76.05,
+    "hangero": 1,
+    "hurok": [
+     1,
+     3.54
+    ]
+   },
+   {
+    "fajl": "vonos_07.mp3",
+    "gyokhang": 83.03,
+    "hangero": 1,
+    "hurok": [
+     1,
+     3.54
+    ]
+   }
+  ]
+ ],
+ "fuvola": [
+  "Igazi fuvola",
+  [
+   {
+    "fajl": "fuvola_00.mp3",
+    "gyokhang": 59.96,
+    "hangero": 1,
+    "hurok": [
+     1,
+     2.94
+    ]
+   },
+   {
+    "fajl": "fuvola_01.mp3",
+    "gyokhang": 63.97,
+    "hangero": 1,
+    "hurok": [
+     1,
+     2.94
+    ]
+   },
+   {
+    "fajl": "fuvola_02.mp3",
+    "gyokhang": 68.99,
+    "hangero": 1,
+    "hurok": [
+     1,
+     2.94
+    ]
+   },
+   {
+    "fajl": "fuvola_03.mp3",
+    "gyokhang": 72.01,
+    "hangero": 1,
+    "hurok": [
+     1,
+     2.94
+    ]
+   },
+   {
+    "fajl": "fuvola_04.mp3",
+    "gyokhang": 75.98,
+    "hangero": 1,
+    "hurok": [
+     1,
+     2.94
+    ]
+   },
+   {
+    "fajl": "fuvola_05.mp3",
+    "gyokhang": 81,
+    "hangero": 1,
+    "hurok": [
+     1,
+     2.94
+    ]
+   },
+   {
+    "fajl": "fuvola_06.mp3",
+    "gyokhang": 83.88,
+    "hangero": 1,
+    "hurok": [
+     1,
+     2.94
+    ]
+   },
+   {
+    "fajl": "fuvola_07.mp3",
+    "gyokhang": 88.04,
+    "hangero": 1,
+    "hurok": [
+     1,
+     2.94
+    ]
+   },
+   {
+    "fajl": "fuvola_08.mp3",
+    "gyokhang": 93.06,
+    "hangero": 1,
+    "hurok": [
+     1,
+     2.94
+    ]
+   }
+  ]
+ ]
+}

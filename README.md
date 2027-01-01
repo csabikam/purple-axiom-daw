@@ -51,7 +51,33 @@ A Claude-ban futó változat a betöltött MIDI-csomagokat, az ötleteket és a 
 
 ## A kód felépítése
 
-Minden az `index.html` fájlban van: felül a stílusok (CSS), középen a felület (HTML), alul a program (JavaScript). Minden elnevezett funkció előtt magyar komment mondja meg, mit csinál. Keresd a `/** név: leírás */` sorokat.
+A forrás a `src` mappában van, ebből egy parancs készíti el az egyetlen fájlból álló appot:
+
+```
+node build.mjs
+```
+
+Más nem kell hozzá, csak Node.js. Az `index.html` ennek az eredménye, ezért azt ne szerkeszd közvetlenül.
+
+- `src/felulet.html`: a felület
+- `src/stilus.css`: a stílusok
+- `src/js`: a program témák szerint, 66 fájlban. A sorszám a betöltési sorrend, és számít: a fájlok egyetlen közös programmá állnak össze, ezért nem önálló modulok.
+- `src/hangmintak`: az igazi hangszerek felvételei, a `lista.json` tartalmazza a hangmagasságukat és a hangerejüket
+- `tests`: böngészős próbák
+
+Minden elnevezett funkció előtt magyar komment mondja meg, mit csinál. Keresd a `/** név: leírás */` sorokat.
+
+### Próbák
+
+```
+pip install playwright pillow
+playwright install chromium
+python tests/futtat.py
+```
+
+Egy próba külön is futtatható, például `python tests/futtat.py alap`. Az `alap` ellenőrzi a fő működést, és hibával leáll, ha valami elromlott. A többi a programhibákat jelzi, és kiírja a mért értékeket, ezeket érdemes átnézni.
+
+### Mit hol találsz
 
 | Terület | Fontosabb funkciók |
 | --- | --- |
@@ -78,4 +104,4 @@ A dal teljes állapota az `S` változóban van. A `draw()` ebből rajzolja újra
 
 - [lamejs](https://github.com/zhuker/lamejs) az MP3 készítéséhez, csak letöltéskor töltődik be
 - Google Fonts a betűtípusokhoz
-- Hangminták az `index.html`-be építve: [VCSL](https://github.com/sgossner/VCSL) és [VSCO 2 Community Edition](https://github.com/sgossner/VSCO-2-CE), Versilian Studios, CC0 1.0
+- Hangminták: [VCSL](https://github.com/sgossner/VCSL) és [VSCO 2 Community Edition](https://github.com/sgossner/VSCO-2-CE), Versilian Studios, CC0 1.0

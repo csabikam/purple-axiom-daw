@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="hu">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Purple Axiom DAW</title>
+    <meta
+      name="claude:search"
+      content="Purple Axiom DAW: magyar nyelvű böngészős zeneszerkesztő. Elektronikus zenére hangolva, 120–130 BPM körül. Rácson írhatsz dallamot, vagy progresszív house, melodikus techno, melodikus house, minimal és más műfajban kérhetsz újat, és azonnal meghallgathatod kísérettel. Van benne hullámtáblás szintetizátor 128 gyári hanggal, basszusgép 16 lépéses szekvenszerrel és XY-felülettel, dobgép, bővíthető hangszersávok keverőpulttal, playlist klipekkel, sávonkénti effektláncok, dal- és hangkönyvtár, MP3- és MIDI-mentés. Sötét, neonos felület 12 retro színvilággal. Piano roll, groovebox."
+    />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;700&display=swap" />
+    <!--STILUS-->
+  </head>
+  <body>
+    <div id="toast" role="status" hidden></div>
+    <div id="hm" role="dialog" aria-modal="true" aria-label="Dúdold be" hidden>
+      <div class="hmh">
+        <h2>Dúdold be</h2>
+        <button id="hmx">Bezárás</button>
+      </div>
+      <p id="hmm" role="status"></p>
+      <button id="hmr">DÚDOLOK</button><canvas id="hmc" aria-hidden="true" hidden></canvas>
+      <p id="hmt" hidden></p>
+      <div id="hmno" hidden>
+        <p><b>1. Hangfelvétel:</b> vedd fel a dallamot a telefon hangrögzítőjével, és válaszd ki itt lent.</p>
+        <p>
+          <b>2. Webes változat:</b> ott közvetlenül is dúdolhatsz.
+          <a href="https://csabikam.github.io/purple-axiom-daw/" target="_blank" rel="noopener">Megnyitom</a>
+        </p>
+      </div>
+      <label id="hmfl" class="hmf"
+        >Felvétel kiválasztása<input type="file" id="hmf" accept="audio/*,.m4a,.mp3,.wav,.ogg,.aac,.3gp"
+      /></label>
+      <div id="hmres" hidden>
+        <div id="hmsv"></div>
+        <button id="hmp">Meghallgatom</button><button id="hmg" class="main">Dal ebből</button
+        ><button id="hmo">Csak a dallamot cserélem</button>
+        <div class="hmw"><span>Ritmus</span><button id="hmlo">Fele olyan gyors</button><button id="hmhi">Dupla gyors</button></div>
+        <button id="hma">Újra dúdolom</button>
+      </div>
+      <p class="hlp hmn">A hangod a készülékeden marad, nem mentem el.</p>
+    </div>
+    <div id="ak" role="dialog" aria-modal="true" aria-label="Akkordkereső" hidden>
+      <div class="akt">
+        <div class="row akh1"><button id="akp">PLAY</button><button id="akq">Bezárás</button></div>
+      </div>
+      <h2>Akkordkereső</h2>
+      <p class="hlp">Kérj új akkordokat, amíg meg nem tetszik valamelyik. Azt rögzítsd, és csak a többi változik.</p>
+      <div class="lbf">
+        <label>Alaphang<select id="akk1"></select></label><label style="grid-column: span 2">Skála<select id="akk2"></select></label>
+      </div>
+      <div class="row aks4"><button data-an="4">4 akkord</button><button data-an="8">8 akkord</button></div>
+      <div id="akg" role="group" aria-label="Akkordok"></div>
+      <button id="akn" class="main">Új akkordok</button>
+      <div class="row">
+        <button id="aka">Magától váltogat: ki</button><button id="akx">Színes akkordok: ki</button><button id="akd">Dob alatta: be</button>
+      </div>
+      <h3>Dallam az akkordokra</h3>
+      <div id="akm"></div>
+      <div class="row">
+        <button id="akh">Új dallam</button><button id="akl">Dallam rögzítése</button><button id="akz" hidden>Dallam nélkül</button>
+      </div>
+      <button id="aks" class="main">Mentem az ötletet</button>
+      <div class="row"><button id="akv">Új dal ebből</button><button id="aku">Beteszem a mostani dalba</button></div>
+      <h3>Ötleteim</h3>
+      <div id="aki"></div>
+    </div>
+    <div id="ut" role="dialog" aria-modal="true" aria-label="Hogyan használd" hidden>
+      <div class="utt">
+        <h2>Hogyan használd?</h2>
+        <button id="utx">Bezárás</button>
+      </div>
+      <p>
+        Kottaismeret nem kell. Az app a skálán belül tart, így nem tudsz nagyon mellényúlni, és a Vissza gomb lépésenként visszahozza az
+        előző állapotot.
+      </p>
+      <p>
+        <b>Ha most kezded:</b> generálj egy dalt, hallgasd meg, aztán változtass rajta egyetlen dolgot. Így tanulod meg a leggyorsabban.
+      </p>
+      <h3>Mit szeretnél csinálni?</h3>
+      <div id="utl"></div>
+      <h3>Mi hol van?</h3>
+      <dl id="utf"></dl>
+      <h3>Szavak, amelyekkel találkozol</h3>
+      <dl id="uts"></dl>
+      <h3>Ha elakadsz</h3>
+      <dl id="uth" class="lg"></dl>
+    </div>
+    <div id="en" role="dialog" aria-modal="true" aria-label="Énekes sáv" hidden>
+      <div class="utt">
+        <h2>Énekes sáv</h2>
+        <button id="enx">Bezárás</button>
+      </div>
+      <div class="lbf">
+        <label>Hová énekelsz?<select id="ens"></select></label>
+      </div>
+      <button id="enh" aria-pressed="true">Fülhallgató van rajtam</button>
+      <p id="enm" role="status"></p>
+      <button id="enr">FELVÉTEL</button>
+      <div id="enc" aria-hidden="true" hidden><i></i></div>
+      <div id="enno" hidden>
+        <p>
+          <b>1. Hangfelvétel:</b> játszd le a dalt egy másik készüléken vagy fülhallgatón, vedd fel az éneked a telefon hangrögzítőjével, és
+          válaszd ki itt lent.
+        </p>
+        <p>
+          <b>2. Webes változat:</b> ott közvetlenül a zenére énekelhetsz.
+          <a href="https://csabikam.github.io/purple-axiom-daw/" target="_blank" rel="noopener">Megnyitom</a>
+        </p>
+      </div>
+      <label id="enfl" class="hmf"
+        >Felvétel kiválasztása<input type="file" id="enf" accept="audio/*,.m4a,.mp3,.wav,.ogg,.aac,.3gp"
+      /></label>
+      <div id="enl"></div>
+      <button id="eno" hidden></button>
+      <p class="hlp">A felvételeid ezen az eszközön maradnak. A kész dalba, MP3-ba és WAV-ba belekerülnek.</p>
+    </div>
+    <div id="fm" role="dialog" aria-modal="true" aria-label="Fülbemászó" hidden>
+      <div class="akt">
+        <div class="row akh1"><button id="fmp">PLAY</button><button id="fmx">Bezárás</button></div>
+      </div>
+      <h2>Fülbemászó</h2>
+      <p class="hlp">
+        Az Új dallam gomb négy friss dallamot ad. Koppints arra, amelyiket hallani szeretnéd. Ami a kiválasztottból tetszik, annak az
+        ütemére koppintva lezárod: az megmarad, a többi újat kap.
+      </p>
+      <div class="row fm2"><button id="fmu" class="main">Új dallam</button><button id="fmj">Tetszik</button></div>
+      <div id="fml" hidden></div>
+      <section id="fmf">
+        <div class="fmx2" role="group" aria-label="Hossz ütemben">
+          <span>Ütem</span>
+          <div>
+            <button data-fln="4">4</button><button data-fln="8">8</button><button data-fln="16">16</button><button data-fln="32">32</button>
+          </div>
+        </div>
+        <div class="fmx2" role="group" aria-label="Hangterjedelem oktávban">
+          <span>Oktáv</span>
+          <div><button data-foc="1">1</button><button data-foc="2">2</button><button data-foc="3">3</button></div>
+        </div>
+        <div class="fmx2">
+          <label for="fmh1">Hangszer</label>
+          <div>
+            <select id="fmh1"></select
+            ><button id="fmh2">Másik</button>
+          </div>
+        </div>
+        <div class="fmx2">
+          <label for="fmk1">Hangnem</label>
+          <div>
+            <select id="fmk1" aria-label="Alaphang"></select
+            ><select id="fmk2" aria-label="Skála"></select>
+          </div>
+        </div>
+        <h3>Négy dallam</h3>
+        <div id="fmg"></div>
+        <div class="row"><button id="fmr">Bekopogom a ritmust</button><button id="fmc">Más akkordok</button></div>
+        <p id="fmk" class="hlp"></p>
+        <div id="fmt" hidden>
+          <p id="fmn" role="status"></p>
+          <button id="fmb">KOPOGJ IDE</button>
+        </div>
+        <label class="enr3"
+          ><span>Egyszerűbb</span><input type="range" id="fm1" min="0" max="100" aria-label="Egyszerűbb vagy díszesebb" /><span
+            >Díszesebb</span
+          ></label
+        ><label class="enr3"
+          ><span>Nyugodt</span><input type="range" id="fm2" min="0" max="100" aria-label="Nyugodt vagy ugrálós" /><span
+            >Ugrálós</span
+          ></label
+        ><label class="enr3"
+          ><span>Kiszámítható</span><input type="range" id="fm3" min="0" max="100" aria-label="Kiszámítható vagy meglepő" /><span
+            >Meglepő</span
+          ></label
+        >
+        <button id="fmd" class="main">Dal ebből</button>
+        <div class="row"><button id="fmo">Beteszem a mostani dalba</button><button id="fme">Mentem az ötletet</button></div>
+        <button id="fmw" style="width: 100%">Emlékpróba két perc múlva</button>
+        <p class="hlp" style="margin-top: 6px">Ha két perc múlva is el tudod dúdolni, az jó dallam.</p>
+        <h3>Ötleteim</h3>
+        <div id="fmi"></div>
+      </section>
+    </div>
+    <div id="fmq" role="dialog" aria-label="Emlékpróba" hidden>
+      <p><b>Emlékpróba:</b> el tudod dúdolni a két perce mentett dallamot?</p>
+      <div class="row">
+        <button data-q="y" class="main">Igen</button><button data-q="n">Nem</button><button data-q="h">Meghallgatom</button>
+      </div>
+    </div>
+    <div id="jp" role="dialog" aria-modal="true" aria-label="Ütőpárnák" hidden>
+      <div class="jr" id="jph">
+        <button id="jpp">PLAY</button><button id="jpr" aria-pressed="false" hidden>Felv.</button><button id="jpx">Bezárás</button>
+      </div>
+      <p id="jps" role="status"></p>
+      <div class="jr" id="jpt">
+        <button data-jm="drum">Dob</button><button data-jm="acc">Akkordok</button><button data-jm="mel">Hangok</button
+        ><button data-jm="sc">Jelenet</button>
+      </div>
+      <div class="jr" id="lpr">
+        <button id="lpb">+ Réteg</button>
+        <div id="lpl" role="group" aria-label="Rétegek"></div>
+        <button id="lpz" hidden>Utolsó törlése</button>
+      </div>
+      <div class="jr" id="jpq"><button id="jpc" hidden></button><button id="jpk"></button></div>
+      <div id="jpg" role="group" aria-label="Párnák"></div>
+      <div id="jpf" role="group" aria-label="Előadó effektek, nyomva tartva hatnak">
+        <button data-pf="lp">Tompít</button><button data-pf="hp">Vékonyít</button><button data-pf="s8">Dadogás</button
+        ><button data-pf="s16">Gyors dadogás</button><button data-pf="ec">Visszhang</button><button data-pf="ts">Szalagstop</button
+        ><button data-pf="bd" class="wide">Építés: tartsd nyomva, elengedve robban</button>
+      </div>
+    </div>
+    <div id="br" role="dialog" aria-modal="true" aria-label="MIDI- és hangböngésző" hidden>
+      <div id="brh">
+        <div class="row"><button data-bt="midi">MIDI</button><button data-bt="snd">Hangok</button><button id="brx">Bezárás</button></div>
+        <div id="brs"></div>
+        <input type="search" id="brq" placeholder="Keresés név szerint" aria-label="Keresés név szerint" />
+        <div id="brc" role="group" aria-label="Kategória"></div>
+        <p id="brm" role="status"></p>
+      </div>
+      <div id="brl"></div>
+    </div>
+    <div id="vo" hidden>
+      <canvas id="vc"></canvas>
+      <div id="vm"><button id="vnext">Másik látvány</button><button id="vplay">PLAY</button><button id="vx">Bezárás</button></div>
+    </div>
+    <div id="topb">
+      <nav id="nav" aria-label="Lejátszás">
+        <button id="play2">PLAY</button><button id="loop" title="Lejátszás módja"></button
+        ><button id="undo" title="Visszavonás">
+          <svg
+            viewBox="0 0 24 24"
+            width="20"
+            height="20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.4"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+            style="display: block; pointer-events: none"
+          >
+            <path d="M9 5 4 10l5 5M4 10h10a6 6 0 0 1 0 12h-3" /></svg
+          ><small>Vissza</small></button
+        ><button id="redo" title="Újra">
+          <svg
+            viewBox="0 0 24 24"
+            width="20"
+            height="20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.4"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+            style="display: block; pointer-events: none"
+          >
+            <path d="m15 5 5 5-5 5M20 10H10a6 6 0 0 0 0 12h3" /></svg
+          ><small>Előre</small></button
+        ><label id="nb"><input type="number" id="nbpm" inputmode="numeric" min="40" max="240" step="1" />BPM</label>
+      </nav>
+      <div id="sk">
+        <div id="skb" role="slider" tabindex="0" aria-label="Hol tart a dal" aria-valuemin="0">
+          <div id="sks"></div>
+          <i id="skn"></i>
+        </div>
+        <div id="skt">
+          <select id="tkey" aria-label="Alaphang"></select
+          ><select id="tsc" aria-label="Skála"></select>
+          <div><b id="skp"></b><span id="skc"></span></div>
+        </div>
+      </div>
+    </div>
+    <div id="bot">
+      <button id="pshow">Zongora</button>
+      <div id="dock">
+        <div id="drow">
+          <button id="dhit" class="main">Hang</button
+          ><select id="dtr" aria-label="Melyik sáv hangja és hangereje"></select
+          ><input type="range" id="dvol" min="0" max="100" aria-label="A kiválasztott sáv hangereje" /><output id="dvo"></output>
+        </div>
+        <div class="dc" role="group" aria-label="Zongora oktávja">
+          <button data-oct="1" aria-label="Oktáv fel">Okt. +</button><button data-oct="-1" aria-label="Oktáv le">Okt. −</button>
+        </div>
+        <div id="pno" role="group" aria-label="Zongora"></div>
+        <div class="dc">
+          <button id="rec" aria-pressed="false" aria-label="Felvétel">Felv.</button
+          ><button id="phide" aria-label="Zongora elrejtése">Elrejt</button>
+        </div>
+      </div>
+      <nav id="tabs" aria-label="Funkciók">
+        <a href="#v-kezdes" data-tab="kezdes"
+          ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l12 8-12 8z" /></svg>Kezdés</a
+        ><a href="#v-dallam" data-tab="dallam"
+          ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17h5M8 12h6M14 7h7" /></svg>Dallam</a
+        ><a href="#v-dobok" data-tab="dobok"
+          ><svg viewBox="0 0 24 24" aria-hidden="true">
+            <ellipse cx="12" cy="8" rx="9" ry="4" />
+            <path d="M3 8v8c0 2 4 4 9 4s9-2 9-4V8" /></svg
+          >Dobok</a
+        ><a href="#v-basszus" data-tab="basszus"
+          ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 18V8h5v10h5V8h5v10h5" /></svg>Basszus</a
+        ><a href="#v-szinti" data-tab="szinti"
+          ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12c3-12 7-12 10 0s7 12 10 0" /></svg>Szinti</a
+        ><a href="#v-mixer" data-tab="mixer"
+          ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v18M12 3v18M19 3v18M2 15h6M9 8h6M16 13h6" /></svg>Mixer</a
+        ><a href="#v-dalok" data-tab="dalok"
+          ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10" /></svg>Dal</a
+        >
+      </nav>
+    </div>
+    <div id="pb" data-v="dallam dobok basszus">
+      <div class="w hs" id="pbar"></div>
+      <div class="w" style="padding-bottom: 10px"><button id="folb"></button></div>
+    </div>
+    <header class="w" data-v="kezdes">
+      <div class="hb"><h1>Purple Axiom DAW</h1></div>
+      <p id="slog">digital sound of your soul</p>
+      <button id="utb" data-uto>Hogyan használd?</button>
+      <div id="kmd" role="group" aria-label="Hogyan kezdesz?">
+        <button data-kezd="gen"><b>Generálás</b><small>Kész dalt kérek</small></button
+        ><button data-kezd="zero"><b>Nulláról</b><small>Én rakom össze</small></button
+        ><button data-kezd="jam"><b>Jam</b><small>Játszom rá</small></button>
+      </div>
+      <div class="kmp" id="kp_gen">
+        <div class="gopt">
+          <label>Műfaj<select id="ggn"></select></label
+          ><label
+            >Hossz<select id="glen">
+              <option value="1">1 perc</option>
+              <option value="2">2 perc</option>
+              <option value="s">3 perc</option>
+              <option value="m">4 perc</option>
+              <option value="l">6 perc</option>
+            </select></label
+          >
+        </div>
+        <button id="GEN" class="main">GENERÁLÁS</button>
+        <section id="esz" aria-label="Ötletgyűjtő eszközök">
+          <h2>Ötletek</h2>
+          <div>
+            <button data-fm><b>Fülbemászó</b><small>Megjegyezhető dallam</small></button
+            ><button data-ak><b>Akkordkereső</b><small>4 vagy 8 akkord</small></button
+            ><button data-hm><b>Dúdolás</b><small>Dúdolásból dal</small></button
+            ><button data-en><b>Éneklés</b><small>A hangod a dalra</small></button
+            ><button id="jpe"><b>Ütőpárnák</b><small>Jam és rétegek</small></button
+            ><button id="brk" data-br="midi"><b>MIDI és hangok</b><small>Saját könyvtár</small></button>
+          </div>
+        </section>
+
+        <section id="tst" hidden>
+          <h3>Milyen lett?</h3>
+          <div class="row">
+            <button id="rup" aria-pressed="false">👍 Jó</button><button id="rdn" aria-pressed="false">👎 Nem jó</button>
+          </div>
+          <p class="hlp" id="rmsg" role="status" style="margin-top: 10px"></p>
+        </section>
+        <details class="ac">
+          <summary><b>Elmondom, milyen legyen</b><small>Leírás, karakter, tanulás egy dalból</small></summary>
+          <div class="acb">
+            <label style="margin-bottom: 12px"
+              >Írd le a saját szavaiddal<span class="row" style="flex-wrap: nowrap; margin: 4px 0 0"
+                ><input
+                  type="text"
+                  id="txi"
+                  maxlength="120"
+                  placeholder="lassú, ködös, éjszakai techno"
+                  style="flex: 1; min-width: 0"
+                /><button id="txb">Generál</button></span
+              ></label
+            >
+            <p id="txm" role="status" style="font-size: 15px; margin: 0 0 12px"></p>
+            <label class="lenl">Karakter<select id="gch"></select></label>
+            <p class="hlp" id="gchh" role="status"></p>
+            <details id="tnl">
+              <summary>Tanulj ebből: saját kedvenc dal</summary>
+              <p class="hlp">
+                Tölts be egy dalt (MP3, WAV, M4A). Az app itt, a telefonodon megméri a tempóját, a felépítését és a hangzását, és karaktert
+                készít belőle. Az új dalok ilyen arányokkal születnek, de saját dallammal. A felvételt nem tárolja és nem küldi el.
+              </p>
+              <label class="fl2">Dal kiválasztása<input type="file" id="tnf" accept="audio/*,.mp3,.wav,.m4a,.flac,.ogg" /></label>
+              <p id="tnm" role="status"></p>
+              <canvas id="tnc" hidden role="img" aria-label="A dal energiája az idő mentén"></canvas>
+              <div class="row" id="tnb" hidden>
+                <button id="tng" class="main">Dal generálása ebből</button><button id="tnd">Karakter törlése</button>
+              </div>
+            </details>
+          </div>
+        </details>
+        <details class="ac" id="kvar">
+          <summary><b>Korábbi generált dalok</b><small>Váltás, összehasonlítás, megőrzés</small></summary>
+          <div class="acb">
+            <p class="hlp">
+              Minden generált dal ide kerül. Koppints egyikre, és ugyanonnan szól tovább, így könnyű összehasonlítani őket. A csillagos dal
+              mindig megmarad, a többiből a legutóbbi nyolc.
+            </p>
+            <div class="row" style="margin-bottom: 10px">
+              <button id="gen3">Három változat egyszerre</button><button id="gstar"></button>
+            </div>
+            <div id="ghs" class="hs" role="group" aria-label="Generált dalok"></div>
+          </div>
+        </details>
+      </div>
+      <div class="kmp" id="kp_zero" hidden>
+        <div id="nu0">
+          <p>Négy lépés: dob, basszus, akkordok, dallam. Minden lépést hallasz, a végén egy gombbal teljes dal lesz belőle.</p>
+        </div>
+        <section id="nup" hidden>
+          <p class="hlp">
+            Haladj sorban, vagy ahogy jólesik. Minden, amit beteszel, rögtön szól körbe-körbe. A tempót, az alaphangot és a skálát fent
+            állítod.
+          </p>
+          <label>Milyen hangzás felé<select id="nug"></select></label>
+          <div id="nul"></div>
+          <div class="nus" id="nuz">
+            <div><b>5. Dal összerakása</b><small id="nuzt"></small></div>
+            <div class="row">
+              <button data-nz="song" class="main">Dal ebből a loopból</button><button data-nz="loop">Csak a loop szóljon</button>
+            </div>
+          </div>
+          <p id="num" role="status"></p>
+        </section>
+        <button id="nuc" style="width: 100%; margin-bottom: 8px" hidden>Folytatom a legutóbbit</button
+        ><button id="nub" style="width: 100%; margin-bottom: 12px">Üres dal, nulláról kezdem</button>
+      </div>
+      <div class="kmp" id="kp_jam" hidden>
+        <p class="hlp">Játssz rá a mostani dalra. Minden párna jól szól, nem tudsz mellényúlni.</p>
+        <button id="jpo" class="main" style="width: 100%; min-height: 72px; font-size: 20px; margin-bottom: 8px">
+          Ütőpárnák megnyitása
+        </button>
+        <section class="ms" id="dbx">
+          <h3>Dobalap</h3>
+          <p>Csak a dob szól, te pedig arra játszol. A felvett rétegeid is szólnak rajta. A dalod többi része megmarad.</p>
+          <button id="dbg" class="main" style="width: 100%; min-height: 56px; margin-bottom: 8px">Csak a dob szóljon</button>
+          <div class="row">
+            <label style="flex: 1 1 150px">Milyen dob<select id="dbs"></select></label
+            ><button id="dbn" style="align-self: flex-end">Másik dob</button>
+          </div>
+        </section>
+        <details class="ac">
+          <summary><b>Zongorával jammelnék</b><small>Csak a dobra, üres dallammal</small></summary>
+          <div class="acb">
+            <section class="ms">
+              <h3>Zongorázás a dobra</h3>
+              <p>
+                Csak a dob szól, üres dallammal. Játssz rá a lenti zongorán: a pöttyös billentyűk mind jól szólnak. A Felv. gomb ütemre
+                igazítva megőrzi, amit játszol.
+              </p>
+              <div class="row" style="margin-bottom: 14px">
+                <button id="kjam">Zongorázom a dobra</button><button id="kall">Szóljon minden</button>
+              </div>
+              <p style="margin-bottom: 6px">Vagy kapcsold ki-be egyenként:</p>
+              <div class="row" id="kmt"></div>
+              <p id="kjm" role="status" style="margin: 10px 0 0"></p>
+            </section>
+          </div>
+        </details>
+      </div>
+      <section id="now">
+        <h2>A mostani dal</h2>
+        <button id="vzb" aria-label="Vizualizátor teljes képernyőn"><canvas id="vz"></canvas><span>Teljes képernyő</span></button>
+        <p id="ksong"></p>
+        <div id="secs" role="group" aria-label="A dal részei"></div>
+        <p class="hlp">Koppints egy részre, és onnan szól tovább.</p>
+        <div class="row">
+          <button data-go="dalok">Átrendezem</button><button data-go="dalok">Mentés és MP3</button><button data-en>Ráénekelek</button>
+        </div>
+      </section>
+      <section id="fin">
+        <h2>Finomítás</h2>
+        <p class="hlp">A mostani dalt alakítják. Koppints arra, amin változtatnál.</p>
+        <details class="ac">
+          <summary><b>Hangulat</b><small>Sötétebb, energikusabb, levegősebb</small></summary>
+          <div class="acb">
+            <p class="hlp">
+              Az egész dalt egy kicsit eltolja a választott irányba. Többször is megnyomhatod, a Vissza gomb egy lépést visszavesz.
+              Csupaszítás: koppintásonként elhallgattat egy kevésbé fontos sávot, és visszavesz a zengésből, hogy a dallam maradjon elöl.
+            </p>
+            <div id="moods"></div>
+          </div>
+        </details>
+        <details class="ac" id="mid2">
+          <summary><b>Dallamötletek</b><small>Négy dallam ugyanahhoz a dalhoz</small></summary>
+          <div class="acb">
+            <p class="hlp">
+              Négy dallam ugyanahhoz a dalhoz. Koppints egyikre, és rögtön azzal szól tovább; ami tetszik, azt hagyd bekapcsolva.
+            </p>
+            <div id="mids" role="group" aria-label="Dallamötletek"></div>
+            <button id="mnew">Négy új ötlet</button>
+          </div>
+        </details>
+        <details class="ac" id="akk">
+          <summary><b>Akkordok</b><small>Új menet, érzés, ritmus, színek</small></summary>
+          <div class="acb">
+            <p class="hlp">
+              Koppints egy akkordra, és cseréld ki, vagy kérj új menetet. A basszus magától követi, a dallam oda nem illő hangjai a helyükre
+              csúsznak.
+            </p>
+            <label class="lenl" id="cgl">Melyik rész<select id="cgrp"></select></label>
+            <div id="cbar" role="group" aria-label="Akkordmenet"></div>
+            <div class="row" style="margin-bottom: 14px">
+              <button id="cgen" class="main">Új akkordmenet</button><button data-ak>Akkordkereső</button
+              ><button id="cplay">Meghallgatás</button>
+            </div>
+            <h3>Érzés szerint</h3>
+            <div id="cmo" class="row" role="group" aria-label="Akkordmenet érzés szerint" style="margin-bottom: 14px"></div>
+            <label class="lenl">Ritmusa<select id="crh"></select></label>
+            <h3 id="cwh"></h3>
+            <div id="cdeg" role="group" aria-label="Hangnembe illő akkordok"></div>
+            <h3>Színe</h3>
+            <div id="cext" role="group" aria-label="Az akkord színe"></div>
+            <button id="call">Ez a szín mindegyik akkordra</button>
+          </div>
+        </details>
+        <details class="ac" id="ktrk">
+          <summary><b>Sávok</b><small>Ki-be kapcsolás, zárolás, másik hang</small></summary>
+          <div class="acb">
+            <p class="hlp">
+              Play és stop: ezzel indítod vagy állítod meg az adott hangszert. Zárolás: a sáv az új dal generálásakor is megmarad. Más
+              dallam: csak ezt a sávot írja újra az egész dalban. Másik hang: ugyanaz, más hangszeren.
+            </p>
+            <label class="lenl"
+              >Új hang indulása<select id="qzs">
+                <option value="1/4">Következő ütésre</option>
+                <option value="1/1">Következő ütem elejére</option>
+                <option value="1/8">Következő nyolcadra</option>
+                <option value="1/16">Következő tizenhatodra</option>
+                <option value="off">Azonnal</option>
+              </select></label
+            >
+            <p class="hlp">
+              Lejátszás közben ehhez igazodik minden: a zongora, a Hang gomb, a némítás, a szóló és az ugrás egy másik részre. Így minden
+              együtt marad az ütemmel.
+            </p>
+            <div id="trk"></div>
+            <select id="tnew" aria-label="Hangszer hozzáadása"></select>
+          </div>
+        </details>
+        <details class="ac" id="manual">
+          <summary><b>Stílus, dob, dallam és hang cseréje</b><small>Egyenként, a többi megmarad</small></summary>
+          <div class="acb">
+            <section class="ms">
+              <h3>Stílus</h3>
+              <p class="hlp">A műfaj egyszerre állít be dallamot, akkordokat, dobot, basszust, hangokat és tempót.</p>
+              <div id="gen0" role="group" aria-label="Műfaj"></div>
+              <p class="gl">Ezen belül</p>
+              <div id="sty" role="group" aria-label="Irány"></div>
+            </section>
+            <section class="ms">
+              <h3>Dob</h3>
+              <p class="hlp">Öt ritmus a műfajhoz. A Másik öt gomb újakat készít.</p>
+              <div class="row" id="kdv"></div>
+            </section>
+            <section class="ms">
+              <h3>Dallam</h3>
+              <p class="hlp">Az Új dallam teljesen mást ír. A Kicsit más megtartja a mostanit, csak néhány hangot cserél.</p>
+              <button id="kprev" aria-label="Dallam szerkesztése"></button>
+              <div class="row">
+                <button id="kgen" class="main">Új dallam</button><button id="kvary">Kicsit más</button
+                ><button data-go="dallam">Szerkesztem</button>
+              </div>
+            </section>
+            <section class="ms">
+              <h3>A dallam hangja</h3>
+              <p class="hlp">Ugyanaz a dallam másik hangszeren. A hangok a beépített 160 közül jönnek.</p>
+              <p id="ksnd"></p>
+              <div class="row">
+                <button id="knext" class="main">Másik hang</button><button data-go="szinti">Hangfelfedező</button
+                ><button id="kedit">Szerkesztem</button>
+              </div>
+            </section>
+          </div>
+        </details>
+        <details class="ac" id="kstr">
+          <summary><b>A dal szerkezete</b><small>DJ-változat, csend a drop előtt, hosszabbítás</small></summary>
+          <div class="acb">
+            <p class="hlp">
+              Klubváltozat: 32 ütem tiszta dob az elejére és a végére, hogy könnyű legyen másik számba keverni. Csend a drop előtt: egy
+              ütemre minden elhallgat, és utána robban. Hosszabbítás: szakaszok visszatérésével kb. 7 perces lesz.
+            </p>
+            <div class="row" id="atl">
+              <button data-at="dj">Klubváltozat DJ-knek</button><button data-at="fd">Csend a drop előtt</button
+              ><button data-at="lg">Hosszabbítás 7 percre</button>
+            </div>
+            <section class="ms">
+              <h3>Dal egyetlen részből</h3>
+              <p>A mostani részből épít teljes dalt, a dallamodat megtartva.</p>
+              <div class="row">
+                <button id="kauto" class="main">Dal a mostani részből</button><button id="kmode"></button
+                ><button data-go="dalok">Mentés és letöltés</button>
+              </div>
+            </section>
+          </div>
+        </details>
+        <details class="ac">
+          <summary><b>Master</b><small>Hangerő, hangszín, delay és reverb az egészen</small></summary>
+          <div class="acb">
+            <p class="hlp">
+              Az egész dalra hat. Mély, Közép, Magas: hangszínszabályzó. Delay: visszhang, Reverb: tér. A teljes effektlánc a Mixerben, a Fő
+              sáv FX gombja alatt van.
+            </p>
+            <div id="mq"></div>
+            <div class="row"><button id="mall">Összes master effekt</button><button id="ecb"></button></div>
+            <p class="hlp" style="margin-top: 10px !important">
+              Kímélő lejátszás: ha akad vagy recseg a hang, legyen bekapcsolva. Az MP3 ettől függetlenül teljes minőségben készül.
+            </p>
+          </div>
+        </details>
+      </section>
+      <section id="kset">
+        <h2>Beállítások</h2>
+        <button data-uto style="width: 100%; margin-bottom: 8px">Hogyan használd?</button
+        ><button id="smore" style="width: 100%; margin-bottom: 8px">Mutasd az összes funkciót</button>
+        <details class="ac" id="klook">
+          <summary><b>Nézet és megjelenés</b><small>Egyszerű vagy teljes nézet, színek, betűk, súgó</small></summary>
+          <div class="acb">
+            <h3>Nézet</h3>
+            <p class="hlp">Az Egyszerű nézet elrejti a szerkesztő füleket. A Minden funkció mindent megmutat.</p>
+            <div id="vwm" role="group" aria-label="Nézet">
+              <button data-vw="1">Egyszerű</button><button data-vw="0">Minden funkció</button>
+            </div>
+            <h3>Megjelenés</h3>
+            <div class="hbb">
+              <button id="cbt" aria-expanded="false" aria-controls="cpan">Színek</button
+              ><button id="fbt" aria-expanded="false" aria-controls="fpan">Betűk</button
+              ><button id="hbt" aria-pressed="true">Súgó: be</button>
+            </div>
+            <div style="margin-top: 12px">
+              <div id="cpan" hidden>
+                <div id="cl" role="group" aria-label="Színvilág"></div>
+                <div id="cu">
+                  <label>Háttér<input type="color" id="c_bg" /></label><label>Fő szín<input type="color" id="c_note" /></label
+                  ><label>Kiegészítő<input type="color" id="c_c2" /></label>
+                </div>
+                <p style="font-size: 15px; margin: 10px 0 0">
+                  A három mezővel saját színhármast keverhetsz. Az app ebben a böngészőben megjegyzi.
+                </p>
+              </div>
+              <div id="fpan" hidden>
+                <div id="fs1">Purple Axiom DAW</div>
+                <div id="fs2">
+                  Aa Áá Bb Cc Dd Ee Éé Ff Gg Hh Ii Íí Jj Kk Ll Mm Nn Oo Óó Öö Őő Pp Qq Rr Ss Tt Uu Úú Üü Űű Vv Ww Xx Yy Zz<br />0123456789 !
+                  ? &amp; # + – BPM
+                </div>
+                <p id="fmsg" role="status" style="margin: 0 0 8px; font-size: 15px"></p>
+                <div class="row" style="margin-bottom: 12px">
+                  <button id="fall" class="main">Ez legyen mindenhol</button><button id="fhead">Csak a címekben</button
+                  ><button id="forig">Eredeti betű</button>
+                </div>
+                <div id="fst">
+                  <h3>Körvonal és háttér</h3>
+                  <div class="tr">
+                    <label for="t_w">Körvonal</label><input type="range" id="t_w" min="0" max="30" /><output id="to_w"></output>
+                  </div>
+                  <div class="tr">
+                    <label for="t_a">Háttér alfa</label><input type="range" id="t_a" min="0" max="100" /><output id="to_a"></output>
+                  </div>
+                  <div class="fcg">
+                    <label>Körvonal színe<input type="color" id="t_c" /></label><label>Háttér színe<input type="color" id="t_b" /></label>
+                  </div>
+                  <label style="margin-bottom: 10px"
+                    >Körvonal helye<select id="t_s">
+                      <option value="head">Csak a címeken</option>
+                      <option value="all">Minden szövegen</option>
+                    </select></label
+                  >
+                  <button id="t_r">Körvonal és háttér ki</button>
+                </div>
+                <h3 style="margin: 16px 0 8px; font-size: 17px">Betűtípus</h3>
+                <div class="hs" id="fc" role="group" aria-label="Betűtípusok kategóriái" style="margin-bottom: 10px"></div>
+                <div id="fl" role="group" aria-label="Betűtípusok"></div>
+              </div>
+            </div>
+          </div>
+        </details>
+      </section>
+    </header>
+    <div class="w vh" data-v="dallam">
+      <h2>Purple Axiom Melody</h2>
+      <p class="hlp">
+        Itt írod a dallamot: balról jobbra telik az idő, feljebb magasabb a hang. Fentről lefelé nézetben lefelé telik az idő, és jobbra
+        magasabb a hang.
+      </p>
+      <div style="height: 12px"></div>
+      <div class="row">
+        <button id="play" class="main" hidden>Lejátszás</button><button id="gen">Új dallam</button><button data-hm>Dúdolom</button
+        ><button data-fm>Fülbemászó</button><button id="vary">Variáció</button><button id="fill">Üres ütemek kitöltése</button
+        ><button id="vtb" aria-pressed="false">Fentről lefelé</button>
+      </div>
+      <button data-ams style="width: 100%; margin-top: 10px">Dallam mentése az ötleteimhez</button
+      ><button id="cpm" style="width: 100%; margin-top: 10px">Megőrzöm, amit játszottam</button>
+      <p id="hint" role="status" style="margin: 8px 0 0; font-size: 15px"></p>
+    </div>
+    <div class="w hs" id="tbar" data-v="dallam" role="group" aria-label="Szerkesztett hangszer" style="padding-block: 0 12px"></div>
+    <div id="sc" data-v="dallam">
+      <div id="lab"></div>
+      <div id="side">
+        <div id="tim" aria-hidden="true"></div>
+        <div id="ch"></div>
+        <div
+          id="roll"
+          tabindex="0"
+          role="application"
+          aria-label="Hangrács. Nyilakkal mozogsz, Enterrel hangot teszel le vagy törölsz."
+        ></div>
+      </div>
+    </div>
+    <div class="w row tools" data-v="dallam">
+      <div class="row" id="lens" role="group" aria-label="Lerakott hang hossza">
+        <button data-l="1">Rövid</button><button data-l="2">Közepes</button><button data-l="4">Hosszú</button>
+      </div>
+      <div class="row" role="group" aria-label="Oktáv">
+        <button data-oct="-1">Oktáv le</button><span class="ov" role="status"></span><button data-oct="1">Oktáv fel</button>
+      </div>
+      <div class="row">
+        <button data-mv="1">Feljebb</button><button data-mv="-1">Lejjebb</button><button data-zm="1">Nagyítás</button
+        ><button data-zm="-1">Kicsinyítés</button><button id="clear">Törlés</button>
+      </div>
+      <p class="hlp">
+        Rövid, Közepes, Hosszú: ilyen hosszú lesz a lerakott hang. Feljebb és Lejjebb: az egész dallam eltolása. Koppints a rácsra egy
+        hanghoz, még egyszer a törléséhez. A hangot húzva áthelyezed, a jobb szélét húzva nyújtod. A színezett sorok illenek az ütem
+        akkordjához.
+      </p>
+    </div>
+    <div class="w" id="vrc" data-v="dallam" style="padding-bottom: 20px">
+      <h2>Változatok</h2>
+      <p class="hlp">
+        Nyolc rokon ötlet a mostani dallamból. Koppints rájuk, és rögtön hallod. Ha egyik megtetszik, a „Másik nyolc” már abból indul
+        tovább.
+      </p>
+      <button id="vrg" class="main">Nyolc változat ebből</button>
+      <p id="vrm" role="status"></p>
+      <div id="vrl" role="group" aria-label="Dallamváltozatok" hidden></div>
+    </div>
+    <div class="w" data-v="dallam" style="padding-bottom: 20px">
+      <h2>Skála és hossz</h2>
+      <p class="hlp">
+        A skála dönti el, mely hangok illenek össze. Bekapcsolt „Csak ez a skála” mellett semmi más hang nem szólhat, és a műfajváltás sem
+        írja át.
+      </p>
+      <div class="skl">
+        <label>Alaphang<select id="key"></select></label><label>Skála<select id="scale"></select></label
+        ><button id="strict">Csak ez a skála</button>
+      </div>
+      <p id="sknote" style="margin: 0 0 12px; font-size: 15px"></p>
+      <label class="lenl">Dallam hossza<select id="bars"></select></label>
+    </div>
+    <section id="dal" data-v="dalok">
+      <div class="w">
+        <div class="sh">
+          <h2>Purple Axiom Playlist</h2>
+          <button id="auto" class="main">Dal a mostani mintából</button>
+        </div>
+        <p class="vs hlp">Itt rakod össze a számot elejétől a végéig.</p>
+        <p class="hlp">1. Válassz mintát. 2. Koppints egy hangszer sorába, és lerakja. 3. Húzd odébb, a jobb szélét húzva pedig loopold.</p>
+        <div class="hs" id="brush" role="group" aria-label="Lerakandó minta"></div>
+        <div id="pw">
+          <div id="ph"></div>
+          <div id="pg"></div>
+        </div>
+        <p class="hlp">
+          Koppints egy klipre, és a gombok arra hatnak. Loop végig: a dal végéig ismétli. Vágás: kettévágja a függőleges jelölőnél, amelyet
+          a felső számsoron teszel át.
+        </p>
+        <div class="row" id="tlb">
+          <button data-tl="play">Lejátszás a jelölőtől</button><button data-tl="edit">Szerkesztés</button
+          ><button data-tl="copy">Másolat mögé</button><button data-tl="loop">Loop végig</button
+          ><button data-tl="split">Vágás a jelölőnél</button><button data-tl="del">Törlés</button><button data-tl="in">Nagyítás</button
+          ><button data-tl="out">Kicsinyítés</button><button data-tl="clear">Playlist ürítése</button>
+        </div>
+        <label id="aul" style="margin-top: 10px; max-width: 340px"
+          >A kijelölt klip mozgása<select id="aut">
+            <option value="">Nincs</option>
+            <option value="open">Szűrő kinyílik</option>
+            <option value="close">Szűrő bezárul</option>
+            <option value="in">Felhangosodik</option>
+            <option value="out">Elhalkul</option>
+          </select></label
+        >
+        <p id="tlm" role="status" style="font-size: 15px; margin: 10px 0 18px"></p>
+        <h2 id="evh">Hangerő-görbe</h2>
+        <p class="hlp">
+          Milyen hangosan szóljon egy sáv a dal során. Koppints a görbére új ponthoz, húzd a pontokat, a kijelöltet törölheted. Balról
+          jobbra az egész dal látszik, a sávok a szóló részeket jelölik.
+        </p>
+        <label style="max-width: 340px">Sáv<select id="evt"></select></label
+        ><svg id="ev" viewBox="0 0 1000 190" preserveAspectRatio="none" role="application" aria-label="Hangerő-görbe"></svg>
+        <p id="evm" role="status" style="margin: 0 0 8px; font-size: 15px"></p>
+        <div class="row" style="margin-bottom: 26px">
+          <button data-ev="del">Pont törlése</button><button data-ev="in">Bekúszik az elején</button
+          ><button data-ev="out">Elhalkul a végén</button><button data-ev="flat">Egyenes</button>
+        </div>
+        <h2>Minták</h2>
+        <p class="hlp">
+          A minta egy rész a dalból, például Verze vagy Drop, saját dallammal és dobbal. A gombokkal döntöd el, mely hangszerek szóljanak
+          benne. Felfutó: emelkedő zaj a drop elé. Becsapódás: nagy ütés a rész elején.
+        </p>
+        <ul id="pl"></ul>
+        <div class="row" style="margin-top: 8px"><select id="padd" aria-label="Új minta hozzáadása" style="width: auto"></select></div>
+      </div>
+    </section>
+    <section id="dalok" data-v="dalok">
+      <div class="w">
+        <h2>Purple Axiom Library</h2>
+        <p class="hlp">Itt mented el név szerint a dalaidat, és itt nyitod meg őket újra.</p>
+        <div class="row">
+          <input type="text" id="sname" maxlength="60" placeholder="A dal neve" aria-label="A dal neve" /><button id="ssave">Mentés</button
+          ><button id="snew">Mentés új dalként</button>
+        </div>
+        <div class="row"><button id="sfo">Dal letöltése fájlba</button></div>
+        <label class="fl2" style="margin: 10px 0"
+          >Dal betöltése fájlból<input type="file" id="sfi" accept=".json,application/json"
+        /></label>
+        <p id="lm" role="status">Dalok betöltése…</p>
+        <ul id="dl"></ul>
+      </div>
+    </section>
+    <section id="studio" data-v="mixer dobok">
+      <div class="w g">
+        <div id="mixer" data-v="mixer">
+          <div class="mxh">
+            <h2>Purple Axiom Mixer</h2>
+            <button id="vmb" aria-pressed="false">Fentről lefelé</button>
+          </div>
+          <div id="mix"></div>
+          <div class="row full" style="align-items: center">
+            <label class="lenl" style="margin: 0">Hangszerek száma<select id="tcount" style="width: 84px; flex: none"></select></label
+            ><select id="tadd" aria-label="Új hangszer hozzáadása" style="width: auto"></select>
+          </div>
+          <p class="hlp" style="grid-column: 1/-1">
+            Itt állítod, melyik hangszer milyen hangos. A Némít elhallgattatja a sávot, a Szóló csak azt az egyet hagyja szólni. A sáv
+            nevére koppintva a hangját szerkeszted, az FX gombbal az effekteket.
+          </p>
+          <div class="full" id="mxc">
+            <h3 style="font-size: 18px; margin: 0 0 4px">Keverés-ellenőrző</h3>
+            <p class="hlp">
+              Megméri a dal legerősebb részét, és megmondja, mi szól túl hangosan, túl halkan vagy zavarosan. Egy gombbal ki is javítja. Ha
+              nem tetszik, a Vissza gomb visszahozza az előzőt.
+            </p>
+            <button id="mxb" class="main">Keverés ellenőrzése</button>
+            <p id="mxm" role="status"></p>
+            <div id="mxl"></div>
+          </div>
+          <div class="full" id="szp">
+            <h3 style="font-size: 18px; margin: 0 0 4px">Színpad</h3>
+            <p class="hlp">
+              Húzd a hangszereket oda, ahonnan szóljanak. Balra és jobbra: melyik oldalról jön. Lefelé, hozzád közelebb: hangosabb és
+              szárazabb. Felfelé, távolabb: halkabb és zengősebb. A basszus középen marad, mert ott a legerősebb.
+            </p>
+            <div id="stage" role="group" aria-label="Színpad">
+              <i class="sl" style="bottom: 22%"></i><i class="sl" style="bottom: 48%"></i><i class="sl" style="bottom: 74%"></i
+              ><span class="sf">Távol</span><span class="sn">Te itt állsz</span>
+              <div id="stp"></div>
+            </div>
+            <p id="stn" role="status" style="margin: 12px 0 8px"></p>
+            <div id="tone" class="row"></div>
+          </div>
+          <div>
+            <h3 style="font-size: 18px; margin: 0 0 8px">Betöltött hangok</h3>
+            <p class="hlp">Melyik sáv milyen hangon szóljon. A Szerkesztés gomb a hang részletes beállításához visz.</p>
+            <div id="snd"></div>
+          </div>
+          <div id="det"></div>
+          <div id="fxp"></div>
+        </div>
+        <div data-v="mixer" class="d">
+          <h2>Hangszín és pumpálás</h2>
+          <p class="hlp">
+            Pumpálás: a lábdob ütésére lehalkul a többi hangszer, ettől lüktet az elektronikus zene. Swing: billegősebb ritmus. A Felfutás,
+            a Hanghossz és a Fényesség a dallamra hat.
+          </p>
+          <div id="fx"></div>
+        </div>
+        <div class="d" id="dobok" data-v="dobok">
+          <h2>Purple Axiom Drums</h2>
+          <p class="hlp">Itt választasz vagy írsz dobritmust. Koppints egy kész dobra, vagy kapcsolgasd lent a lépéseket.</p>
+          <button data-db style="width: 100%; margin-bottom: 12px">Csak a dob szóljon</button>
+          <div class="row" id="dv" style="margin-bottom: 12px"></div>
+          <div class="row">
+            <p class="hlp">
+              Készlet: milyen dobok szóljanak. Kész minta: ismert alapritmusok. A rácson egy oszlop egy tizenhatod, a világosabb keret a
+              negyedeket jelöli.
+            </p>
+            <select id="kit" aria-label="Dobkészlet hangja" style="max-width: 260px; margin-bottom: 12px">
+              <option value="ak">Akusztikus készlet</option>
+              <option value="t8">Mély elektronikus készlet</option>
+              <option value="t9">Klubkészlet</option>
+              <option value="lf">Poros lo-fi készlet</option>
+              <option value="bit">8 bites készlet</option>
+              <option value="br">Lágy seprűs készlet</option>
+              <option value="mel">Melodikus techno készlet</option>
+              <option value="deep">Mély progresszív készlet</option>
+              <option value="ind">Ipari techno készlet</option>
+              <option value="mini">Minimal készlet</option>
+            </select>
+          </div>
+          <select id="dp" aria-label="Kész dobminta">
+            <option value="">Kész minta választása</option>
+            <option value="pop">Pop</option>
+            <option value="house">Négynegyedes tánc</option>
+            <option value="gal">Galoppozó house</option>
+            <option value="tec">Techno, nyitott cinnel</option>
+            <option value="tra">Trance</option>
+            <option value="tor">Tört klubritmus</option>
+            <option value="hip">Hiphop</option>
+            <option value="rock">Rock</option>
+            <option value="none">Üres</option>
+          </select>
+          <div class="row" style="margin-bottom: 10px">
+            <button id="vdb" aria-pressed="false">Fentről lefelé</button
+            ><label class="lzl"
+              >Hajtós<input
+                type="range"
+                id="lz"
+                min="-100"
+                max="100"
+                step="5"
+                aria-label="Cin időzítése: balra hajtós, jobbra laza"
+              />Laza</label
+            ><button id="cab" aria-pressed="false">Taps előbb</button>
+          </div>
+          <p class="hlp">
+            Egy koppintás: erős ütés. Még egy: halk ütés, kis négyzettel jelölve. Harmadszorra eltűnik. A cinnél előbb még pörgés jön: két
+            vagy három gyors ütés egy lépésben, ez a trap jellegzetes hangja. Hajtós és Laza: a cin egy hajszállal a lábdob elé vagy mögé
+            kerül. Taps előbb: a taps egy hajszállal a pergő előtt csattan, ettől vastagabb és lendületesebb.
+          </p>
+          <div id="dr"></div>
+          <div id="kkb">
+            <h3 style="font-size: 18px; margin: 22px 0 6px">Lábdob-műhely</h3>
+            <p class="hlp">
+              Itt formálod a lábdobot. Középen a készlet eredeti hangja szól. Mélység: jobbra mélyebb. Hossz: jobbra tovább zeng. Csattanás:
+              jobbra élesebb ütés az elején. Teltség: jobbra vastagabb, karcosabb.
+            </p>
+            <div class="row" id="kkp" style="margin-bottom: 10px"></div>
+            <svg id="kks" viewBox="0 0 320 60" preserveAspectRatio="none" aria-hidden="true"></svg>
+            <div id="kkr"></div>
+            <div class="row" style="margin-top: 10px">
+              <button id="kkt" class="main">Meghallgat</button><button id="kkz">Alaphelyzet</button>
+            </div>
+            <p id="kkm" role="status" style="font-size: 15px; margin: 8px 0 0"></p>
+          </div>
+          <div id="pcb">
+            <h3 style="font-size: 18px; margin: 22px 0 6px">Ütősök</h3>
+            <p class="hlp">
+              Konga, shaker, csörgő és társaik a fő dob mellé. Akkor a legjobbak, ha nem az ütésre esnek, hanem köré. A hangerejüket a
+              Mixerben állítod.
+            </p>
+            <div class="row" style="margin-bottom: 10px"><button id="pcnew">Más ritmus</button><button id="pcsnd">Másik hang</button></div>
+            <div id="pcr"></div>
+            <button id="pcadd">Ütősök hozzáadása</button>
+          </div>
+          <h3 style="font-size: 18px; margin: 22px 0 8px">Saját minták</h3>
+          <p class="hlp">
+            Tölts be saját hangfájlokat (WAV, MP3): lábdobot, tapsot, éneket, akkordot. Mindegyiknél kiválasztod, mire használja a dal. Csak
+            olyat használj, amihez jogod van. A fájlok ebben a böngészőben maradnak.
+          </p>
+          <label id="sfl"
+            >Hangfájl betöltése<input type="file" id="sfile" accept="audio/*,.wav,.mp3,.aif,.aiff,.flac,.ogg,.m4a" multiple
+          /></label>
+          <p id="sfm" role="status" style="font-size: 15px; margin: 8px 0"></p>
+          <div id="sls"></div>
+        </div>
+      </div>
+    </section>
+    <section id="syn" data-v="szinti">
+      <div class="w">
+        <div class="sh">
+          <h2>Purple Axiom Synth</h2>
+          <select id="sp" aria-label="Szinti preset"></select
+          ><button id="rnd">Véletlen hang</button>
+        </div>
+        <p class="vs hlp">Itt építed a hangszerek hangját. Válaszd ki a sávot, aztán egy kész hangot, és ha kell, tekergesd.</p>
+        <div class="row" id="et" role="group" aria-label="Melyik sáv hangját szerkeszted" style="margin-bottom: 12px">
+          <button data-t="mel">Dallam</button><button data-t="acc">Akkord</button><button data-t="bass">Basszus</button>
+        </div>
+        <p class="hlp">
+          160 kész hang kategóriánként. Válassz egyet kiindulásnak, és ha kell, lent alakíts rajta. A saját hangodat névvel elmentheted.
+        </p>
+        <div id="hf">
+          <h3>Hangfelfedező</h3>
+          <p class="hlp">
+            Indítsd el, és a hang magától folyamatosan átalakul. A színes csík az eltelt időt mutatja: ha valami megtetszett, bökj rá a
+            csíkon arra a pillanatra, és az a hang visszajön. A kedvenceket lent megőrzi.
+          </p>
+          <div class="row" style="margin-bottom: 10px">
+            <button id="hgo" class="main">Indítás</button><button id="hlike">Ez tetszik</button>
+          </div>
+          <canvas id="hcv" role="img" aria-label="A hang változása időben. Koppints egy pillanatra a visszahozásához."></canvas>
+          <p id="hms" role="status">Még nem indult el.</p>
+          <div class="tr"><label for="hsp">Tempó</label><input type="range" id="hsp" min="1" max="10" value="4" /><output></output></div>
+          <div class="tr"><label for="hwi">Vadság</label><input type="range" id="hwi" min="0" max="100" value="45" /><output></output></div>
+          <div class="row" id="hfv"></div>
+        </div>
+        <button data-br="snd" style="margin-bottom: 10px">Hangböngésző megnyitása</button>
+        <div id="cats" role="group" aria-label="Hangkategória"></div>
+        <div id="bank" role="group" aria-label="Gyári hangok"></div>
+        <div class="row" style="margin-bottom: 14px">
+          <input type="text" id="pname" maxlength="40" placeholder="Saját hang neve" aria-label="Saját hang neve" /><button id="psave">
+            Hang mentése</button
+          ><button id="pdel" hidden>Hang törlése</button>
+        </div>
+        <p id="pm" role="status" style="margin: 0 0 10px; font-size: 15px"></p>
+        <div class="sg" id="sg"></div>
+        <p class="hlp" style="margin-top: 10px !important">
+          A tekerőket fel-le húzva állítod, dupla koppintásra alaphelyzetbe állnak. Az alsó zongorán itt a szerkesztett hang szól. Minden
+          sávnak saját szintihangja van: fent választod ki, melyiket szerkeszted.
+        </p>
+      </div>
+    </section>
+    <section id="bas" data-v="basszus">
+      <div class="w">
+        <div class="sh">
+          <h2>Purple Axiom Bass</h2>
+          <button id="bon">Bekapcsolás</button><button id="bwow">Meglepetés</button>
+        </div>
+        <p class="vs hlp">Itt készül a basszus: válassz karaktert, aztán mintát.</p>
+        <div class="row" id="bch" role="group" aria-label="Basszus karaktere"></div>
+        <div class="bw">
+          <div>
+            <h3>Húzd az ujjad</h3>
+            <p class="hlp">Jobbra fényesebb, balra sötétebb. Felfelé egyre jobban hullámzik a hang.</p>
+            <div id="xy" aria-hidden="true">
+              <span style="left: 10px; bottom: 8px">Sötét</span><span style="right: 10px; bottom: 8px">Fényes</span
+              ><span style="left: 10px; top: 8px">Vad mozgás</span><b></b>
+            </div>
+          </div>
+          <div>
+            <h3>Hangszín</h3>
+            <div id="bk"></div>
+            <label style="margin-top: 12px"
+              >Mozgás sebessége<select id="brate">
+                <option>1/1</option>
+                <option>1/2</option>
+                <option>1/4</option>
+                <option>1/8</option>
+                <option>1/8T</option>
+                <option>1/16</option>
+              </select></label
+            >
+          </div>
+        </div>
+        <h3>Minta</h3>
+        <p class="hlp">Kész ritmusok a basszushoz, minden koppintásra kicsit más.</p>
+        <div class="row" id="bpt" style="margin-bottom: 12px"></div>
+        <div id="bsq"></div>
+        <p class="hlp" style="margin-top: 8px !important">
+          A hangok követik az ütem akkordját. Az alsó két sorban a hangsúlyt és az előző hangról való átcsúszást kapcsolod.
+        </p>
+      </div>
+    </section>
+    <section class="low" data-v="dallam dalok">
+      <div class="w">
+        <div id="hangzas" data-v="dallam">
+          <h2>Hangzás</h2>
+          <p class="hlp">
+            Akkordmenet: a kíséret sorrendje, ez adja a hangulatot. Dallam sűrűsége: ritka vagy sok hang legyen az új dallamban.
+          </p>
+          <div class="f">
+            <label class="full"
+              >Hangszer<select id="inst">
+                <option value="piano">Zongora</option>
+                <option value="synth">Szintetizátor</option>
+                <option value="bell">Csengő</option>
+                <option value="my">Saját szinti</option>
+                <option value="flute">Fuvola</option>
+                <option value="pluck">Pengetős</option>
+                <option value="organ">Orgona</option>
+                <option value="chip">8 bites játék</option>
+              </select></label
+            >
+
+            <label class="full">Akkordmenet<select id="prog"></select></label>
+            <label class="full"
+              >Dallam sűrűsége<select id="mood">
+                <option value="0">Ritka</option>
+                <option value="1">Közepes</option>
+                <option value="2">Sűrű</option>
+              </select></label
+            >
+            <label class="full">Tempó: <span id="bv"></span> BPM<input type="range" id="bpm" min="110" max="140" /></label>
+            <div class="row full" id="bq" role="group" aria-label="Gyors tempó"></div>
+            <div class="row full"><button id="tap">Tempó koppintással</button><button id="stb"></button></div>
+          </div>
+        </div>
+        <div data-v="dallam">
+          <h2>Mitől lesz jobb?</h2>
+          <ul id="tips"></ul>
+        </div>
+        <div id="mbox" data-v="dalok">
+          <h2>MIDI betöltése</h2>
+          <p class="hlp">
+            Tölts be .mid fájlt a telefonodról: dobritmust, dallamot, akkordmenetet vagy basszust. A dal hangneméhez igazítom. A fájl csak
+            nálad marad. Csak olyat használj, amihez jogod van. Egész csomagot (ZIP) a böngészőben tudsz betölteni.
+          </p>
+          <button data-br="midi" style="margin-bottom: 12px">MIDI- és hangböngésző</button
+          ><label style="margin-bottom: 12px"
+            >Mi van benne<select id="mto">
+              <option value="">Magától felismeri</option>
+              <option value="drum">Dob</option>
+              <option value="mel">Dallam</option>
+              <option value="acc">Akkordok</option>
+              <option value="bass">Basszus</option>
+            </select></label
+          ><label class="fl2">MIDI-fájl kiválasztása<input type="file" id="mfile" accept=".mid,.midi,audio/midi,audio/x-midi" /></label>
+          <div class="row" style="margin-top: 10px"><button id="mnext" hidden>Másik ütem a fájlból</button></div>
+          <p id="mmsg" role="status" style="font-size: 15px; margin: 10px 0 20px"></p>
+        </div>
+        <div id="mentes" data-v="dalok">
+          <h2>Purple Axiom Export</h2>
+          <label style="margin-bottom: 12px"
+            >Mit töltsön le<select id="dlm">
+              <option value="song">A teljes dal</option>
+              <option value="part">Csak a megnyitott minta</option>
+            </select></label
+          ><label style="margin-bottom: 12px"
+            >Mastering<select id="mst">
+              <option value="club">Klub, ütős (ajánlott)</option>
+              <option value="loud">Klub, a leghangosabb</option>
+              <option value="str">Streaming (−14 LUFS)</option>
+              <option value="raw">Mastering nélkül</option>
+            </select></label
+          >
+          <p class="hlp">
+            A mastering letöltéskor fut le. Ütős: megmarad a lábdob ereje. Leghangosabb: jobban összenyomja a hangot, cserébe hangosabb. A
+            WAV tömörítetlen, nagyobb fájl. Az MP3 bármin lejátszható. A MIDI-t (ZIP-ben) zeneszerkesztő programban folytathatod.
+          </p>
+          <button id="mxd" style="margin-bottom: 10px">Előbb ellenőrzöm a keverést</button>
+          <div class="row">
+            <button id="mp3">MP3 letöltése</button><button id="wavb">WAV letöltése</button><button id="mid">MIDI letöltése</button>
+          </div>
+          <p id="msg" role="status"></p>
+          <details id="cvo">
+            <summary>+ Borítókép a dalhoz</summary>
+            <label>Cím<input type="text" id="cvt" maxlength="60" placeholder="A dal neve" /></label
+            ><label style="margin-top: 8px">Előadó<input type="text" id="cva" maxlength="50" placeholder="Purple Axiom" /></label
+            ><canvas id="cvc" role="img" aria-label="Borítókép előnézete"></canvas>
+            <div class="row"><button id="cvn">Másik kép</button><button id="cvd" class="main">PNG letöltése</button></div>
+          </details>
+          <p style="font-size: 15px; margin: 0">
+            Nem hallasz semmit? Hangosítsd fel a médiahangerőt, iPhone-on a némító kapcsolót is nézd meg.
+          </p>
+        </div>
+      </div>
+    </section>
+    <!--HANGOK-->
+    <!--PROGRAM-->
+  </body>
+</html>
