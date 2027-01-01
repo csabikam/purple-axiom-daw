@@ -136,6 +136,15 @@ const UTG = [
       }, 80);
     },
   ],
+  [
+    'Videót csinálnék a dalból',
+    ['A Dal fülön, a Zenélő videónál válassz látványt, alakot és hosszt.', 'A Videó készítése gomb után nézd meg, majd töltsd le.'],
+    'Zenélő videó',
+    () => {
+      go('dalok');
+      setTimeout(() => scrollTo(0, $('vdo').getBoundingClientRect().top + scrollY - $('topb').offsetHeight - 14), 80);
+    },
+  ],
 ];
 const UTF = [
     ['Kezdés', 'innen indul minden: új dal, jam, finomítás'],

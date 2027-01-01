@@ -21,7 +21,7 @@ if (/<\/script/i.test(program)) throw new Error('A programban nem lehet </script
 
 const oldal = szoveg('felulet.html')
   .replace('<!--STILUS-->', () => `<style>\n${szoveg('stilus.css')}</style>`)
-  .replace('<!--HANGOK-->', () => `<!-- Hangminták: VCSL és VSCO 2 Community Edition, Versilian Studios, CC0 1.0 -->\n<script>const RID=${JSON.stringify(hangok)}</script>`)
+  .replace('<!--HANGOK-->', () => `<!-- Hangminták: VCSL és VSCO 2 Community Edition, Versilian Studios, CC0 1.0 -->\n<script>const RID=${JSON.stringify(hangok)}</script>\n<script>${szoveg('kulso', 'mp4-muxer.min.js')}</script>`)
   .replace('<!--PROGRAM-->', () => `<script>\n{\n${program}}\n</script>`);
 
 if (process.argv.includes('--proba')) {

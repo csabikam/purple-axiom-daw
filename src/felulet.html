@@ -410,8 +410,15 @@
           </p>
           <label>Milyen hangzás felé<select id="nug"></select></label>
           <div id="nul"></div>
+          <div class="nus" id="nux">
+            <div><b>+ Új hangszer</b><small id="nuxt"></small></div>
+            <div class="nuxg">
+              <label>Mit játsszon<select id="nuxr"></select></label><label id="nuxl">Milyen hangon<select id="nuxs"></select></label
+              ><button id="nuxa" class="main">Hozzáadom</button>
+            </div>
+          </div>
           <div class="nus" id="nuz">
-            <div><b>5. Dal összerakása</b><small id="nuzt"></small></div>
+            <div><b id="nuzn">5. Dal összerakása</b><small id="nuzt"></small></div>
             <div class="row">
               <button data-nz="song" class="main">Dal ebből a loopból</button><button data-nz="loop">Csak a loop szóljon</button>
             </div>
@@ -1127,6 +1134,28 @@
             <button id="mp3">MP3 letöltése</button><button id="wavb">WAV letöltése</button><button id="mid">MIDI letöltése</button>
           </div>
           <p id="msg" role="status"></p>
+          <section id="vdo" aria-label="Zenélő videó">
+            <h3>Zenélő videó</h3>
+            <p class="hlp">A dalodból MP4-videó készül a mozgó látvánnyal, TikTokra, Instára vagy YouTube-ra.</p>
+            <div class="vdg">
+              <canvas id="vdp" role="img" aria-label="A videó előnézete"></canvas>
+              <div>
+                <label>Látvány<select id="vdm"></select></label>
+                <label>Alak<select id="vda"><option value="9x16">Álló (TikTok, Reels)</option><option value="1x1">Négyzet</option><option value="16x9">Fekvő (YouTube)</option></select></label>
+                <label>Hossz<select id="vdl"><option value="15">kb. 15 mp</option><option value="30" selected>kb. 30 mp</option><option value="60">kb. 1 perc</option><option value="0">A teljes dal</option></select></label>
+                <label id="vdsl">Melyik résztől<select id="vds"></select></label>
+              </div>
+            </div>
+            <label>Cím a videón<input type="text" id="vdt" maxlength="40" placeholder="A dal neve, üresen is maradhat" /></label>
+            <label style="margin: 8px 0 10px">Előadó<input type="text" id="vde" maxlength="40" placeholder="Purple Axiom" /></label>
+            <button id="vdk" class="main" style="width: 100%">Videó készítése</button>
+            <div id="vdh" hidden><progress id="vdb" max="1" value="0" aria-label="Haladás"></progress><button id="vdx">Mégse</button></div>
+            <p id="vdi" role="status"></p>
+            <div id="vdr" hidden>
+              <video id="vdv" controls playsinline></video>
+              <div class="row"><button id="vdd" class="main">Videó letöltése</button><button id="vdo2" hidden>Megosztás</button></div>
+            </div>
+          </section>
           <details id="cvo">
             <summary>+ Borítókép a dalhoz</summary>
             <label>Cím<input type="text" id="cvt" maxlength="60" placeholder="A dal neve" /></label

@@ -85,7 +85,11 @@ const nuMain = () => S.parts.find((p) => p.id == S.zp) || S.parts[0],
   /** nuHas: Van-e már az adott sávban valami. */
   nuHas = (t) =>
     inPart(nuMain().id, () =>
-      t == 'drum'
+      t[0] == 'x'
+        ? isPc(t)
+          ? (S.pb || []).some((x) => /[1-4]/.test(x))
+          : notesOf(t).length > 0
+        : t == 'drum'
         ? S.beat.some((x) => /[1-4]/.test(x))
         : t == 'bass'
           ? S.ubass
@@ -95,6 +99,91 @@ const nuMain = () => S.parts.find((p) => p.id == S.zp) || S.parts[0],
             ? S.acc && /[1-8]/.test(S.ap)
             : notesOf('mel').length > 0,
     );
+/* új hangszerek a nulláról épített dalban */
+const NUR = [
+  ['arp', 'Futam (arpeggio)'],
+  ['ctr', 'Ellenszólam'],
+  ['riff', 'Riff'],
+  ['par', 'Kettőzi a dallamot'],
+  ['perc', 'Ütősök'],
+  ['own', 'Üres, én írom'],
+];
+$('nuxr').innerHTML = NUR.map(([k, n]) => `<option value="${k}">${n}</option>`).join('');
+
+/** nuXt: A hozzáadott hangszerek; a jamben felvett rétegek és az ének nem ide tartoznak. */
+const nuXt = () => S.xt.filter((x) => ROLE[x.role]);
+
+/** nuXrows: A hozzáadott hangszerek sorai a lépések alatt. */
+const nuXrows = () =>
+  nuXt()
+    .map((x, i) => {
+      const o = nuHas(x.id);
+      return `<div class="nus${o ? ' ok' : ''}"><div><b>${i + 5}. ${esc(x.name)}</b><small>${o ? '✓ megvan' : 'még üres'}</small></div><select data-nxs="${x.id}" aria-label="${esc(x.name)} hangja">${sndOpts(x.id)}</select><div class="row">${x.role == 'own' ? '' : `<button data-nx="gen" data-t="${x.id}">Másikat</button>`}<button data-nx="own" data-t="${x.id}">Írom</button><button data-nx="del" data-t="${x.id}">Törlöm</button></div></div>`;
+    })
+    .join('');
+
+/** nuAdd: Új hangszer a loophoz a választott szereppel és hanggal. */
+function nuAdd() {
+  const r = $('nuxr').value,
+    v = $('nuxs').value;
+  if (r == 'par' && !nuHas('mel')) return toast('Ehhez előbb dallam kell a 4. lépésben.');
+  if (r == 'perc' && pcId()) return toast('Ütősök már vannak a dalban.');
+  if (S.xt.length >= 8) return toast('Legfeljebb 12 hangszer lehet.');
+  push();
+  nuLoop();
+  const id = addTrack(r);
+  if (v && r != 'perc') {
+    if (v.slice(0, 2) == 'i:') S.xi[id] = v.slice(2);
+    else {
+      const [, c, i] = v.split(':');
+      putS(id, [+c, +i]);
+      S.xi[id] = 'my';
+    }
+  }
+  S.sel = id;
+  keyM = {};
+  draw();
+  const nev = S.xt.find((x) => x.id == id).name;
+  if (r == 'own') {
+    setNT(id);
+    draw();
+    go('dallam');
+    toast(nev + ' kész, írj bele hangokat.');
+    return;
+  }
+  $('num').textContent = 'Betettem: ' + nev + '.' + (S.sec ? ' A dalba az összerakás gombbal kerül be.' : '');
+  if (!on) play();
+  else bus.set();
+}
+$('nuxa').onclick = nuAdd;
+$('nuxr').onchange = (e) => {
+  $('nuxl').hidden = e.target.value == 'perc';
+};
+
+/** nuXact: Egy hozzáadott hangszer gombjai: másik hangok, kézi írás, törlés. */
+function nuXact(a, t) {
+  push();
+  nuLoop();
+  if (a == 'del') delTrack(t);
+  if (a == 'gen') {
+    if (isPc(t)) percAll();
+    else {
+      const r = JSON.stringify(notesOf(t));
+      for (let i = 0; i < 8; i++) {
+        const N = genFor(t);
+        if (S.nt == t) S.notes = N;
+        else S.xn[t] = N;
+        if (JSON.stringify(N) != r) break;
+      }
+    }
+  }
+  keyM = {};
+  if (bus && bus.cov) bus.cut();
+  if (a == 'own' && !isPc(t)) setNT(t);
+  draw();
+  if (a == 'own') go(isPc(t) ? 'dobok' : 'dallam');
+  if (a == 'gen' && !on) play();
+}
 /* a választott irány hangjai; tempót csak üres dalnál állít */
 
 /** nuSty: A nulláról kezdett dal hangjai a választott irányhoz. */
@@ -202,7 +291,21 @@ function nuView() {
     const o = nuHas(t);
     n += o;
     return `<div class="nus${o ? ' ok' : ''}"><div><b>${N}</b><small>${o ? '✓ megvan' : 'még üres'}</small></div><div class="row"><button data-nu="br" data-t="${t}" class="${o ? '' : 'main'}">Választok</button><button data-nu="gen" data-t="${t}">${o ? 'Másikat' : 'Kérek egyet'}</button><button data-nu="own" data-t="${t}">Írom</button>${t == 'mel' ? '<button data-hm>Dúdolom</button>' : ''}${o ? `<button data-nu="del" data-t="${t}">Törlöm</button>` : ''}</div></div>`;
-  }).join('');
+  }).join('') + nuXrows();
+  for (const q of document.querySelectorAll('[data-nxs]')) {
+    q.value = sndNow(q.dataset.nxs);
+    if (q.selectedIndex < 0) q.value = '';
+  }
+  if (!$('nuxs').options.length)
+    $('nuxs').innerHTML =
+      '<option value="">Magától választ</option>' +
+      og(
+        'Igazi hangszerek',
+        RIG.map(([k, v]) => ['i:' + k, v]),
+      ) +
+      BK.map((c, i) => (i < 2 ? '' : og(c[0], c[2].map((x, j) => [`c:${i}:${j}`, x[0]])))).join('');
+  $('nuxt').textContent = nuXt().length ? '' : 'ha szeretnél';
+  $('nuzn').textContent = nuXt().length + 5 + '. Dal összerakása';
   $('nuz').classList.toggle('ok', !!S.sec);
   $('nuzt').textContent = S.sec ? '✓ ' + mmss(((lenOf('song') / 8) * 240) / S.bpm) : n < 2 ? 'legalább két lépés után' : '';
   $('nuz').querySelector('[data-nz=song]').disabled = n < 2;
@@ -226,8 +329,13 @@ $('nug').onchange = (e) => {
   draw();
   if (on) bus.set();
 };
+$('nul').onchange = (e) => {
+  const t = e.target.dataset.nxs;
+  if (t && e.target.value) setSound(t, e.target.value);
+};
 $('nul').onclick = (e) => {
-  const { nu: a, t } = e.target.dataset;
+  const { nu: a, nx, t } = e.target.dataset;
+  if (nx) return nuXact(nx, t);
   if (!a) return;
   const x = NUS.find((s) => s[0] == t),
     Z = '0'.repeat(16);
@@ -299,7 +407,8 @@ function nuSong() {
   nuLoop();
   const m = nuMain(),
     M = m.id,
-    H = Object.fromEntries(NUS.map(([t]) => [t, nuHas(t)])),
+    X = nuXt().filter((x) => nuHas(x.id)),
+    H = Object.fromEntries([...NUS.map(([t]) => t), ...X.map((x) => x.id)].map((t) => [t, nuHas(t)])),
     Z = '0'.repeat(16);
   S.parts = [m];
   S.tr = {};
@@ -389,6 +498,15 @@ function nuSong() {
       c('acc', M, s, l, { au: 'out' });
       if (!H.acc) c('mel', M, s, h2, { au: 'out' });
     }
+    /* a hozzáadott hangszerek: a dropokban mind szólnak, a futam már előttük, az ellenszólam a kiállásban is */
+    X.forEach(({ id, role }, q) => {
+      if (i == 4 || i == 7) c(id, Dr, s, l);
+      if (i == 5) c(id, M, s + (q % 2 ? 0 : h2), q % 2 ? l : h2, { au: 'open' });
+      if (i == 1 && role == 'perc') c(id, M, s + h2, h2, { au: 'in' });
+      if (i == 3 && (role == 'arp' || role == 'riff')) c(id, M, s, l, { au: 'open' });
+      if (i == 6 && role != 'perc' && (role == 'ctr' || q == 0)) c(id, M, s, l, { au: 'in' });
+      if (i == 8 && role == 'perc') c(id, M, s, h2);
+    });
     s = e;
   });
   S.env = { master: me };

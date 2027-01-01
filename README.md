@@ -22,7 +22,7 @@ A Kezdés lapon három út közül választasz: **Generálás** (kész dalt kér
 - **Hangok:** hullámtáblás szintetizátor, sok beépített hangszín, saját hangminták
 - **Keverés:** színpad (a hangszerek húzással helyezhetők el), hangszín szavakkal, mixer vízszintes és fentről lefelé nézettel, sávonkénti effektek, burkológörbék, mastering
 - **Műfajok:** progresszív house, melodikus techno, minimal, techno, house, trance, trap, drill, boom bap, lo-fi, afrobeat, jazz, neo-soul, reggaeton
-- **Dal a nulláról:** üres loop, amelyet lépésenként töltesz meg (dob, basszus, akkordok, dallam), a végén teljes dal lesz belőle
+- **Dal a nulláról:** üres loop, amelyet lépésenként töltesz meg (dob, basszus, akkordok, dallam és tetszőleges új hangszerek), a végén teljes dal lesz belőle
 - **Tanulj ebből:** egy betöltött dal tempójából, felépítéséből és hangzásából karakter készül az új dalokhoz; a felvétel a gépeden marad
 - **Dúdold be:** a mikrofonba dúdolt vagy felvételről betöltött dallamból hangok lesznek, és teljes dal épül köré; a hangod a készülékeden marad
 - **Énekes sáv:** énekfelvétel a dalra (mikrofonból vagy fájlból), hangolással és hangeffektekkel; a felvétel a készülékeden marad
@@ -45,6 +45,7 @@ A Kezdés lapon három út közül választasz: **Generálás** (kész dalt kér
 - **Leírásból:** néhány szóból (műfaj, hangulat, tempó) készül dal
 - **Átalakítás:** DJ-változat, csend a drop előtt, hosszabb dal
 - **Dalfájl és borító:** a dal egy fájlba menthető és visszatölthető, borítókép is készíthető hozzá
+- **Zenélő videó:** MP4 a dal hangjával és a mozgó látvánnyal, álló, négyzet vagy fekvő alakban, a dal választott részéből
 - **Letöltés:** WAV, MP3, MIDI, sávonként is
 
 A Claude-ban futó változat a betöltött MIDI-csomagokat, az ötleteket és a tanult karaktereket a saját fiókodhoz is elmenti. A webes változatban ezek a böngészőben maradnak.
@@ -61,8 +62,9 @@ Más nem kell hozzá, csak Node.js. Az `index.html` ennek az eredménye, ezért 
 
 - `src/felulet.html`: a felület
 - `src/stilus.css`: a stílusok
-- `src/js`: a program témák szerint, 66 fájlban. A sorszám a betöltési sorrend, és számít: a fájlok egyetlen közös programmá állnak össze, ezért nem önálló modulok.
+- `src/js`: a program témák szerint, 67 fájlban. A sorszám a betöltési sorrend, és számít: a fájlok egyetlen közös programmá állnak össze, ezért nem önálló modulok.
 - `src/hangmintak`: az igazi hangszerek felvételei, a `lista.json` tartalmazza a hangmagasságukat és a hangerejüket
+- `src/kulso`: mások kódja
 - `tests`: böngészős próbák
 
 Minden elnevezett funkció előtt magyar komment mondja meg, mit csinál. Keresd a `/** név: leírás */` sorokat.
@@ -92,6 +94,7 @@ Egy próba külön is futtatható, például `python tests/futtat.py alap`. Az `
 | Jam | `jpOpen`, `jpHit`, `pfx`, `lpGo`, `layVoice`, `scGo`, `scBar`, `scSave`, `cqMake`, `dbGo` |
 | Énekes sáv | `vocAna`, `vocShift`, `vocProc`, `enRec` |
 | Fülbemászó | `fmSeed`, `fmMake`, `fmLong`, `fmForms`, `fmPeak`, `fmAir`, `sdTone`, `sdPut`, `akLong`, `fmKeep`, `fmLock`, `fmJoin`, `fmIdeas`, `akMidi` |
+| Zenélő videó | `vdMake`, `vdDraw`, `vdSpec`, `vdCodec`, `mixRender` |
 | Igazi hangszerek | `riLoad`, `riZ`, `riTone`, `riNeed`, `riGen` |
 | Dúdold be | `hmRec`, `hmPitch`, `hmNotes`, `hmGrid`, `hmChords`, `hmSong` |
 | MIDI-könyvtár | `lbName`, `lbKey`, `lbOk`, `lbHead`, `lbShift` |
@@ -102,6 +105,7 @@ A dal teljes állapota az `S` változóban van. A `draw()` ebből rajzolja újra
 
 ## Külső elemek
 
+- [mp4-muxer](https://github.com/Vanilagy/mp4-muxer) (MIT) a videókhoz, a `src/kulso` mappában
 - [lamejs](https://github.com/zhuker/lamejs) az MP3 készítéséhez, csak letöltéskor töltődik be
 - Google Fonts a betűtípusokhoz
 - Hangminták: [VCSL](https://github.com/sgossner/VCSL) és [VSCO 2 Community Edition](https://github.com/sgossner/VSCO-2-CE), Versilian Studios, CC0 1.0

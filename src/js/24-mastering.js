@@ -323,6 +323,49 @@ function wav(L, R, sr) {
 $('wavb').onclick = () => exportA('wav');
 $('mp3').onclick = () => exportA('mp3');
 
+/** mixRender: Hang számítása négyütemes darabokban; mo: dal vagy minta, stem: egyetlen sáv, a0–a1: nyolcadban a szakasz. */
+async function mixRender(mo, stem, clean, sayP, a0 = 0, a1 = lenOf(mo), vege = () => false) {
+  keyM = {};
+  const sr = 44100,
+    O = window.OfflineAudioContext || window.webkitOfflineAudioContext,
+    TAIL = fxTail(),
+    W = wantL(mo, 0).filter((k) => !stem || k.t == stem);
+  for (let i = 0; i < W.length; i++) {
+    sayP('Hangszerek számítása: ' + (i + 1) + ' / ' + W.length, (i / W.length) * 0.5);
+    while (busy) await new Promise((z) => setTimeout(z, 60));
+    if (vege()) return null;
+    await makeLoop(W[i]);
+  }
+  /* négyütemes darabokban számol, a lecsengéseket összeadja: így hosszú dalnál is gyors */
+  const CL = clone(plOf(mo)).filter((k) => !stem || k.t == stem),
+    tot = Math.ceil(((a1 - a0) * st() + TAIL) * sr),
+    L = new Float32Array(tot),
+    R = new Float32Array(tot);
+  for (let a = a0; a < a1; a += 32) {
+    const z = Math.min(a1, a + 32);
+    sayP('Készül a hang: ' + Math.round(((a - a0) / (a1 - a0)) * 100) + '%', 0.5 + ((a - a0) / (a1 - a0)) * 0.5);
+    if (vege()) return null;
+    const c = new O(2, Math.ceil(((z - a) * st() + TAIL) * sr), sr);
+    c.useL = 1;
+    c.clean = clean;
+    c.stem = !!stem;
+    const b = mkbus(c);
+    for (let G = a; G < z; G++) {
+      const tt = (G - a) * st() + 0.02;
+      menv(b, G, tt, mo == 'song' && clipsNow().length);
+    }
+    for (let G = a; G < z; G++) for (const k of CL) clipStep(c, b, k, G, (G - a) * st() + 0.02);
+    const d = await c.startRendering(),
+      at = Math.round((a - a0) * st() * sr);
+    [L, R].forEach((M, q) => {
+      const x = d.getChannelData(q),
+        n = Math.min(x.length, tot - at);
+      for (let i = 0; i < n; i++) M[at + i] += x[i];
+    });
+  }
+  return { L, R, sr };
+}
+
 /** exportA: Hangfájl letöltése: négyütemes darabokban számol, masterel és ment. */
 async function exportA(kind) {
   const stemN = dlS()
@@ -340,47 +383,8 @@ async function exportA(kind) {
   let f, I;
   try {
     if (kind == 'mp3') await lame();
-    keyM = {};
-    {
-      const W = wantL(dlB(), 0).filter((k) => !dlS() || k.t == dlS());
-      for (let i = 0; i < W.length; i++) {
-        say('Hangszerek számítása: ' + (i + 1) + ' / ' + W.length);
-        while (busy) await new Promise((z) => setTimeout(z, 60));
-        await makeLoop(W[i]);
-      }
-    }
-    const mo = dlB(),
-      stem = dlS(),
-      CL = clone(plOf(mo)).filter((k) => !stem || k.t == stem),
-      n = lenOf(mo),
-      sr = 44100,
-      O = window.OfflineAudioContext || window.webkitOfflineAudioContext,
-      TAIL = fxTail();
-    /* négyütemes darabokban számol, a lecsengéseket összeadja: így hosszú dalnál is gyors */
-    const tot = Math.ceil((n * st() + TAIL) * sr),
-      mixL = new Float32Array(tot),
-      mixR = new Float32Array(tot);
-    for (let a = 0; a < n; a += 32) {
-      const z = Math.min(n, a + 32);
-      say('Készül a hangfájl: ' + Math.round((a / n) * 100) + '%');
-      const c = new O(2, Math.ceil(((z - a) * st() + TAIL) * sr), sr);
-      c.useL = 1;
-      c.clean = !!stem || $('mst').value != 'raw';
-      c.stem = !!stem;
-      const b = mkbus(c);
-      for (let G = a; G < z; G++) {
-        const tt = (G - a) * st() + 0.02;
-        menv(b, G, tt, mo == 'song' && clipsNow().length);
-      }
-      for (let G = a; G < z; G++) for (const k of CL) clipStep(c, b, k, G, (G - a) * st() + 0.02);
-      const d = await c.startRendering(),
-        at = Math.round(a * st() * sr);
-      [mixL, mixR].forEach((M, q) => {
-        const x = d.getChannelData(q),
-          L = Math.min(x.length, tot - at);
-        for (let i = 0; i < L; i++) M[at + i] += x[i];
-      });
-    }
+    const stem = dlS(),
+      { L: mixL, R: mixR, sr } = await mixRender(dlB(), stem, !!stem || $('mst').value != 'raw', say);
     if (stem) for (const M of [mixL, mixR]) for (let i = 0; i < M.length; i++) M[i] *= 0.3;
     say(stem ? 'Mentés…' : 'Mastering…');
     await new Promise((z) => setTimeout(z, 30));

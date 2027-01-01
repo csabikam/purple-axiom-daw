@@ -3747,3 +3747,58 @@ input[type="text"] {
 #bsq .fl {
   margin-top: 4px;
 }
+
+#vdo {
+  border-top: 1px solid var(--line);
+  margin: 18px 0;
+  padding-top: 4px;
+}
+.vdg {
+  display: grid;
+  grid-template-columns: 128px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+  margin-bottom: 10px;
+}
+.vdg label {
+  display: block;
+  margin-bottom: 8px;
+}
+#vdp {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+#vdh {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-top: 10px;
+}
+#vdh[hidden] {
+  display: none;
+}
+#vdh progress {
+  flex: 1;
+  height: 14px;
+  accent-color: var(--note);
+}
+#vdv {
+  display: block;
+  max-width: 100%;
+  max-height: 60vh;
+  margin: 0 auto 10px;
+  border-radius: 8px;
+}
+.nuxg {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 8px;
+}
+.nuxg button {
+  grid-column: 1 / -1;
+}
+.nus > select {
+  width: 100%;
+  margin: 0 0 8px;
+}

@@ -1,5 +1,7 @@
 /* vizualizátor */
 const VM = ['Spektrum', 'Hullám', 'Alagút', 'Csillagok', 'Naplemente', 'A dal hangjai'];
+/* videókészítés közben igaz: ilyenkor a látvány a videó képkockáit rajzolja */
+let vRec = false;
 let vz0 = 0,
   vG = 0,
   vK = 0,
@@ -105,14 +107,16 @@ const tcol = (t) => {
 
 /** vizNotes: „A dal hangjai” látvány. */
 function vizNotes(c, w, H, full) {
-  const G = vG,
+  const bot = full ? (vRec ? H * 0.1 : 84) : 0,
+    szol = on || vRec,
+    G = vG,
     E = events(),
     SP = w < 500 ? 12 : 20,
     x0 = w * 0.24,
     sx = (w * 0.76) / SP,
     dh = full ? H * 0.2 : H * 0.24,
-    top = full ? Math.min(118, H * 0.16) : 4,
-    ph = H - dh - top - (full ? 84 : 2),
+    top = vRec ? H * 0.2 : full ? Math.min(118, H * 0.16) : 4,
+    ph = H - dh - top - (bot || 2),
     lo = 34,
     hi = 92,
     Y = (m) => top + ph * (1 - (Math.max(lo, Math.min(hi, m)) - lo) / (hi - lo)),
@@ -121,7 +125,7 @@ function vizNotes(c, w, H, full) {
   for (let b = Math.floor((G - 4) / 2) * 2; b < G + SP; b += 2) {
     const x = x0 + (b - G) * sx;
     c.fillStyle = mixC(bg, A, b % 8 == 0 ? 0.34 : 0.13);
-    c.fillRect(x, top, 1, H - top - (full ? 84 : 0));
+    c.fillRect(x, top, 1, H - top - bot);
   }
   let a = 0,
     z = E.length;
@@ -131,7 +135,7 @@ function vizNotes(c, w, H, full) {
   }
   const lit = {},
     rows = ['drum'];
-  const dy = H - dh - (full ? 84 : 2),
+  const dy = H - dh - (bot || 2),
     drow = dh / 5;
   for (let i = a; i < E.length && E[i].g < G + SP; i++) {
     const e = E[i];
@@ -139,11 +143,11 @@ function vizNotes(c, w, H, full) {
     const x = x0 + (e.g - G) * sx,
       W = e.l * sx;
     if (x + W < 0) continue;
-    const now = on && G >= e.g && G < e.g + Math.max(e.l, 0.7),
+    const now = szol && G >= e.g && G < e.g + Math.max(e.l, 0.7),
       past = G >= e.g + e.l;
     if (e.t == 'drum') {
       const y = dy + (4 - e.x) * drow + drow / 2,
-        f = on ? Math.max(0, 1 - Math.abs(G - e.g - 0.1) / 1.1) * (G >= e.g ? 1 : 0) : 0;
+        f = szol ? Math.max(0, 1 - Math.abs(G - e.g - 0.1) / 1.1) * (G >= e.g ? 1 : 0) : 0;
       c.globalAlpha = past ? 0.3 : 0.8;
       c.fillStyle = mixC(e.x ? B : A, lum(bg) < 0.3 ? '#ffffff' : '#000000', f * 0.8);
       const R = Math.min(drow * 0.42, sx * 0.34) * (e.x == 0 ? 1.15 : 0.85) * (1 + f * 1.1);
@@ -180,8 +184,8 @@ function vizNotes(c, w, H, full) {
   }
   c.globalAlpha = 1;
   c.fillStyle = B;
-  c.fillRect(x0 - 1, top, 2 + vK * 2, H - top - (full ? 84 : 0));
-  if (full) {
+  c.fillRect(x0 - 1, top, 2 + vK * 2, H - top - bot);
+  if (full && !vRec) {
     const E2 = skSec(),
       b = G / 8,
       s = E2.find((x) => b >= x.s && b < x.s + x.l) || E2[0];
@@ -213,10 +217,10 @@ function vizNotes(c, w, H, full) {
 
 /** viz: A látvány kirajzolása. */
 function viz(cv, m) {
-  const w = cv.clientWidth,
-    H = cv.clientHeight;
+  const w = cv.vW || cv.clientWidth,
+    H = cv.vH || cv.clientHeight;
   if (!w || !H) return;
-  const D = Math.min(2, devicePixelRatio || 1);
+  const D = cv.vD || Math.min(2, devicePixelRatio || 1);
   if (cv.width != Math.round(w * D) || cv.height != Math.round(H * D)) {
     cv.width = Math.round(w * D);
     cv.height = Math.round(H * D);
@@ -231,10 +235,10 @@ function viz(cv, m) {
     bin = (i, n) => f(1.5 * 110 ** (i / n)),
     t = vG / 8;
   if (m == 5) {
-    vizNotes(c, w, H, cv.id == 'vc');
+    vizNotes(c, w, H, cv.id == 'vc' || vRec);
     return;
   }
-  if (m == 0 || (calm && m > 1)) {
+  if (m == 0 || (calm && !vRec && m > 1)) {
     const n = w < 500 ? 32 : 56,
       g = w / n;
     for (let i = 0; i < n; i++) {

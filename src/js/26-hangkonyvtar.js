@@ -210,24 +210,9 @@ const sndNow = (t) =>
                 : S.sns[t] || ''
               : 'i:' + (t == 'acc' ? S.ainst : t == 'bass' ? 'bass' : instOf(t));
 let sndKey = '';
-/** sndView: A mixer hangválasztóinak frissítése. */
-function sndView() {
-  const key =
-    S.xt
-      .filter((x) => x.role == 'lay')
-      .map((x) => x.id + x.k)
-      .join() +
-    lib
-      .filter((x) => x.k == 'synth')
-      .map((x) => x.id + x.name)
-      .join() +
-    Object.keys(SMP).join();
-  if (key != sndKey || !$('snd').children.length) {
-    sndKey = key;
-    $('snd').innerHTML = TR.map(
-      ([t, n], i) =>
-        `<div class="sr"><label for="q${t}">${i + 1}. ${n}</label><select id="q${t}" data-t="${t}">${
-          vocOf(t)
+/** sndOpts: Egy sáv választható hangjai listaként. */
+const sndOpts = (t) =>
+  vocOf(t)
             ? '<option value="l:0">A saját hangod</option>'
             : (layOf(t) || {}).k == 'drum'
               ? '<option value="l:0">A dobkészlet hangja</option>'
@@ -252,8 +237,25 @@ function sndView() {
                         og(
                           'Saját mintáim',
                           Object.entries(SMP).map(([i, x]) => ['i:smp_' + i, x.name]),
-                        )) + synO()
-        }</select><button data-ed="${t}">Szerkesztés</button></div>`,
+                        )) + synO();
+
+/** sndView: A mixer hangválasztóinak frissítése. */
+function sndView() {
+  const key =
+    S.xt
+      .filter((x) => x.role == 'lay')
+      .map((x) => x.id + x.k)
+      .join() +
+    lib
+      .filter((x) => x.k == 'synth')
+      .map((x) => x.id + x.name)
+      .join() +
+    Object.keys(SMP).join();
+  if (key != sndKey || !$('snd').children.length) {
+    sndKey = key;
+    $('snd').innerHTML = TR.map(
+      ([t, n], i) =>
+        `<div class="sr"><label for="q${t}">${i + 1}. ${n}</label><select id="q${t}" data-t="${t}">${sndOpts(t)}</select><button data-ed="${t}">Szerkesztés</button></div>`,
     ).join('');
   }
   for (const [t] of TR) {
